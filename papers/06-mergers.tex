@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage{selection}
+\newcommand{\ord}{\nu_2}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\paper{06}{Quantitative affine mergers}{A short binary extension that merges two Collatz trajectories}
+\abstracttext{Given integers $g\ge 0$ and $c$, we construct a residue class modulo $2^s$ on which $x$ and $3^g x+c$ have the same image after $s$ shortcut steps. The construction uses at most $5g+\tfrac52\log_2\max(3,1+|c|/3^g)+3$ bits. It also satisfies a separate bound verified in Lean. Each prescribed finite binary prefix admits a successful extension, and finitely many pairs can be handled on one progression.}
+
+\section{A whole progression at one time}
+
+Use the shortcut map on the integers,
+\[
+ T(x)=\begin{cases}
+ x/2 & \text{if $x$ is even},\\
+ (3x+1)/2 & \text{if $x$ is odd}.
+ \end{cases}
+\]
+For instance, $23$ and $69$ first meet at time five under simultaneous iteration. In fact, for every $x\equiv23\pmod{32}$,
+\[
+ T^5(x)=T^5(3x)=\frac{27x+19}{32}.
+\]
+The two trajectories take different branches along the way. The first has three odd steps and the second has two. This difference compensates for the factor of three in their starting values.
+
+\begin{theorem}\label{thm:main}
+Let $g\ge 0$ be an integer and $c\in\mathbb Z$. Put
+\[
+ R=1+\frac{|c|}{3^g},\qquad U=\max(3,R).
+\]
+There are integers $s\ge0$ and $0\le r<2^s$ such that
+\[
+ T^s(x)=T^s(3^g x+c)\qquad(x\equiv r\bmod 2^s).
+\]
+The construction below satisfies both bounds
+\begin{align}
+ s&\le \tfrac{17}{2}g+4\log_2 R, \label{eq:old}\\
+ s&\le 5g+\tfrac52\log_2 U+3. \label{eq:new}
+\end{align}
+\end{theorem}
+
+The first estimate is convenient when the initial difference is small and $g=0$. The second improves the coefficient of $g$ for large $g$ while retaining logarithmic dependence on the scaled offset. The lower bound $s\ge g$ is necessary for a whole class. Indeed, the first $s$ parities on each trajectory are fixed there. If the two odd counts are $a,b$, equality of the slopes in the free parameter gives $3^a=3^{b+g}$.
+
+\section{How to choose the bits}
+
+After $j$ decisions write the original input as $x=r_j+2^j t$ with $0\le r_j<2^j$. The two current values are affine functions of $t$ with odd slopes. In order of increasing slope, denote them by $X,Y$ and write
+\[
+ Y=3^kX+d,\qquad k\ge0,\quad d\in\mathbb Z .
+\]
+When $k=0$ we can interchange the trajectories, replacing $d$ by $-d$. Such a relabeling consumes no bits. Either parity of $X$ is available by substituting $t=2u+b$ for the appropriate $b\in\{0,1\}$. Both new slopes are again odd after one step of $T$. Thus each decision fixes exactly one further bit of the original input.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Parity of $d$ & Parity of $X$ & New exponent & New offset\\
+\midrule
+even & even & $k$ & $d/2$\\
+even & odd  & $k$ & $(3d+1-3^k)/2$\\
+odd  & odd, $k\ge1$ & $k-1$ & $(d-3^{k-1})/2$\\
+odd  & even & $k+1$ & $(3d+1)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row follows by applying $T$ to both arguments and eliminating $X$. We use the last row only at $k=0$.
+
+\heading{Positive exponent.}
+Set $L=\ord(3^k-1)$. With $d$ odd, take the third row immediately. If $d$ is nonzero and even with $h=\ord(d)\le L$, halve both values $h$ times and take the third row. In the remaining case, $2^{L+1}\mid d$, including $d=0$. Use the second row once. Its offset has valuation exactly $L-1$, since $3d$ is divisible by $2^{L+1}$ and $1-3^k$ has valuation $L$. Halve $L-1$ times and take the third row. Each of these procedures lowers $k$ by one in at most $L+1$ steps.
+
+\heading{Equal slopes.}
+Stop if $d=0$. Halve if $d$ is even and nonzero. Otherwise choose the order so that $d\equiv1\pmod4$, and set $m=\ord(3d+1)\ge2$. Raise the exponent once, halve $m-1$ times and lower it once. We are back at equal slopes after $m+1$ steps with offset
+\begin{equation}\label{eq:odd}
+ d'=\frac{(3d+1)/2^m-1}{2}.
+\end{equation}
+The next two sections bound the total number of decisions. Write $z=|d|$ and $z'=|d'|$ at equal slopes.
+
+\section{Cost at equal slopes}
+
+\begin{lemma}\label{lem:equal}
+Starting at equal slopes with absolute difference $z$, the procedure terminates after a number $E(z)$ of steps satisfying
+\[
+ E(z)\le 4\log_2(1+z),\qquad
+ E(z)\le \tfrac52\log_2(1+z)+3.
+\]
+\end{lemma}
+
+\begin{proof}
+For a nonterminal group of $a$ steps put $\rho=(1+z')/(1+z)$. An even $z\ge2$ gives $a=1$ and $\rho\le2/3$. For odd $z$, equation \eqref{eq:odd} gives $a=m+1$ and
+\begin{equation}\label{eq:ratio}
+ \rho\le\frac{3z+1+3\cdot2^m}{2^{m+1}(1+z)}
+ \le\frac{6}{2^m},
+\end{equation}
+where $2^m\le3z+1$.
+
+We first show $2^a\rho^4\le1$ for every group. The even case follows immediately. For $m\ge4$ use $2\cdot6^4\le2^{3m}$. For $m=2,3$ and $z\ge9$ the first fraction in \eqref{eq:ratio} is at most $1/2$. For $z=1,3,5,7$ the pairs $(a,z')$ from \eqref{eq:odd} are $(3,0),(4,1),(5,0),(3,3)$. These satisfy the same fourth-power inequality. Thus $z$ strictly decreases, and multiplying the inequalities proves the first bound.
+
+For the second bound we show $2^{2a}\rho^5\le1$ until $z\le20$. Even $z$ again works. For $m\ge5$ use $4\cdot6^5\le 2^{3m}$. When $z\ge21$ and $m=2,3,4$, the first fraction in \eqref{eq:ratio} is at most $19/44,1/4,1/4$, respectively. Substitution gives the desired inequality in all three cases.
+
+For completeness the small terminal costs follow from $E(0)=0$ and $E(z)=a+E(z')$.
+\begin{center}
+\small
+\begin{tabular}{c*{11}{r}}
+\toprule
+$z$ &0&1&2&3&4&5&6&7&8&9&10\\
+$E(z)$ &0&3&4&7&5&5&8&10&6&10&6\\
+\midrule
+$z$ &11&12&13&14&15&16&17&18&19&20&\\
+$E(z)$ &9&9&8&11&11&7&11&11&9&7&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry satisfies $2^{2E(z)}\le64(1+z)^5$. Multiplying by the preceding group inequalities proves the second estimate.
+\end{proof}
+
+\section{Cost of lowering the exponent}
+
+During the procedure put $r=|d|/3^k$, $R_k=1+r$ and $U_k=\max(3,R_k)$ at entry to exponent $k$. A prime indicates the state immediately after reaching $k-1$. If the lowering procedure takes $a$ steps, the transition table gives
+\[
+\begin{array}{lll}
+\text{case}&a&\text{bound for } r'\\[2pt]
+ d\text{ odd}&1&\tfrac32r+\tfrac12\\
+ 1\le h=\ord(d)\le L&h+1&\tfrac34r+\tfrac12\\
+ 2^{L+1}\mid d&L+1&\dfrac{9r+3}{2^{L+1}}+\tfrac12 .
+\end{array}
+\]
+For the last row the offset just before lowering is $(3d+1-3^k)/2^L$. This gives the stated bound directly.
+
+The valuations satisfy $L=1$ for odd $k$ and $L=2+\ord(k)$ for even $k$. Indeed $3^k\equiv3\pmod4$ for odd $k$. The first doubling of an odd exponent adds two to the valuation, since $3^k\equiv3\pmod8$ at odd $k$. Each subsequent doubling adds one. Consequently, writing $s_2(g)$ for the number of ones in the binary expansion of $g$,
+\begin{equation}\label{eq:sum}
+ \sum_{k=1}^g (L+1)=3g+\lfloor g/2\rfloor-s_2(g).
+\end{equation}
+Here $\sum_{k=1}^g\ord(k)=\sum_{i\ge1}\lfloor g/2^i\rfloor=g-s_2(g)$, by summing each binary digit separately.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+In every row $R_{k-1}\le(9/4)R_k$. Hence the total cost through exponent zero, including the first estimate of Lemma \ref{lem:equal}, is at most
+\[
+ \tfrac72g+4\log_2\big((9/4)^gR\big)
+ \le \tfrac{17}{2}g+4\log_2R
+\]
+because $(9/4)^4<2^5$.
+
+For the sharper estimate charge each lowering procedure
+\[
+ a+\tfrac52\log_2(U_{k-1}/U_k).
+\]
+At even $k$ we have $L\ge3$. The second and third rows give $U_{k-1}\le U_k$. In particular the third gives $r'\le(9r+11)/16$, so the lower cutoff at three absorbs the possible increase at small $r$. The first row costs at most $1+\tfrac52\log_2(3/2)<3$. Thus the charge at even $k$ is at most $L+1$. At odd $k$ we use $U_{k-1}\le(9/4)U_k$ and $(9/4)^5<64$ to bound the charge by $L+1+3$.
+
+Summing \eqref{eq:sum} and the extra $3\lceil g/2\rceil$ gives at most $5g$, since $s_2(g)\ge1$ for odd $g$. The logarithms telescope. At equal slopes the remaining cost is at most $\tfrac52\log_2 U_0+3$ by Lemma \ref{lem:equal}. This proves \eqref{eq:new}. The final state has equal slopes and zero offset, so all integers in the chosen residue class give equality.
+\end{proof}
+
+\section{Prescribed prefixes and simultaneous mergers}
+
+\begin{corollary}
+Let a finite list of pairs of integral affine functions of $n$ have positive odd slopes, with the larger slope in each pair a power of three times the smaller. For every residue $n\equiv b\pmod{2^j}$ there are $s\ge j$ and a subprogression modulo $2^s$ on which every pair has equal images at time $s$.
+\end{corollary}
+
+\begin{proof}
+After $j$ steps each function on $n=b+2^jt$ has an odd slope in $t$ equal to its original slope times a power of three. Hence within any pair the ratio is again a power of three after ordering the slopes. Write the pair as $X=At+B$, $Y=3^k X+d$. Theorem \ref{thm:main} prescribes a class of $X$ modulo a power of two. Since $A$ is odd, this fixes exactly one class of $t$ for the same modulus. Repeat for each outstanding pair. Equal images stay equal under subsequent steps.
+\end{proof}
+
+This conclusion lets us choose further bits. It gives no merger guarantee for an integer whose entire expansion has already been prescribed. In particular, it does not establish convergence of every positive orbit.
+
+\sources
+The construction and estimates are due to the Principia contributor credited as \texttt{kelvinleung} in the public Lean source. See the \noteref{d29690bc81}{original length argument} and the \noteref{c25f85d92d}{refined estimate}. The proof here separates the two cost calculations for the same choices of parity.
+
+The files \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineMergerLength.lean\&raw=1}{\texttt{AffineMergerLength.lean}} and \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/DeterministicAffineMerger.lean\&raw=1}{\texttt{DeterministicAffineMerger.lean}} give the formal length bound and its realization on an entire residue class. In particular, \texttt{bounded\_merger} gives \eqref{eq:old} in integer form. Estimate \eqref{eq:new} and the simultaneous corollary are presented here as paper proofs. Related work on \href{https://rstation.ai/problems/collatz/papers/372}{first counted mergers} estimates the waiting time for a random binary input.
+\end{document}

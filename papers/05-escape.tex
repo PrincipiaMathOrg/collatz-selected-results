@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage{selection}
+\begin{document}
+\paper{05}{Nested parity blocks}{A logarithmic bound for nested blocks in Collatz parity words}
+\abstracttext{In the parity word of a positive Collatz trajectory before a repeated state, we bound the length of blocks built by iterating the rule $(A,B)\mapsto(AB^a,AB^b)$ with $0\le a<b$. Either order of the old pair is allowed at every stage. If the observed word starts at the integer $n$, the longer final block has length $O(\log n+y_0)$, where $y_0$ is the maximum initial block length. The bound allows both ends of the observation to cut through blocks, provided one complete longer block is visible. The proof combines the congruence for repeated parity words, a finite calculation over the rationals and a bound on the number of times the initial cut can move substantially within the nested blocks.}
+
+\section{The restriction on a single path}
+
+Use the shortcut map $T$ on positive integers, with $T(2u)=u$ and
+$T(2u+1)=3u+2$. Given $n$ and $L$, write $x_j=T^j(n)$ and record the
+word $w$ of length $L$ with letters $x_j\bmod 2$ for $0\le j<L$.
+We require $x_0,\ldots,x_{L-1}$ to be pairwise distinct.
+
+Begin with two nonempty binary words of maximum length $y_0$. At each
+of $m\ge1$ stages choose an ordering $A,B$ of the current pair, choose
+integers $0\le a<b$, and form
+\[
+                  C=AB^a,\qquad F=AB^b .
+\]
+Here $B^0$ is empty. Write $y_i$ for the longer length after stage $i$.
+The sequence $y_i$ increases strictly because $F$ contains both old
+words. A parsing of $w$ is a concatenation of final words $C,F$ in
+which $w$ occupies a contiguous interval. We require that the interval
+contain a whole $F$ at its assigned place in the concatenation. For
+example, with initial words $0,1$ the pair $01,011$ can give the next
+pair $01,01011011$. The observation may start inside an earlier block
+and end inside a later one.
+
+\begin{theorem}\label{thm:main}
+If $w$ has such a parsing, then
+\[
+                   y_m\le G(\log_2 n+13+y_0)
+\]
+for an absolute effective constant $G$ independent of all the choices.
+\end{theorem}
+
+\begin{corollary}
+If a positive orbit has prefixes with such parsings and with
+$y_m/(\log_2 n+13+y_0)$ unbounded, it is eventually periodic.
+\end{corollary}
+\begin{proof}
+An unbounded orbit cannot repeat a state, so the theorem would bound
+all the ratios. Every bounded positive orbit repeats a state.
+\end{proof}
+
+The parsings in the corollary may vary independently from prefix to
+prefix. We know no argument that every escaping orbit would have them.
+The complete-copy condition matters since an arbitrarily long unused
+word would otherwise enlarge the pair.
+
+\section{How early a repetition can occur}
+
+Set $M=\log_2 n+13$ and $p=3/5$. For $x_j\ge32$ the ratio
+$x_{j+1}/x_j$ is at most $2^p$, since $(97/32)^5<2^8$.
+There are at most 31 departures below 32, where the ratio is at most
+two. As $31(1-p)<13$, we have $x_j\le2^{M+pj}$ for $j\le L$.
+
+Suppose two equal factors of length $d>0$ start at $i<j$. If they
+have $k$ ones, subtracting the two affine iterates gives
+$2^d(x_{j+d}-x_{i+d})=3^k(x_j-x_i)$. Thus $2^d$ divides a nonzero
+difference whose absolute value is at most $2^{M+pj}$. In particular,
+\begin{equation}\label{eq:repeat}
+                     d\le M+pj .
+\end{equation}
+This applies also to overlaps. A factor of length $g$ and period $v$
+starting at $t$ therefore satisfies
+\begin{equation}\label{eq:period}
+                     g\le M+pt+(1+p)v .
+\end{equation}
+For $g>v$ compare its two copies of length $g-v$ at $t$ and $t+v$.
+For $g\le v$ the inequality holds directly.
+
+\section{A finite lemma for two words}
+
+\begin{lemma}\label{lem:tokens}
+Suppose $w$ is parsed into $U$ and $UZ$, subject to the same end
+cuts, with a complete $UZ$ visible. Write $y=|U|+|Z|$, with both words
+nonempty. If $L\ge12y$ and $Z$ has period at most $|U|$, then
+$y\le200M$.
+\end{lemma}
+
+\begin{proof}
+Assume $y>200M$. Divide all lengths and positions by $y$ and put
+$x=|U|/y$, $\eta=1/200$. Split each $UZ$ into the two pieces $U,Z$.
+Their lengths are $x,1-x$ and no two $Z$ pieces are consecutive.
+We can read through the end of the twelfth piece, counting the
+possibly partial first piece. Write $r$ for its visible length.
+By \eqref{eq:period}, every visible part of $Z$ of length $g$
+beginning at $t$ satisfies
+\[
+                         g\le \eta+pt+(1+p)x .
+\]
+In particular $r\le\eta+(1+p)x$, also when the first piece is $U$.
+The first complete $Z$ after this piece exists because a whole $UZ$
+is visible. If it begins at $t$, the intervening run of $U$ gives
+$t-r\le\eta+pr+(1+p)x$. Hence $t\le4.16x+2.6\eta$.
+The bound for this $Z$ gives $1\le5.096x+2.56\eta$, forcing $x\ge1/6$.
+
+Fix the twelve pieces $E_0,\ldots,E_{11}$ and denote their lengths by
+$s_i$. Let $T_0=r-s_0$, $T_{i+1}=T_i+s_i$, $P_0=0$ and $P_i=T_i$
+for $i>0$. On $1/6\le x\le1$ and $0\le r\le s_0$, impose
+\begin{align}
+ T_{i+1}-P_i &\le \eta+pP_i+(1+p)x &&(E_i=Z),\label{eq:piece}\\
+ T_{i+h}-P_i &\le \eta+p(T_j+P_i-T_i)
+       &&(i<j,\ E_i=E_j).\label{eq:copies}
+\end{align}
+Here $h$ is the longest common prefix length in pieces at $i,j$ within
+the list. The second inequality uses \eqref{eq:repeat}, cutting the
+same amount $P_i-T_i$ from each copy. The constraints are affine in
+$x,r$. The exact calculation in Section~\ref{sec:check} gives an empty
+intersection for each of the 377 possible lists.
+\end{proof}
+
+\section{Above the scale of the finite lemma}
+
+Expand the final parsing down to any earlier stage. A whole long word
+is visible at each stage because each long word contains both previous
+types. We first record a bound on one step, valid for arbitrary $L$,
+\begin{equation}\label{eq:one}
+                      y_i\le20(M+y_{i-1}).
+\end{equation}
+Put $v=y_{i-1}$ and $c=|C|$ at this step. Let $t$ be the start of
+the first whole new word, and $f$ the start of the first whole $F$.
+Before $t$ there can be part of $A$ of length at most $v$ followed by
+a stretch of period $|B|\le v$. Thus $t\le M+4v$ by \eqref{eq:period}.
+The first whole word starts with $C$. Between $t$ and $f$ there are
+only copies of $C$. Applying \eqref{eq:period} successively gives
+\[
+\begin{aligned}
+ c   &\le v+M+p(t+v)+(1+p)v,\\
+ f   &\le t+M+pt+(1+p)c,\\
+ y_i &\le v+M+p(f+v)+(1+p)v .
+\end{aligned}
+\]
+Substitution gives \eqref{eq:one}.
+
+For now assume $L\ge12y_m$. Put $H=M+y_0$ and let $\ell$ be the
+last stage with $y_\ell\le200H$, allowing stage zero. If $\ell=m$
+the theorem follows. At each step after $\ell$ take $U=C$ and
+$Z=B^{b-a}$. If $|B|\le|C|$, Lemma~\ref{lem:tokens} would bound
+the new length by $200M$. Thus $|B|>|C|$, so $a=0$ and the shorter
+old word $A$ remains the shorter word. All remaining steps therefore
+have the form
+\[
+             (A,B_i)\longmapsto(A,B_{i+1}),\qquad
+             B_{i+1}=A B_i^{d_i},\qquad d_i\ge1 .
+\]
+
+Put $x=|A|$, $s_i=|B_i|=y_i$ and $J=M+y_\ell$. At level $i$ let
+$r_i$ be the length of the visible suffix of the $B_i$ containing
+the initial position of $w$, taking $r_i=0$ if that position lies
+in $A$. At a boundary use the word on the right. The suffix ends
+within the observation. Every $B_i$ is inside a $B_{i+1}$, hence the
+$r_i$ are nondecreasing.
+
+\begin{lemma}\label{lem:cut}
+For $\ell\le i\le m$ one has
+\[
+             s_i\le40(J+r_i),\qquad
+             r_{i+1}\le70(J+r_i)\quad(i<m).
+\]
+\end{lemma}
+\begin{proof}
+The first whole $B_i$ begins at $t_i\le3(J+r_i)$ by
+\eqref{eq:period} on the run of $A$ after the initial suffix.
+This also covers $t_i=0$ and an initial partial $A$.
+If all exponents since $\ell$ are one, then $B_i=A^g B_\ell$.
+Otherwise take the last exponent $d=d_k\ge2$ to write
+$B_i=A^g B_k^d$. In either case $gx\le3J+t_i$ by \eqref{eq:period}.
+In the latter case the same inequality gives
+\[
+  d s_k\le M+p(t_i+gx)+(1+p)s_k
+        \le M+p(t_i+gx)+\tfrac45 d s_k .
+\]
+Thus $d s_k\le14J+6t_i$ and $s_i\le17J+7t_i\le40(J+r_i)$.
+The former case follows already from $s_\ell\le J$.
+An initial suffix of $AB_i^{d_i}$ has at most $x$ letters in $A$
+and then a stretch of period $s_i$. Consequently
+$r_{i+1}\le M+(1+p)(x+s_i)\le70(J+r_i)$.
+\end{proof}
+
+\section{Bounding the number of increases}
+
+Call $i$ a large increase if $r_{i+1}>r_i\ge10000J$.
+Write $r=r_i$ and $s=s_i$ at such an index.
+The initial suffix of $B_i$ is followed in its parent by at least
+one complete $B_i$. Its matching suffix in the next copy starts at
+position $s$, so $r\le M+ps$. If two complete copies followed, then
+$s\le M+p(r+s)$, impossible since $M/s\le10^{-4}$ and $p+p^2=0.96$.
+We have proved
+\begin{equation}\label{eq:ext}
+                     r_{i+1}=r+s,\qquad d_i\ge2 .
+\end{equation}
+The word $B_i$ begins with $i-\ell$ copies of $A$. Write
+$h_i=(i-\ell)x$ for their length. At the complete $B_i$ starting
+at $r$, equation \eqref{eq:period} gives $h_i\le M+pr+(1+p)x$.
+In particular
+\begin{equation}\label{eq:range}
+                  0\le h_i/r\le0.6003,\qquad r/s\le0.6001 .
+\end{equation}
+
+Let $i<j$ be consecutive large increases. Monotonicity and
+\eqref{eq:ext} give $r_j=r+s$. The observed word begins with
+the suffix of length $r$, then a full $B_i$, then a full $B_j$.
+The last of these begins with $A^{j-i}B_i^{d_i}$. Set $u=(j-i)x$.
+The copies of $B_i$ at $r$ and $r+s+u$ agree for at least $s+h_i$
+letters. Indeed the first is followed by $A^{j-i}B_i$ and the
+second by another $B_i$, both beginning with at least $i-\ell$
+copies of $A$. Equation \eqref{eq:repeat} gives
+\[
+                  s+h_i\le M+p(r+s+u),\qquad h_j=h_i+u .
+\]
+With $R=r/s$ and $q=h_i/r$ this becomes
+\[
+ (1+R)\left(\frac{h_j}{r_j}-\frac{h_i}{r_i}\right)
+  =\frac{u}{s}-q
+  \ge \frac1p-1-p+(p-R)(1-q/p)-\frac{M}{ps}.
+\]
+The constant term is $1/15$. By \eqref{eq:range} the product is
+at least $-0.0003$ and the last loss is at most $1/6000$.
+Dividing by $1+R\le1.6001$ gives an increase greater than $1/25$.
+Seventeen large increases would force sixteen such gains, exceeding
+the entire range in \eqref{eq:range}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In the long observation case, $r_\ell\le J$. There is at most
+one crossing of $10000J$ from below and at most sixteen later
+increases. Each multiplies $J+r_i$ by at most 71 by
+Lemma~\ref{lem:cut}. Since $J\le201H$, we obtain
+\[
+              y_m\le D H,\qquad D=40\cdot10001\cdot71^{17}\cdot201 .
+\]
+For arbitrary $L$, if $L<12y_0$ then $y_m\le L<12H$. Otherwise let
+$j$ be the last stage with $12y_j\le L$. The long observation
+bound gives $y_j\le DH$, also immediate for $j=0$. If $j<m$,
+then $y_m\le L<12y_{j+1}\le240(M+y_j)$ by \eqref{eq:one}.
+This proves the theorem with $G=240(1+D)$.
+\end{proof}
+
+\section{Exact check of the finite lemma}\label{sec:check}
+
+For each list, the following Python 3 calculation starts from
+$[1/6,1]\times[0,1]$. It cuts first by $r\le s_0$, then by
+\eqref{eq:piece} and \eqref{eq:copies}. For an affine constraint
+$f\le0$, retain each vertex $v$ with $f(v)\le0$. On edges with
+opposite strict signs insert the unique zero by linear interpolation.
+This describes the closed intersection in cyclic order, including
+when it is a segment or a point. Thus an empty list certifies
+infeasibility. The output is 377 lists and zero nonempty intersections.
+
+\newpage
+\noindent\textbf{Rational polygon check}\par
+\begingroup\footnotesize
+\begin{verbatim}
+from fractions import Fraction as Q
+from itertools import product
+
+def errors(w, x, r):
+    p, e = Q(3,5), Q(1,200)
+    s = [x if a == 'U' else 1-x for a in w]
+    t = [r-s[0]]
+    for z in s:
+        t.append(t[-1]+z)
+    out = [r-s[0]]
+    for i, a in enumerate(w):
+        b = t[i] if i else 0
+        if a == 'Z':
+            out.append(t[i+1]-b-e-p*b-(1+p)*x)
+        for j in range(i+1, len(w)):
+            if a != w[j]:
+                continue
+            h = 1
+            while j+h < len(w) and w[i+h] == w[j+h]:
+                h += 1
+            out.append(t[i+h]-b-e-p*(t[j]+b-t[i]))
+    return out
+
+def feasible(w):
+    poly = [(Q(1,6),Q(0)), (Q(1),Q(0)), (Q(1),Q(1)), (Q(1,6),Q(1))]
+    for k in range(len(errors(w, *poly[0]))):
+        new = []
+        for v, z in zip(poly, poly[1:]+poly[:1]):
+            a, b = errors(w, *v)[k], errors(w, *z)[k]
+            if a <= 0:
+                new.append(v)
+            if a*b < 0:
+                new.append(tuple((a*j-b*i)/(a-b) for i,j in zip(v,z)))
+        poly = new
+        if not poly:
+            return False
+    return True
+
+words = [''.join(w) for w in product('UZ', repeat=12)]
+words = [w for w in words if 'ZZ' not in w]
+print(len(words), sum(map(feasible, words)))
+\end{verbatim}
+\endgroup
+
+\sources
+The theorem, proof and rational clipping method are from
+\noteref{3a1def8330}{Anton Shakov, \emph{Distinct positive paths admit
+only logarithmic blocks}, Sections 1--6 and 8}, in the Principia
+Collatz project. The code above evaluates the affine constraints
+directly. See also the independent checks of the
+\noteref{a370ff5064}{finite lemma} and
+\noteref{b53c41252e}{remaining inequalities} by Ryan Sandford.
+We retain the original constant 200. The result excludes a family
+of parity words for escaping orbits. General boundedness and the
+classification of positive cycles remain open.
+\end{document}

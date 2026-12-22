@@ -1,0 +1,49 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{selection}[2026/12/22 Selected results]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[letterpaper,left=1.12in,right=1.12in,top=1.09in,bottom=1.06in,headheight=23pt,headsep=18pt,footskip=30pt]{geometry}
+\RequirePackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\RequirePackage{microtype,xcolor,fancyhdr,hyperref}
+\definecolor{Ink}{HTML}{172B40}
+\definecolor{Sea}{HTML}{006B63}
+\definecolor{Stone}{HTML}{485C70}
+\definecolor{Line}{HTML}{93B5B4}
+\hypersetup{colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+pdfdisplaydoctitle=true,pdfauthor={Principia Collatz campaign, editorial draft}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\paperid}{}
+\newcommand{\runningtitle}{}
+\newcommand{\collection}{https://github.com/PrincipiaMathOrg/collatz-selected-results}
+\newcommand{\noteref}[2]{\href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-#1}{#2}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{Sea}SELECTED COLLATZ RESULTS\quad \paperid}
+\fancyhead[R]{\sffamily\footnotesize\color{Stone}\runningtitle}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height 0.5pt\hfill}}
+\fancyfoot[L]{\sffamily\footnotesize\color{Stone}\href{\collection}{Principia Math}\quad / \quad Research draft\quad / \quad 22 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Ink}\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\newcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
+  \hypersetup{pdftitle={#3}}
+  \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+  \noindent #3\par\endgroup\vspace{8pt}}
+\newcommand{\abstracttext}[1]{\begingroup\small\noindent\textsf{\bfseries\color{Sea}Abstract.}\enspace #1\par\endgroup\vspace{5pt}}
+\newcommand{\heading}[1]{\par\medskip\noindent{\color{Ink}\bfseries #1}\enspace}
+\newcommand{\sources}{\section*{Sources and scope}}
+\AtBeginDocument{\color{Ink}}

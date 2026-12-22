@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage{selection}
+\newcommand{\lgx}{\log_2}
+\newcommand{\tensorsource}{https://github.com/PrincipiaMathOrg/collatz-tensors/blob/fe835d0a0d8822e7fd70ec74d913f4715c90dd3d}
+\begin{document}
+\paper{08}{Binary return words}{Binary return words in Collatz cycles}
+\abstracttext{Choose either parity and count how many opposite parities intervene between successive occurrences. If exactly two counts occur, take the two resulting return words as a new alphabet and repeat. We prove that no sequence of choices on a nontrivial positive integer cycle can produce a letter occurring just once. The proof compares a product of determinants with the maximum rise along the same cycle. A logarithmic estimate of Lagarias reduces the remaining check to odd starting values through $27{,}155$.}
+
+\section{A restriction on every sequence of choices}
+
+Consider the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write one least period of a positive integer cycle as a circular word of departure parities. Call the cycle \emph{extra} if it differs from the loop $1,2$.
+
+Start with letters $0,1$. At each stage a letter represents a nonempty block of original bits. Stop if either letter occurs just once, an outcome we call a \emph{singleton}. Otherwise choose one letter $A$ and call the other $B$. Record the number of $B$'s strictly between each $A$ and the next $A$, counting zero for consecutive $A$'s. A choice succeeds when there are exactly two distinct counts $a<b$. Replace the circular list of blocks
+\[
+                      AB^a,\qquad AB^b
+\]
+by the corresponding list of two new symbols. Either symbol may be chosen next.
+
+\begin{theorem}\label{th:main}
+On an extra cycle no sequence of successful choices reaches a singleton. Every maximal sequence ends with at least three distinct counts for each choice of letter.
+\end{theorem}
+
+An extra cycle has both parities since the odd branch strictly increases and the even branch strictly decreases. A successful step shortens the list and preserves two types. A single count at a nonsingleton stage would make the original word a proper power. This is impossible. If a shorter word repeated, its affine map, being strictly increasing, could return under iteration only from a fixed point. That would contradict least period. Thus it suffices to exclude the singleton outcome.
+
+\heading{Example.}
+Let $0\le a<b$ and $h\ge1$. Any cyclic arrangement of $h$ copies of $10^a$ and one copy of $10^b$ is excluded as an extra cycle. The same holds after arbitrarily many substitutions sending the two symbols to $AB^u$ and $AB^v$ in either order, $0\le u<v$, where $A,B$ are distinct bits. The substitutions undo in reverse order, unless a singleton is already present. The theorem has no bound on the lengths or the number of substitutions.
+
+\newpage
+\section{Two sums and their determinants}
+
+Suppose a singleton is reached. Write $S$ for the least period, $X_t$ for the states and $e_t$ for the bits. Put $J_t=\sum_{0\le i<t}e_i$, $K=J_S$, $m=\min X_t$, $M=\max X_t$ and $\gamma=\lgx 3$. Multiplying the step ratios gives
+\[
+ 3^K<2^S=\prod_{e_t=1}(3+1/X_t)<4^K.
+\]
+Write $D=2^S-3^K$ and $\delta=D/2^S$. Since $D$ is coprime to six, the weights $w_t=2^t3^{-J_t}\pmod D$ are units and satisfy $w_{t+S}=w_t$. In this ring
+\[
+ \begin{aligned}
+ w_{t+1}X_{t+1}-w_tX_t&=e_tw_t/3,\\
+ w_{t+1}-w_t&=(1-e_t)w_t-e_tw_t/3 .
+ \end{aligned}
+\]
+Summing the first identity over a lap gives $\sum_{e_t=1}w_t=0$. Summing the second then gives $\sum_{e_t=0}w_t=0$.
+
+For a block $U$ of length $s_U$ with $k_U$ ones, write $r_U=2^{s_U}3^{-k_U}$. Let $V_U$ sum the weights at its starts in the current parsing. When $C=AB^a$ and $F=AB^b$, the $B$ starts within $AB^a$ have relative weights $r_A r_B^j$ for $0\le j<a$. With $[a]_r=\sum_{j=0}^{a-1}r^j$ we obtain
+\[
+ \binom{V_A}{V_B}
+ =\begin{pmatrix}1&1\\r_A[a]_{r_B}&r_A[b]_{r_B}\end{pmatrix}
+ \binom{V_C}{V_F}\pmod D .
+\]
+The determinant is $r_A r_B^a[d]_{r_B}$, $d=b-a$. Up to units it equals
+\[
+ G(B,d)=\sum_{j=0}^{d-1}2^{js_B}3^{(d-1-j)k_B}.
+\]
+Multiply these matrices over all steps $i$, including permutations for changes of order. The product sends the terminal vector to zero. A terminal coordinate is the weight of a single occurrence, hence a unit. Applying the adjugate forces
+\begin{equation}\label{eq:div}
+                         D\mid\prod_i G(B_i,d_i).
+\end{equation}
+This argument preserves prime multiplicities even when the matrices are singular modulo some factors of $D$.
+
+The ordinary count matrices have columns $(1,a)^t,(1,b)^t$ and determinant $d$. Their product up to permutations counts the original zeros and ones in the terminal pair. All four entries lie in $[0,S]$, so the absolute determinant gives $\prod_i d_i\le S^2$.
+
+\newpage
+\section{How repetitions limit the product}
+
+Define
+\[
+ H(U)=\max(s_U,\gamma k_U),\qquad
+ L(U)=\min\big((\gamma-1)k_U,s_U-k_U\big).
+\]
+Their sum $P(U)=s_U+(\gamma-1)k_U$ is additive under concatenation. Each of the $d$ summands of $G(B,d)$ is at most $2^{(d-1)H(B)}$. By \eqref{eq:div} and the ordinary count matrices,
+\begin{equation}\label{eq:cost}
+ \lgx D\le 2\lgx S+\sum_i(d_i-1)H(B_i).
+\end{equation}
+
+Suppose some $d_i\ge2$ and let $j$ be the last such index. Immediately before step $j$ both letters occur at least twice. Choose $W$ maximizing $P$ in that pair. Two disjoint copies imply $2s_W\le S$ and $2k_W\le K$. In particular $H(W)\le S/2$ since $\gamma K<S$.
+
+\heading{Earlier factors.}
+In a single coding step the maximum of $P$ becomes $P(A)+bP(B)$. It increases by at least $(d-1)P(B)$, whether the old maximum was attained at $A$ or $B$. Since $P\ge H$, telescoping gives
+\begin{equation}\label{eq:prior}
+ \sum_{i<j}(d_i-1)H(B_i)\le P(W)\le S/2+L(W).
+\end{equation}
+
+\heading{The last factor.}
+Set $B=B_j$ and $d=d_j$. The longer return contains $B^d$. Its boundary states $Z_0,\ldots,Z_d$ are consecutive iterates of the same affine map of slope $3^{k_B}/2^{s_B}$. Thus
+\[
+ 2^{(d-1)s_B}(Z_d-Z_{d-1})=3^{(d-1)k_B}(Z_1-Z_0).
+\]
+The differences are nonzero because $0<s_B<S$ and the period is least. They have absolute values less than $M$. Since they are integers, coprimality forces the power of two to divide $Z_1-Z_0$ and the power of three to divide $Z_d-Z_{d-1}$. Hence
+\begin{equation}\label{eq:last}
+                        (d-1)H(B)<\lgx M.
+\end{equation}
+
+\heading{The climb from the minimum.}
+Follow the arc of departures from $m$ up to, but excluding, $M$. Its log gain ignoring the additive terms is $(\gamma-1)K$ less one per included zero and $\gamma-1$ per omitted one. The loss is at least $L(W)$. Indeed a wholly included or wholly omitted copy of $W$ suffices. If both disjoint copies are partially included, the arc cuts a prefix from one and a suffix from the other. Place these on the same copy of $W$. If they cover it, the arc includes at least one copy's zeros. Otherwise they are disjoint there and the arc omits at least one copy's ones.
+
+\newpage
+\section{A direct cutoff for the period}
+
+The additive correction on the arc is at most the full correction
+\[
+       \sum_{e_t=1}\lgx(1+1/(3X_t))=S-\gamma K .
+\]
+The estimate for the climb gives $\lgx M\le\lgx m+S-K-L(W)$. Inserting this in \eqref{eq:last} cancels $L(W)$ in \eqref{eq:prior}. Thus \eqref{eq:cost} implies
+\[
+ S+\lgx\delta\le 2\lgx S+S/2+\lgx m+S-K.
+\]
+If no $d_i\ge2$ occurs, including a singleton at the initial stage, \eqref{eq:div} gives $D=1$ and the same inequality holds directly.
+
+Since $3^K/2^S$ is the product of $3X_t/(3X_t+1)$ over the odd departures,
+\[
+ \delta=1-\prod_{e_t=1}\left(1-\frac{1}{3X_t+1}\right)
+ \le\sum_{e_t=1}\frac{1}{3X_t+1}\le\frac K{3m}.
+\]
+Therefore $\lgx m\le\lgx S-\lgx\delta$. Also $m\ge7$, since the odd starts $1,3,5$ reach one and any even start through six reduces to one of them. Consequently $2^S\le(22/7)^K<2^{5K/3}$ by cubing. We obtain
+\begin{equation}\label{eq:critical}
+                 S/10<K-S/2\le3\lgx S-2\lgx\delta.
+\end{equation}
+
+\begin{lemma}
+A singleton on an extra cycle would require $S<4096$.
+\end{lemma}
+\begin{proof}
+By \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2(1), equation (2.4)}, for all integers $p$ and $q\ge1$ we have
+\[
+ \left|\log_3 2-\frac pq\right|\ge\frac1{1200q^{14.3}}.
+\]
+Apply this with $p=K$, $q=S$. Then $x=S\ln2-K\ln3\ge(\ln3)/(1200S^{13.3})>1/(1200S^{14})$. Hence
+\[
+ \delta=1-e^{-x}\ge\frac{x}{1+x}>
+ \frac1{1+1200S^{14}}>2^{-11}S^{-14}.
+\]
+Equation~\eqref{eq:critical} requires $S/10<31\lgx S+22$. At $S=4096$ the right side is $394$, below $409.6$. The ratio $(31\lgx S+22)/S$ decreases thereafter by differentiation.
+\end{proof}
+
+\newpage
+\section{The finite calculation}
+
+For each $1\le K\le4096$ let $s$ be the binary length of $3^K$ and $D_0=2^s-3^K$. Then $s\le S$ and $\delta\ge D_0/2^s$. Double \eqref{eq:critical} and use $2K-S>K/3$ and $S<2K$. Exponentiation and the earlier upper bound $\delta\le K/(3m)$ give two necessary tests
+\[
+ 2^{\lfloor K/3\rfloor}D_0^4\le(2K)^6\,2^{4s},
+ \qquad m\le\left\lfloor\frac{K2^s}{3D_0}\right\rfloor.
+\]
+Here is the complete finite part in Python 3 with integer arithmetic. The maximum tuple is ordered by the bound on $m$, then by $K$ and $s$.
+
+\begingroup\small
+\begin{verbatim}
+kept = []
+for k in range(1, 4097):
+    p = 3**k
+    s = p.bit_length()
+    gap = 2**s - p
+    if 2**(k // 3) * gap**4 <= (2*k)**6 * 2**(4*s):
+        kept.append((k * 2**s // (3*gap), k, s))
+
+print(len(kept), max(kept))
+bound = max(kept)[0]
+for start in range(1, bound + 1, 2):
+    x = start
+    for _ in range(1000):
+        if x == 1:
+            break
+        x = (3*x + 1) // 2 if x % 2 else x // 2
+    if x != 1:
+        raise ArithmeticError(start)
+print("All odd starts through", bound, "reach 1.")
+\end{verbatim}
+\endgroup
+
+There are 179 retained values, with maximum tuple $(27155,253,401)$. All $13{,}578$ odd starts through the bound reach one. The minimum of a positive cycle must be odd since an even state decreases. This contradicts the assumed extra cycle and proves Theorem~\ref{th:main}.\hfill$\square$
+
+\sources
+\small
+The theorem, determinant argument and finite test are due to the Principia Math Collatz tensors project. See \href{\tensorsource/papers/07-return-incidence.tex\#L9-L135}{\emph{Weighted returns and repeated blocks}, Sections 1--4}, the \href{\tensorsource/notes/return-incidence.md}{original note} and the \href{\tensorsource/checks/atgd_return_incidence.py}{integer verifier}. This exposition shortens the cutoff using \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{J.\ C.\ Lagarias, \emph{Ternary Expansions of Powers of 2}, Lemma 2.2}.
+
+Both choices can already fail on the original bits. For example $11101100$ gives counts $\{0,1,2\}$ at one and $\{0,2,3\}$ at zero. Its periodic point is $251/13$. The argument leaves open the integer case for such terminal patterns. It has no conclusion about escaping trajectories.
+\end{document}

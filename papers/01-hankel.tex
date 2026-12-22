@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{selection}
+\begin{document}
+\paper{01}{Local Hankel rigidity}{When a Collatz label has a linear recurrence}
+\abstracttext{Suppose a label is unchanged along every shortcut Collatz edge inside $[1,3X]$. We prove that the first $\lfloor X/32\rfloor$ translates on $[X,2X)$ are linearly independent over any field unless the label is constant through $2X$. In the exceptional case the first two columns already agree. The proof extends a finite recurrence to the integers and uses two noncommuting affine substitutions. Applications give separate finite tests for cycles and escape.}
+
+\section{A local rank dichotomy}
+Write $T(2m)=m$ and $T(2m+1)=3m+2$. The shortcut combines each odd step of the ordinary map with the compulsory halving that follows. Restoring the intermediate states preserves boundedness and expands the shortcut cycle $1,2$ into $1,4,2$.
+
+Let $X\ge512$ and $L\ge3X$ be integers. A function $f\colon[1,L]\cap\mathbb Z\to K$ is an \emph{internal label} if $f(n)=f(Tn)$ whenever both arguments lie in this interval. We take $K$ to be any field. Put $N=\lfloor X/32\rfloor$ and set
+\[
+ C_j=(f(n+j))_{X\le n<2X},\qquad H=(C_0,\ldots,C_{N-1}).
+\]
+\begin{theorem}\label{main}
+For an internal label the following are equivalent.
+\begin{enumerate}
+\item The rank of $H$ over $K$ is less than $N$.
+\item The function $f$ is constant on the positive integers through $2X$.
+\item $C_0=C_1$.
+\end{enumerate}
+\end{theorem}
+The last two implications, from the second assertion to the third and from the third to the first, are immediate. The force of the theorem lies in the first implication. A relation might omit both $C_0$ and $C_1$. It must still force them to agree.
+
+\heading{A reversible recurrence.}
+Suppose the first and last nonzero coefficients of a relation occur at $l,u$, and put $d=u-l$. On $[X+l,2X-1+l]$ we have
+\[
+ \sum_{i=0}^d c_i f(y+i)=0,\qquad c_0c_d\ne0 .
+\]
+For $d>0$, extend the solution from its first $d$ entries in both directions to $g\colon\mathbb Z\to K$. The recurrence ensures agreement throughout $[X+l,2X-1+u]$. For $d=0$ the zero sequence works. In either case the translates of $g$ span a space of dimension at most $d$, and $g=f$ on
+\[
+ I=[X+N-1,2X-1]\cap\mathbb Z .
+\]
+\newpage
+\section{Five identities and two substitutions}
+Any subsequence $g(at+b)$ with $a>0$ also has translate dimension at most $d$. Indeed, its translates are restrictions of translates of $g$. A difference of two such sequences has translate dimension at most $2d$. If it vanishes at $2d$ consecutive integers it vanishes everywhere, since the shift on its translate space is invertible and its characteristic polynomial gives a reversible recurrence. The zero-dimensional case is immediate.
+
+Consider the following pairs. When both entries lie in $I$, their labels agree by the indicated paths. The largest intermediate value needed is at most $3X$.
+\[
+\begin{array}{ccl}
+\toprule
+\text{Left}&\text{Right}&\text{Path or common image}\\
+\midrule
+2t+1&3t+2&2t+1\to3t+2\\
+3t+1&4t+1&4t+1\to6t+2\to3t+1\\
+4t+1&6t+2&4t+1\to6t+2\\
+3t+2&4t+2&4t+2\to2t+1\to3t+2\\
+4t+2&6t+4&\text{both reach }3t+2\\
+\bottomrule
+\end{array}
+\]
+For each row $(pt+a,qt+b)$ the allowed integers $t$ run from $\lceil(X+N-1-a)/p\rceil$ to $\lfloor(2X-1-b)/q\rfloor$. Since $2/q-1/p\ge1/12$, there are at least $X/12-N/2-2\ge2(N-1)$ such integers. The five equalities therefore hold for $g$ on all of $\mathbb Z$.
+
+Write $A(t)=g(3t+1)$ and $B(t)=g(3t+2)$. The pairs give $A(t)=B(2t)$, $B(t)=A(2t+1)$ and $B(t)=g(2t+1)$. In particular
+\[
+ B(4t+2)=B(t),\qquad B(3t)=g(6t+1)=A(2t)=B(4t).
+\]
+\begin{lemma}
+A two-sided sequence $B$ of finite translate dimension satisfying these two identities is constant.
+\end{lemma}
+\begin{proof}
+Let $V$ be its translate span. On sequences write $Sh(t)=h(t+1)$ and $D_a h(t)=h(at)$. We must justify cancellation of the dilation operators on $V$.
+
+Since $D_4 S^{4j+2}B=S^jB$ for every integer $j$, the image $D_4 V$ contains $V$. Finite dimension makes $D_4$ an automorphism of $V$. Thus the $S^{4j+2}B$ span $V$, as do the $S^{4j}B$ by applying $S^{-2}$. Now
+\[
+ D_3S^{3j}B=S^jD_3B=S^jD_4B=D_4S^{4j}B .
+\]
+These images span $V$, so $D_3$ is also an automorphism. Commuting dilations gives $D_4D_3S^2B=D_3B=D_4B$, hence $D_3S^2B=B$.
+
+The substitutions $4t+2$ and $3t+2$ both preserve $B$. Composing in the two orders yields $B(12t+8)=B(12t+10)$. The map $D_{12}S^8$ is injective on $V$, so $S^2B=B$. Now $B(t)=B(4t+2)=B(0)$.
+\end{proof}
+\newpage
+
+\section{Recovering the whole prefix}
+The lemma makes $A$ and $B$ the same constant $c$. Thus $f$ takes value $c$ at every integer in $I$ prime to three. We first fill the interval $[X,X+2N]$. For $n=2^t z$ there with $z$ odd and $z\ge3$, put $m=2^t(3z+1)/2$. Halving to $z$, taking an odd step and reversing $t$ halvings gives
+\[
+ f(n)=f(m),\qquad 3\nmid m,\qquad 3n/2\le m\le5n/3\le85X/48 .
+\]
+Thus $m\in I$. When $z=1$ take $m=5n/4$ instead. It lies in $I$, is prime to three, and has label $f(1)$ by the path $5\to8\to4\to2\to1$. All the edges used stay inside the box.
+
+Subtract row zero of the original relation from row $i$, successively for $1\le i<X$. At index $X+i+u$ the last coefficient is nonzero and every earlier entry in the row already equals $c$. This proves constancy through $2X-1$. Every smaller positive integer below $X$ doubles into $[X,2X)$, and $f(2X)=f(X)$. This proves Theorem~\ref{main}.
+
+\heading{The exact rank for binary labels.}
+Suppose the columns are dependent. If the whole matrix is constant its rank is $0$ or $1$ according as $c$ is zero or nonzero. Otherwise let $m$ be the first index after $2X$ in the matrix with $f(m)\ne c$, and put $b=2X+N-1-m$. Subtract $C_0$ from each later column. The differences are supported in the bottom right $b$ by $b$ block. Reversing its columns gives a triangular matrix with nonzero diagonal $f(m)-c$. Thus the rank is $b$ plus one if $c\ne0$, and $b$ otherwise. For binary labels even the exact rank is independent of the field.
+
+\heading{What the two finite tests decide.}
+For $L=3X$, give a start label $1$ if it leaves the box or reaches $1$, and $0$ otherwise. The label is internal, including the edge from $1$ to $2$. A zero stays in a finite set and reaches an additional cycle. Conversely every such cycle inside the box has an odd member $z$ with $(3z+1)/2\le3X$, hence $z\le2X$. Dependence therefore means exactly that the box contains no additional cycle.
+
+For $L\ge3X$ instead label by remaining in the box forever. Dependence means that every start through $2X$ stays in the box. Existence of such a cap at arbitrarily large $X$ is equivalent to boundedness of every orbit. Small caps can fail even on finite excursions. For $X=2^k$, the start $2X-1$ reaches $3^{k+1}-1$ in $k+1$ odd shortcuts. The theorem supplies no general upper bound on the required cap.
+
+\sources
+\small
+The local argument is due to Anton Shakov's \href{https://github.com/antoshashakov/collatz-atg/blob/70692d15b19480cdc57046449151742f099dd73a/rigidity/hankel-windows.md}{Hankel windows} with a \href{https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/lean/LEDGER.md}{Lean record}. The exact prefix and applications follow \noteref{91f8969536}{Sven Ullrich's refinement} and \noteref{9d64fe6eda}{its independent check}. For comparison, \href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{K.\ M.\ Monks} studies sufficiency of arithmetic progressions for global convergence.
+\end{document}

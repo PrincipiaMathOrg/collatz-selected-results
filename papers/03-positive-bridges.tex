@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{selection}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\lgx}{\log_2}
+\begin{document}
+\paper{03}{Positive bridges}{Two counts of parity words separate Collatz cycles from escape}
+\abstracttext{We sample parity words for which the multiplicative part of every prefix is at least one and the final multiplier is less than two. With a suitable rational starting point in $(0,1]$, a uniformly positive fraction of these words can land at any one prescribed odd integer greater than one. The fraction decays exponentially with the target. Two deadlines for the next odd steps then give separate tests for an escaping orbit and an additional positive cycle. The proof uses elementary random walk estimates and no assumption about the density of an integer's predecessors.}
+
+\section{The two counts}
+Use the shortcut $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$, continuing after a visit to $1$. On rationals with odd reduced denominator use the parity of the numerator. An odd step in the following count means one application of the odd-to-odd map $U(y)=(3y+1)/2^{v_2(3y+1)}$ on positive odd integers. Its duration in shortcut steps is $v_2(3y+1)$. Let $D_n(y)$ denote the total duration of the first $n$ odd steps.
+
+For $n\ge1$ put $\gamma=\lgx 3$, $K=\lfloor\gamma n\rfloor$, $J=\lfloor8n/5\rfloor$ and $\delta=\gamma n-K\in(0,1)$. If $p_l$ counts the ones among the first $l$ letters of a binary word, let
+\[
+ \B_n=\{w\in\{0,1\}^{K}: p_K=n,\ Z_l=\gamma p_l-l\ge0\ \ (0\le l\le K)\}.
+\]
+We call these words positive bridges. A word \emph{places} a positive odd integer $y$ if some odd $1\le u\le3^n$ gives precisely that word for the first $K$ departures from $u/3^n$, with $T^K(u/3^n)=y$. Define
+\[
+ I_n(P)=\#\{(w,y): w\in\B_n,\ w\text{ places }y,\ D_n(y)\le P\}.
+\]
+\begin{theorem}\label{tests}
+In each row the assertion on the right is equivalent to
+$\liminf_{n\to\infty} X_n/|\B_n|=0$. When the assertion holds the ratio tends to zero.
+\[
+\begin{array}{ll}
+\toprule
+ X_n&\text{Assertion}\\
+\midrule
+ I_n(K)&\text{Every positive orbit is bounded.}\\
+ I_n(J)-I_n(K)&\text{The only positive shortcut cycle is }1,2.\\
+ I_n(J)&\text{Every positive integer reaches }1.\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+A witness at a single fixed $y$ must be visible for all large $n$. We first bound how long a typical bridge spends close to its lower boundary.
+\newpage
+\section{An exponential moment for boundary visits}
+Let $a=1/\gamma$ and $\theta=-a\lgx a-(1-a)\lgx(1-a)$. Constants in $\ll$ and $\asymp$ are absolute.
+
+\begin{lemma}\label{moment}
+For a uniform $w\in\B_n$ and some $c>0$,
+\[
+ |\B_n|\asymp \binom K n/K\asymp 2^{\theta K}K^{-3/2},
+ \qquad \sup_n \E_{\B_n} \exp(cL)<\infty,\qquad
+ L=\sum_{l=0}^K 2^{-Z_l}.
+\]
+\end{lemma}
+\begin{proof}
+Under independent Bernoulli$(a)$ letters, $Z_l$ is centered, with increments bounded in absolute value by one and variance $\sigma^2>0$ per step. All words with $n$ ones have the same probability, comparable to $2^{-\theta K}$. The probability of exactly $n$ ones is comparable to $K^{-1/2}$ by Stirling's formula since $0<n-aK<1$. Rotating at a lowest partial sum gives a nonnegative path, since the total is positive. There are at most $K$ preimages of any rotation. Thus the probability of $\B_n$ is at least a constant times $K^{-3/2}$.
+
+For either sign of the walk, survival above or at zero for $m$ steps from height $y\ge0$ has probability $O((1+y)/\sqrt{1+m})$. For $m\ge1$ and $y<b=\sqrt m$, stop at exit from $[0,b)$ or at time $m$. The stopped position has mean $y$ and lies in $[-1,b+1]$, so an upper exit has probability at most $(y+1)/(b+1)$. The function $(s+1)(b+1-s)$ has expected one-step change $-\sigma^2$. Summing to the bounded stopping time shows that its expected duration is at most $(y+1)(b+1-y)/\sigma^2$. Division by $m$ bounds survival without an upper exit. The other cases are immediate.
+
+Split a path into three nearly equal parts. Survival from $y$ with endpoint in $[h,h+1]$ requires survival of the first part and, reading backwards with reversed increments, survival of the last part from $h+1$. Given these parts, the middle sum lies in an interval of length one. Its atoms have spacing $\gamma>1$ and mass $O((1+m)^{-1/2})$ by the binomial bound. Independence gives
+\[
+ \Prob\{\min_{l\le m}(y+Z_l)\ge0,\ y+Z_m\in[h,h+1]\}
+ \ll(1+y)(1+h)b_m,\qquad b_m=(1+m)^{-3/2}.
+\]
+At $y=h=0$ this gives the matching upper bound for $\Prob(\B_n)$.
+
+Expand $L^r$ and order the times, at cost at most $r!$. For each of the $r+1$ pieces, including zero lengths, use the last estimate. An intermediate height in $[h,h+1)$ costs at most a constant times $(1+h)^2 2^{-h}$ including its weight. Sum these factors over integer $h\ge0$. The length sum is bounded by $C^{r+1} b_K$, since $\sum_{i=0}^m b_i b_{m-i}\ll b_m$ by splitting at $m/2$. Dividing by $\Prob(\B_n)$ gives $\E_{\B_n} L^r\le r!C_1^{r+1}$. The exponential series proves the claim.
+\end{proof}
+\newpage
+\section{Placing a specified integer}
+Every bridge begins with one. Write $0=S_0<\cdots<S_{n-1}$ for its one positions, $S_n=K$, and $d_i=S_i-S_{i-1}$. The bridge condition is $S_i\le\gamma i$, since the smallest height after each odd departure and before the next is attained at the end of the gap. Put
+\[
+ A_i=2^{S_i}/3^i,\qquad C_i=\tfrac13\sum_{j=0}^{i-1} A_j.
+\]
+The word places $y$ exactly when
+\begin{equation}\label{place}
+ 0<2^{-\delta}y-C_n\le1,\qquad u=2^K y-3^n C_n.
+\end{equation}
+Indeed, writing the states at these times as $v_i/3^{n-i}$ gives $v_{i-1}=2^{d_i}v_i-3^{n-i}$. Reversing from $v_n=y$ gives odd integers with precisely the indicated gaps. The inequality says $0<u\le3^n$ and forward iteration ensures positivity. The possible interval for $y$ has length $2^\delta<2$, so a bridge places at most one odd integer.
+
+\begin{proposition}\label{placeprop}
+There are absolute constants $c,C>0$ such that, for large $n$ and odd $3\le y\le n/12$,
+\[
+ c e^{-Cy}\le\Prob_{\B_n}\{w\text{ places }y\}\le C e^{-cy}.
+\]
+Uniformly in $n$, the probability of placing any $y>R$ is $O(e^{-cR})$.
+\end{proposition}
+\begin{proof}
+The tail follows from $y\le2(1+C_n)\le2(1+L/3)$ and Lemma~\ref{moment}. For the lower bound let $z=2^{-\delta}y$. Start along $S_i=\lfloor\gamma i\rfloor$, where $1/2<A_i\le1$. The quantity $Q_i=C_i+A_i$ starts at one, exceeds $i/6$, and increases by $A_i(2^{d_{i+1}}-2)/3\in[0,2/3]$. Stop at the first $p$ with $Q_p\ge z-11/12$. Then
+\[
+ p\le\lceil6y\rceil,\qquad 1/4\le z-Q_p\le11/12 .
+\]
+This also holds for $p=0$ since $z>3/2$.
+
+Append $b$ unit gaps, a free bridge of order $\ell=n-p-b-1$, and a final gap of length $K-\lfloor\gamma p\rfloor-b-\lfloor\gamma\ell\rfloor$. This length is positive since $\gamma(b+1)-b-1>0$. The walk stays nonnegative throughout, ending at $\delta$. If primes denote the free bridge, summing the geometric progression gives
+\[
+ C_n=Q_p+A_p(2/3)^b\left(\tfrac13\sum_{i=0}^{\ell}A'_i-1\right).
+\]
+Choose $M$ so at least half the free bridges have $L'\le M$, then fix $b$ with $(2/3)^b(1+M/3)\le1/24$. All retained choices satisfy \eqref{place}. They give distinct words, and $\ell\ge n/2-b-2$. By Lemma~\ref{moment}, $|\B_\ell|/(2|\B_n|)\ge c e^{-Cy}$ since $n-\ell\le6y+b+2$.
+\end{proof}
+\newpage
+\section{The two deadlines}
+We give the estimate needed on an unbounded orbit to justify the shorter deadline. The limiting mean gap alone would not settle the sign at $K$.
+
+\begin{lemma}
+If a positive shortcut orbit is unbounded, the sum of reciprocals of all its states is finite.
+\end{lemma}
+\begin{proof}
+The states are distinct. In $[2^k,2^{k+1})$ the first $k$ parity bits run through every word exactly once. Indeed, after fixing $i$ bits of the start the slope in the unread quotient at time $i$ is $3^s$ for some $s\ge0$. It is odd, so the next parity fixes the next bit. The number of starts with more than $3k/5$ ones is at most $2^k e^{-c k}$ by the binomial tail bound. For any other start $x$, composing the branches gives
+\[
+ T^k x\le 3^{3k/5}2^{-k}x+\tfrac12\sum_{j=0}^{k-1}(3/2)^j
+ \le 2\cdot 3^{3k/5}+(3/2)^k .
+\]
+On one nonrepeating orbit these images are distinct. Since $3^{3/5}<2$, the number of visited states in the interval divided by $2^k$ decays exponentially. Summing proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tests}]
+For an odd $y$ write $y_i=U^i y$. Then
+\[
+ \frac{2^{D_n(y)}}{3^n}
+  =\frac{y}{y_n}\prod_{i<n}\left(1+\frac1{3y_i}\right).
+\]
+On an escaping orbit the product is bounded by the lemma and $y_n\to\infty$, so $D_n(y)\le K$ eventually. On an eventually cyclic orbit, multiplication around the period gives limiting mean gap strictly above $\gamma$. On reaching $1$ that mean is $2$.
+
+An additional cycle has odd minimum $y\ge33$. For verification, the odd-step counts to $1$ for $1,3,\ldots,31$ in order are
+$0,2,1,5,6,4,2,5,3,6,1,4,7,41,5,39$.
+Starting at the minimum gives $2^{D_n(y)}\le(100/33)^n<2^{8n/5}$, hence $K<D_n(y)\le J$ eventually.
+
+Thus a single witness to failure in any row contributes a positive fraction for all large $n$ by Proposition~\ref{placeprop}. If there is no witness, the event fails eventually at each fixed odd $y$. Truncate at $R$, apply the uniform tail bound and let $R$ tend to infinity.
+\end{proof}
+
+\sources
+\small
+This exposition develops the \href{https://github.com/PrincipiaMathOrg/collatz-tensors/blob/fe835d0a0d8822e7fd70ec74d913f4715c90dd3d/papers/09-inverse-histories.pdf\#page=41}{positive bridges argument in \emph{Inverse histories}, pp.\ 41--45}, with a short proof of reciprocal summability. See \noteref{75b829abce}{Anton Shakov's note} for the rank interpretation. None of the three required upper estimates is known.
+\end{document}

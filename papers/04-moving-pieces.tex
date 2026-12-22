@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage{selection}
+\newcommand{\Nout}{N_{\mathcal S}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\bridgepath}{https://github.com/PrincipiaMathOrg/collatz-theorem-bridges/blob/a5c26350ef82cc318861f40bdbc54402c4ffa091/docs/arguments}
+\begin{document}
+\paper{04}{Denominators of rational cycles}{Cancellation in rational Collatz cycles}
+\abstracttext{Consider binary parity words of length $S$ with $K$ ones, $3^K<2^S<4^K$, and $r$ cyclic runs of ones. The reduced denominator of the periodic point has at least $(1/r-o(1))S$ binary digits when $r$ is fixed. Primitive words with two runs lose only $o(S)$ digits to cancellation. With three runs they can lose more than $S/4$. A second estimate permits linearly many runs when the word consists of a fixed number of long pieces with small rational fixed points and short connectors. We bound common polynomial factors by finite Fourier analysis before applying gcd estimates for units.}
+
+\section{Words and denominators}
+
+Read a binary word $W$ in time order, applying $x/2$ at zero and $(3x+1)/2$ at one. Write $S=|W|$, $K=\#1(W)$, and let $s_0<\cdots<s_{K-1}$ be the positions of the ones, numbered from zero. Composition gives
+\[
+ W(x)=\frac{3^Kx+P}{2^S},\qquad
+ P=\sum_{j=0}^{K-1}2^{s_j}3^{K-1-j},\qquad D=2^S-3^K .
+\]
+Throughout, $K<S<2K$ and $D>0$ for the full word. Its fixed point is $P/D$, with reduced denominator $q=D/\gcd(D,P)$. Moving the first bit $b$ to the end gives $2P'=3^bP+bD$, so $q$ is unchanged since $\gcd(D,6)=1$. All rotations have odd denominator. Reversing a step from such a rational $y$ gives $2y$ or $(2y-1)/3$, forcing the parity of the preceding numerator. Thus the itinerary is genuine and deterministic. A word is \emph{primitive} if it is not a proper power. A \emph{valley} starts a cyclic run of ones.
+
+\begin{theorem}\label{th:fixed}
+Fix $r\ge1$. As $S\to\infty$ through words with $r$ valleys,
+\[
+ \log_2\gcd(D,P)\le(1-1/r)S+o(S),\qquad
+ \log_2 q\ge S/r-o(S).
+\]
+For primitive words with two valleys, $\log_2\gcd(D,P)=o(S)$. There are primitive three-valley words of unbounded length with $\gcd(D,P)>2^{S/4}$.
+\end{theorem}
+
+In an extra positive integer cycle all states exceed one. Multiplying the step ratios gives $3^K<2^S<4^K$, so our range applies. Brox already proved finiteness for fixed valley count in the integer case. The theorem measures cancellation even for words whose periodic points are nonintegral.
+
+\newpage
+\section{The arithmetic inputs and a Fourier bound}
+
+Use natural logarithms except where a base is indicated. For $a/b$ in lowest terms set $h(a/b)=\log\max(|a|,|b|)$. Let $\mathcal S=\{\infty,2,3\}$. For nonzero rationals $f,g$ put
+\[
+ \Nout(f,g)=\sum_{p\ne 2,3}\max\{0,\min(v_p(f),v_p(g))\}\log p .
+\]
+Here $p$ runs through primes. We use two results about a tuple $x$ of positive rational $\mathcal S$-units (products of integer powers of $2,3$), of fixed dimension and maximum coordinate height $O(S)$.
+
+\heading{Fixed coefficients.}
+Suppose every fixed nontrivial character $x^a=\prod_i x_i^{a_i}$, $0\ne a\in\Z^n$, takes each value only finitely often along our sequence. For fixed coprime rational Laurent polynomials $f,g$ with nonzero evaluations we have $\Nout(f(x),g(x))=o(S)$. Indeed, apply Corvaja--Zannier and Levin in the form of \href{https://arxiv.org/pdf/1903.03876v1\#page=6}{Levin--Wang, Theorem 1.12(a)} for each $\epsilon>0$. Each exceptional translate of a proper algebraic subgroup lies in a level set of a nontrivial character. In one variable the claim follows directly from B\'ezout's identity.
+
+\heading{Moving coefficients.}
+Suppose instead $h(x^a)\gg_a S$ for each fixed nonzero $a$. The same conclusion holds for coprime polynomials of fixed positive degrees with individual coefficient heights $o(S)$. By \href{https://arxiv.org/pdf/1902.09109v2\#page=11}{Grieve--Wang, Theorem 3.1}, either the outside-$\mathcal S$ gcd is below $\epsilon\max_i h(x_i)$ on an infinite subsequence or there are exceptional subgroup translates by points of height $o(S)$. The latter would give a fixed nontrivial character of height $o(S)$ on a subsequence. Apply the dichotomy to any putative violating subsequence.
+
+For both inputs clear Laurent monomials separately, leaving no coordinate factors. These monomials evaluate to units. Scalar normalization of boundedly many coefficients of height $o(S)$ costs $o(S)$ by clearing denominators and dividing out content. A monomial alone gives the bound directly.
+
+\begin{lemma}\label{lem:fourier}
+Let $F=ct^d-1$ with $c>0$, $d\ge1$. Write a Laurent polynomial $G$ in the other variables with coefficients $Q(t)$. If one $Q$ reduces modulo $F$ to a nonzero polynomial with at most $l$ terms of degrees below $d$, then $\deg\gcd(F,G)\le d(1-1/l)$, taking the gcd monic in $t$.
+\end{lemma}
+\begin{proof}
+Write the reduction as $\sum_{k=0}^{d-1}a_k t^k$ and let $v_k=a_kc^{-k/d}$. On $t=c^{-1/d}\zeta^j$, $\zeta$ a primitive $d$th root, the values of $Q$ are the discrete Fourier transform of $v$. Their squared moduli sum to $d\|v\|_2^2$ by orthogonality and each is at most $l\|v\|_2^2$ by Cauchy--Schwarz. At least $d/l$ roots therefore fail to annihilate this coefficient. The roots of $F$ are simple, and a common root must annihilate every coefficient of $G$.
+\end{proof}
+
+\newpage
+\section{The fixed number of valleys}
+
+Rotate to $W=\prod_{i=1}^r1^{a_i}0^{b_i}$ in concatenation order, with $a_i,b_i>0$. For any segment $B$ set $R(B)=2^{|B|}/3^{\#1(B)}$ and $G(B)=P(B)/3^{\#1(B)}$. Its inverse map is $y\mapsto R(B)y-G(B)$. Thus $G(BC)=G(B)+R(B)G(C)$. Put
+\[
+ u_i=(2/3)^{a_i},\quad v_i=2^{b_i},\quad z_i=\prod_{j<i}u_jv_j,\quad
+ R=z_{r+1},\quad F=R-1,\quad G=G(W)=\sum_{i=1}^r z_i(1-u_i).
+\]
+Since $F=D/3^K$, we have $\Nout(F,G)=\log\gcd(D,P)$.
+
+\heading{Removing constant characters.}
+Start with any sequence violating the desired upper bound by a fixed positive multiple of $S$. Pass to a subsequence on which each character of $(u,v)$ is either constant or takes each value only finitely often. This follows by successive extraction over countably many characters and a diagonal subsequence, discarding finitely many initial terms for a basis of the eventually constant characters. Their lattice is saturated by positivity. It splits into its pure $u$ and pure $v$ parts. Indeed constancy of $u^a v^b$ forces the exponent of three to be constant, hence $u^a$ constant, and then $v^b$ constant.
+
+Complete bases for these two lattices to integral bases in their respective factors. This is possible by the elementary divisor theorem. Absorb the constant coordinates into coefficients. The remaining characters give unit coordinates of height $O(S)$ meeting the fixed-coefficient hypothesis. Both $\prod u_i$ and $\prod v_i$ vary since $K,S-K\to\infty$. Thus $R=ct^d$ for a constant positive unit $c$ and a primitive character $t$ with nonzero projections on both factors. Complete $t$ to a basis $(t,y)$.
+
+\heading{Counting common factors.}
+In any one coefficient of $y^\alpha$ in $G$, each index $i$ contributes at most one term after combination. Indeed, $z_i$ and $z_i u_i$ can have equal $y$-parts only if the pure $u$ character of $u_i$ is a multiple of that of $t$, hence zero. Also some coefficient is nonzero at $t=c^{-1/d}$. Keep the $u$ coordinates of a tuple fixed and vary the free $v$ coordinates over positive reals until $R=1$, possible since its $v$ projection is nonzero. There $G>0$ because $u_i<1$.
+
+By Lemma~\ref{lem:fourier}, the monic common factor $H$ has degree at most $d(1-1/r)$. Apply the fixed input to $F/H,G/H$. Since $d\,h(t)=h(R)+O(1)=S\log 2+O(1)$, we get
+\[
+ \Nout(F,G)\le h(H(t))+o(S)\le(1-1/r)S\log 2+o(S).
+\]
+Indeed the positive valuations of $H(t)$ cost at most its log numerator. This contradicts the violation.
+
+\newpage
+\section{The change at three valleys}
+
+\heading{Two valleys.}
+Run the preceding extraction on a putative primitive two-valley sequence with $\log\gcd(D,P)\gg S$. We show $H=1$. A common root would require cancellation separately in every group of terms with the same $y$-part in
+\[
+                  1-u_1+u_1v_1-u_1v_1u_2 .
+\]
+If either $u_i$ is constant, combine its two terms. The result is nonzero since $u_i<1$. The other $u_i$ varies, so its two terms have distinct $y$-parts. At least one group contains a single nonvanishing monomial.
+
+Otherwise there must be two pairs, each joining different indices. Pairing the second term with the third and the fourth with the first would force $v_1,v_2$ constant. Indeed the unsigned ratios $v_1,R/v_2$ would both have zero $y$-part, and a pure $v$ character with that property is constant. This contradicts $S-K\to\infty$.
+
+The remaining pairing joins first to third and second to fourth. At a common root, setting the other coordinates to one gives
+\[
+                  u_1v_1=u_2v_1=-1,\qquad R=1.
+\]
+Hence $u_1=u_2$ and $v_1=v_2$ there. The two ratios $u_1/u_2$ and $v_1/v_2$ have zero $y$-part by the pairing and $R=ct^d$. Each is pure in one factor and so is constant. Both equalities therefore hold on the original tuples, making their words squares. This proves the stronger gcd estimate.
+
+\heading{Three valleys.}
+For $n\ge1$ set $U=1^{3n}0^{2n}$ and $V=0^{2n}1^{3n}$. The cyclic one-runs of $UVVU$ have lengths $3n,3n,6n$. The unique longest run proves primitivity. Write $X=2^{5n}$, $Y=3^{3n}$. Then $S=20n$, $K=12n$, $X>Y$ and
+\[
+ D=X^4-Y^4,\qquad P=P(U)(Y^3+X^3)+P(V)(XY^2+X^2Y).
+\]
+Both are divisible by $X+Y>2^{S/4}$. By contrast, if powers are allowed, the factor $(X^r-Y^r)/(X-Y)$ for $U^r$ shows the general estimate is sharp for each $r$.
+
+\heading{Recovering the denominator.}
+By \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2(1)}, with $p=K$, $q=S$ in that lemma,
+\[
+ \Delta=S\log 2-K\log 3\ge\frac{\log 3}{1200S^{13.3}}.
+\]
+Since $1-e^{-\Delta}\ge\Delta/(1+\Delta)$, we have $\log D=S\log 2-O(\log S)$. Subtracting the log gcd proves the denominator assertion of Theorem~\ref{th:fixed}.
+
+\newpage
+\section{Long pieces with small fixed points}
+
+For nonempty $B$, the affine fixed point $C(B)=G(B)/(R(B)-1)$ exists by unique factorization. It may be negative or zero. Its reduced denominator is odd.
+
+\begin{theorem}\label{th:moving}
+Fix $L\ge2$ and $\eta>0$. Let $S\to\infty$ through primitive words in the range of Section 1 with a decomposition
+\[
+ W=U_1 E_1\cdots U_L E_L,\qquad
+ |U_i|\ge\eta S,\qquad \sum_i |E_i|=o(S),\qquad
+ \max_i h(C(U_i))=o(S).
+\]
+The connectors $E_i$ are arbitrary, possibly empty. Then $\log_2 q\ge S/L-o(S)$.
+\end{theorem}
+
+\heading{Proof.}
+Set $C_i=C(U_i)$, $B_i=(C_i+G(E_i))/R(E_i)$, and $z_i=R(U_1E_1\cdots U_{i-1}E_{i-1})$, so $z_1=1$. Each $B_i$ has height $o(S)$ by the affine formula. The inverse composition rule gives
+\[
+ F=z_{L+1}-1=D/3^K,\qquad
+ G=\sum_{i=1}^L(z_{i+1}B_i-z_i C_i)=P/3^K .
+\]
+
+Along a putative violating sequence take limits of the exponents of two and three in $z_2,\ldots,z_{L+1}$ after division by $S$. These limits define two real linear forms on the integer character lattice. Their joint kernel in that lattice is saturated. Choose a basis of the kernel and extend it to an integral basis. The kernel monomials are units of height $o(S)$, so absorb them into the coefficients. Every fixed nontrivial character in the remaining variables has height $\gg S$, with the implicit constant depending on the character. Indeed at least one scaled exponent has nonzero limit. All coordinates have height $O(S)$.
+
+The final ratio has exponent $S$ at two. A further fixed integral basis change therefore gives $z_{L+1}=ct^d$, with $d\ge1$ fixed and $c$ a positive unit of height $o(S)$. Denote the other variables by $y$. Modulo $F$ we have
+\[
+                  G\equiv\sum_{i=1}^L z_i(B_{i-1}-C_i),\qquad B_0=B_L.
+\]
+The monomials $z_i$ remain distinct after reducing $t$-exponents modulo $d$. A coincidence would imply that $z_i/z_j$ divided by an integral power of $z_{L+1}$ has height $o(S)$. But its exponent at two is a difference of prefix lengths minus a multiple of $S$, of absolute value at least $\eta S$ since both complementary arcs contain a long piece.
+
+\newpage
+\heading{Why a coefficient survives.}
+If every $B_{i-1}=C_i$, then each connector carries $C_{i-1}$ forward to $C_i$, indices read cyclically. Each $U_i$ fixes $C_i$. This gives a closed rational itinerary, with odd denominators throughout by reversing from the endpoints. From $C_1$ the deterministic itinerary repeats after both $|U_1|$ and $S$ steps. Its period divides their gcd, contradicting primitivity. By distinctness of the reduced monomials, some coefficient of a $y$-monomial is nonzero modulo $F$, with at most $L$ terms.
+
+\heading{The moving gcd.}
+Lemma~\ref{lem:fourier} bounds the degree of the monic common factor $H$ by $d(1-1/L)$. Its coefficients have height $o(S)$. Indeed each root of $ct^d-1$ has absolute logarithmic height $h(c)/d$ and each coefficient is a sum of boundedly many products of these roots. Here we use the standard height inequalities for algebraic numbers, $h(ab)\le h(a)+h(b)$ and $h(a+b)\le h(a)+h(b)+\log 2$, obtained from the local triangle inequalities. Division by monic $H$ after clearing Laurent monomials preserves the $o(S)$ coefficient bound since degrees are bounded. Pass to a subsequence of fixed degrees for the coprime quotients.
+
+The moving input now gives $\Nout(F/H,G/H)=o(S)$ on evaluation. As $d\,h(t)=S\log 2+o(S)$, the polynomial height bound gives
+\[
+ \log\gcd(D,P)\le h(H(t))+o(S)
+ \le(\deg H)h(t)+o(S)\le (1-1/L)S\log 2+o(S).
+\]
+The estimate for $\log D$ in Section 4 contradicts the assumed violation.\hfill$\square$
+
+\heading{Scope.}
+A power of a word of length $o(S)$ has the same fixed point as its base, of height $o(S)$ by the affine formula. For instance $(110)^{2n}(100)^n$ has $3n$ valleys, $S=9n$, $K=5n$, and $D>0$. A unique transition from a two-bit run of ones to a single one proves primitivity. Theorem~\ref{th:moving} gives $\log_2 q\ge S/2-o(S)$. Neither theorem gives an effective cutoff or uniformity in the number of pieces. General cycle exclusion remains open.
+
+\sources
+\small
+The arguments develop the campaign's \href{\bridgepath/fixed-r-proof.md}{fixed-valley} and \href{\bridgepath/moving-blocks.md}{moving-piece} notes, prompted by \noteref{fa81f5b7d0}{the question in Section 5 of an earlier note}. For rational cycles see \href{https://www.math.ch/norbert.hungerbuehler/publications/Optimal_bounds_for_the_length_of_rational_Collatz_cycles.pdf}{Halbeisen and Hungerb\"uhler, Lemmas 1--2}. For integer cycles see \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa92/aa9229.pdf\#page=1}{Brox, Theorem 1.1 and Corollary 1.2}.
+
+The external estimates used above are \href{https://arxiv.org/pdf/1903.03876v1\#page=6}{Levin and Wang, Theorem 1.12(a)}, \href{https://arxiv.org/pdf/1902.09109v2\#page=11}{Grieve and Wang, Theorem 3.1}, and \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2(1)}. The arguments here are paper proofs without Lean verification.
+\end{document}
