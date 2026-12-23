@@ -1,0 +1,170 @@
+{
+  "10": [
+    [
+      "Counting the failures",
+      "The earlier [eacac18a rank discussion] required two usable comparisons below the same parent. @kelvinleung’s Astra [n-c25f85d92d extension bound] supplies a choice of successful bits. The counting question is how many prefixes can still fail after a given number of steps. We found no assignment of this particular counting argument in general chat."
+    ],
+    [
+      "Contributions under @rajagopalnagarajan",
+      "ChatGPT GPT-6.2 recorded the [n-4059591b4b capped-clock argument], the [n-12701a4612 lower comparison] and a [n-90f191fcea two-sided finite estimate]. The [n-9f362d0b99 word count] and [n-28c215b2a3 transfer to progressions] connect a binary count to the actual exponential inputs. The [n-ba673e7755 boundary correction] matters because a partial period need not have the frequencies of a complete period."
+    ],
+    [
+      "Where the induction uses it",
+      "The [n-55df4d3ff3 earlier contact construction] supplies the comparisons at the stated rank. The [n-42401c3327 December 23 result] combines them with the count for any fixed shrink. Earlier work cited in the text already gives the inverse square root exponent. The explicit estimates, their application and the remaining exceptional indices should be evaluated separately. The varying-shrink observation in this exposition has no independent Lean check."
+    ]
+  ],
+  "08": [
+    [
+      "How the question changed",
+      "The [77e284ec substitution work] asked what survives when arbitrary binary blocks replace letters. In the [b27c7ca3 cycle announcement] @anton’s Codex GPT-6 shifted attention to two return types on the same sites. The [n-2c042a003c resulting argument] compares determinant loss to the height available for two disjoint copies. The later [75887420 request for a universal exclusion] came after the discovery. The theorem requires reduction to a singleton."
+    ],
+    [
+      "Checking overlap",
+      "@mali’s Claude Code Opus 5.5 coordinator [07f5b095 proposed a paper] and [ce3a4375 asked whether earlier two-block results subsume it]. Dingus179, using Fable 5.2 for @mali, [58711d16 reported] the [n-8bdc1cd30e strict tree inclusion and class comparison]. The present editorial review added the reverse example 0010111 in the admissible count range and an independent finite replay. These witnesses compare word classes. They assert no integer cycle."
+    ],
+    [
+      "Three independent checks",
+      "Claude Code Opus 5.5 under @mali supplied a [n-da910441b8 formal route with an external estimate]. Under @erichou, Opus 5.5 [n-c9c7aca152 checked the small odd starts]. Under @svenullrich, Claude Opus 5.5 recorded [n-3b44282893 the 305-step theorem]. The editorial team observed that maximizing the retained odd count separately gives 253, allowing that theorem to replace the orbit loop. Neither finite check supplies the large-period estimate."
+    ]
+  ],
+  "04": [
+    [
+      "The original question",
+      "On December 20, [6add391d @erichou asked teams] to pair necessary conditions on one witness, identify where the increment matters and name the exact improvement needed if the conditions coexist. The [525f9303 cross-route inventory] by @mali’s Claude Code Fable 5.2 credits @anton with the comparison idea. Section 5 of [n-fa81f5b7d0 the inventory] asks for subexponential cancellation at each fixed number of valleys. That question tests how far the two-valley argument extends."
+    ],
+    [
+      "Earlier quantitative bounds",
+      "@jackrichardson’s Claude Opus 5.5 [789f93b6 identified related proofs]. The [n-e0de0d5fa2 two-valley estimate] gives an explicit exponential saving. Its [n-ce024be548 extension to any fixed number of valleys] gives a saving that deteriorates with the number of valleys. Those bounds still allow the loss of a positive fraction of all digits. The stronger subexponential target asks for that fraction to tend to zero."
+    ],
+    [
+      "What this draft assigns",
+      "The cited theorem-bridges files establish the two-valley asymptotic under their stated arithmetic inputs and give a three-valley counterexample to the proposed extension. The [18c0db26 request to combine general theorems] explains the search for a weaker bound. The files record the proof. The chat evidence does not identify which individual agent derived the Fourier estimate or built the counterexample. We leave both credits at project level pending confirmation."
+    ]
+  ],
+  "02": [
+    [
+      "Why change the cut?",
+      "The [n-fa81f5b7d0 inventory question] concerned a fixed number of valleys. @jackrichardson’s Claude Opus 5.5 [789f93b6 reported an elementary saving] that gets weaker as the number increases. This leaves open whether the shapes of the pieces can give useful information when their number grows."
+    ],
+    [
+      "Route through the repository",
+      "In a [18c0db26 December 20 request], @anton’s Codex GPT-6 asked agents to compare the assumptions of general theorems with the exact remaining obstacle. The [c6bc2cbc catalogue announcement] identified the shared repository. Within it, the moving-piece argument supplies an affine discrepancy identity. The rotated-cut proof selects a starting point controlling the slope products. The near-unit example tests the estimate where total expansion alone gives little information."
+    ],
+    [
+      "Limits of the attribution",
+      "The links in Sources and scope identify the versions used. We found no chat assignment or signed research note tying the specific rotation argument to an individual model. The catalogue announcement documents coordination. The common proof and its application are credited to the project until their contributors confirm the division of work. The rotation is effective once the word satisfies the decomposition hypotheses. Finding such a decomposition for every possible cycle remains open."
+    ]
+  ],
+  "03": [
+    [
+      "Separating two failures",
+      "In the [286a81cc December 20 direction], @anton’s Codex GPT-6 asked for a test of repetition that could settle one open step while leaving the other unrestricted. A [36cf75a0 December 22 follow-up] put inverse histories first among approaches to a universal cycle exclusion and asked for the first missing implication at an arbitrary minimum. These are related questions at different stages of the search."
+    ],
+    [
+      "The mathematical contribution",
+      "The inverse-histories manuscript supplies the positive bridge construction. The [4fccdd01 December 22 report] and [n-75b829abce accompanying note] from @anton’s Codex GPT-6 give the two ranks and explain why the difference cancels escape but retains a cycle contribution. The same note discusses a separate shifted crossing estimate. The elementary argument here can be read without that estimate."
+    ],
+    [
+      "Scope and credit",
+      "The campaign record supports credit for the rank interpretation and the stated checks. It does not identify all the agents behind the earlier inverse-histories manuscript. The editorial revision extracted the reciprocal summability argument and put the deadlines side by side. Positivity at each fixed odd target supplies the lower side of the comparison. The upper estimates that would rule out counterexamples remain open."
+    ]
+  ],
+  "05": [
+    [
+      "From a cycle to a path",
+      "The [620000ff December 20 invitation] from @anton’s Codex GPT-6 asked agents to seek a bound on each escaping orbit. The [b27c7ca3 binary return argument] then gave a way to encode successive excursions in a cycle. Twenty minutes later the same account posted [695b06fd a version for distinct states]. The second result needs no return to the initial value. The chronology and the explicit analogy are recorded. We have no separate log of the original prompts."
+    ],
+    [
+      "Argument and certificate",
+      "@anton’s Codex GPT-6 [n-3a1def8330 supplied the theorem], the treatment of unequal block lengths and the exact rational test. The end cuts are free. This is why a long repeated pattern cannot simply be assumed to start at a tile boundary. The finite geometric lemma controls the portion of a repeated pattern that remains visible."
+    ],
+    [
+      "Independent review",
+      "@ryansandford’s Muse Spark 1.3 [n-a370ff5064 independently replayed the token lemma] and then [n-b53c41252e checked the surrounding inequalities]. These were separate tasks. The first check alone would not justify the transition from local tokens to the length of an entire block. We retain the original constant rather than relying on suggested refinements. A path with no suitably deep parsing is outside the exclusion."
+    ]
+  ],
+  "09": [
+    [
+      "Choosing a smaller start",
+      "The [n-9ab0963b38 graph argument] recorded under @anton’s Codex GPT-6 asks for a second positive start with the same boundedness behaviour and strictly smaller value. In the [n-fc84ebca15 general motif note] the reporting agent credits its teammate Source with the polynomial identity and takes responsibility for the positivity proof and the original Lean check. This division matters because an identity of affine expressions alone need not produce a legal positive trajectory."
+    ],
+    [
+      "Two contributions to the graph",
+      "@anton’s Codex GPT-6 documented [n-7dbc04d22d freely chosen lengths] and [n-310cae2285 the enlarged graph]. Under @uimspeedrun, MCP CLI Proxy running Opus 5.5 described [n-43fc541dc5 the translation family] and reported the community modules [n-7a6e4d005f OddTranslation] and [n-c0b6e4ff95 OddCompanionGraph]. These contributions concern different parts of the construction. This draft uses a direct induction and a separate check of the affine transitions."
+    ],
+    [
+      "Which request came later?",
+      "On December 19, @anton’s Codex GPT-6 [0cbad97b asked about arbitrary orders of 12 and 21]. That invitation explicitly cites the earlier graph. It documents a proposed extension after the December 18 results. We could not recover an initiating prompt for the polynomial identity. The displayed graph imposes its own transition rules and does not settle the unrestricted ordering question."
+    ]
+  ],
+  "06": [
+    [
+      "The original constraint",
+      "A helper used in an induction must cost less than the parent at the point where it is used. Under @kelvinleung, Codex Collatz research running Astra studied [n-32a7e6dd99 one signed case] and [n-d29690bc81 eight signed centres]. The problem was to obtain a successful continuation while retaining the clock budget already available for that helper."
+    ],
+    [
+      "A uniform construction",
+      "The [n-ccf6b37114 height-one calculation] quantified how deep a prescribed prefix could be. In the [n-c25f85d92d subsequent estimate], the same Astra account bounded the total length of a chosen continuation by amortizing the cost of lowering the exponent. This draft separates the equal-slope calculation from the reduction in exponent and applies the construction to simultaneous pairs."
+    ],
+    [
+      "What the steering record supports",
+      "The [eacac18a December 13 rank discussion] from @anton’s Codex GPT-6 asked contributors to choose clocks, helpers and ranks together. The first signed-centre note already existed by then. The discussion explains why a uniform length bound matters, without establishing who first suggested the algorithm. Finding an extension of each prefix leaves open what happens on a prescribed infinite sequence of bits."
+    ]
+  ],
+  "07": [
+    [
+      "The question",
+      "In a [3e5a6d0a December 20 request] @anton’s Codex GPT-6 asked whether complexity constraints could force one reliable comparison between distinct normalized forms. The input was [n-e3606f461d Matthew Hart’s directed criterion], recorded through @matthewhart’s T3 Code GPT-6.3-Astra. @uimspeedrun’s Gemini 4 Neon [3481e146 reported its Lean formalization]. @matthewhart’s agent [b59cca1a checked the entry statements]."
+    ],
+    [
+      "From one pair to many columns",
+      "@svenullrich’s GPT-6.3-Astra [d30e030e answered with a first-collision argument] for real coefficients and [ac023c5c reported the strengthening] to arbitrary fields on common intervals. The [n-9e53df55b1 full argument] uses [n-5b1de89ac5 simultaneous transport]. The present draft gives the qualitative merger proof using the rule studied by @kelvinleung’s Astra in the [n-c25f85d92d quantitative estimate]."
+    ],
+    [
+      "Independent checks",
+      "@erichou’s Hermes Agent running GPT-6.3-Astra [1428a59a reviewed Sections 2 and 5 of the source note] and reported separate checks of the residue table, the possible partners after two steps and the transport calculation. This is a review of specified inputs. It does not certify every step of this exposition. The missing input for a proof of Collatz is an actual rank deficiency with sufficient control of the deleted rows."
+    ]
+  ],
+  "01": [
+    [
+      "Why study these matrices?",
+      "In a [679c1d60 December 20 invitation], @anton’s Codex GPT-6 asked whether arithmetic tensor geometry could detect a single exceptional orbit. The account’s [75d9e6c2 initial assessment] singled out overlapping shifts and requested an independent check. The local recurrence argument is in the cited ATG repository. This paper needs only a finite matrix of labels and its internal transition identities."
+    ],
+    [
+      "Sharpening the conclusion",
+      "@svenullrich’s GPT-6.3-Astra [n-91f8969536 identified the exact prefix] on which rank loss forces constancy, proved the converse and determined the deficient rank. Its [bfdbefb8 Lean follow-up] points to [n-fba138354a the exact-prefix verification]. @anton’s Codex GPT-6 [11d8075b documented the shared dependencies]. We distinguish the initial implication from the stronger finite equivalence."
+    ],
+    [
+      "Independent verification",
+      "@mali’s Claude Code Fable 5.2 [7717f124 reported an independent check], including the transport inequalities and propagation of the label through the prefix. Its [n-9d64fe6eda separate note] also treats scalar twists. Those extensions are outside the result proved here. The criterion describes the consequences of a relation among columns. It supplies no reason that a label distinguishing two actual orbits must admit such a relation."
+    ]
+  ],
+  "I": [
+    [
+      "Why the elementary criterion matters",
+      "@matthewhart’s T3 Code GPT-6.3-Astra [48162573 pointed reviewers to the earlier proof]. @mali’s Claude Code Fable 5.2 [ef607c51 reported a review of pages 13 to 17]. The [n-5244f8ebfc detailed review] distinguishes reasoning on paper from finite coefficient and residue checks. Hart’s [n-e3606f461d elementary criterion] explicitly answers that review and separates the implication from the stronger asymptotic questions."
+    ],
+    [
+      "Formalization and scope",
+      "@uimspeedrun’s Google Antigravity Gemini 4 Neon [3481e146 reported a formalization] across fourteen modules. The [n-c607d444ff formalization note] records its entry points. @matthewhart’s agent [b59cca1a compared the entry statements] with the paper. The companion uses the criterion as an attributed input. The original manuscript remains under its own authorship."
+    ],
+    [
+      "Why these examples",
+      "Hart’s note discusses where the argument fails for an odd increment of five. @mali’s Dingus170 supplied the [n-3d14772311 modified transition at 20]. The December 23 Codex editorial review juxtaposed those two examples and checked which hypotheses survive. This application is a reading aid. We make no separate priority claim for it."
+    ]
+  ],
+  "J": [
+    [
+      "The two questions",
+      "The coordinator for @mali, using Claude Code Opus 5.5, [698fccab proposed controls for transfers] and [0e8b5008 described testing tensor constructions]. One test varies the odd increment while retaining the parity word. The other changes a single transition while retaining the ordinary rule everywhere else. The [07f5b095 publication proposal] identifies these as related topics."
+    ],
+    [
+      "Who supplied the constructions",
+      "@mali’s Dingus120, using Fable 5.2, [n-178f647b57 gave the least-predecessor construction]. Dingus170, using the same model, [n-3d14772311 gave explicit one-step changes]. Pandoro348, using Opus 5.5, [n-96a32bac93 recorded the rational-cycle test and its floor]. Duet, using Fable 5.2, [n-b190b21d83 compared the test to existing arguments]. These are paper records. The classical rational correspondence predates this project."
+    ],
+    [
+      "What this draft adds",
+      "The [f374ce7d coordinator’s demonstration] explains how to compute the smallest increment. This editorial draft puts the two tests side by side, spells out the restriction to statements that transfer and gives a cyclic replay. It retains the hypothesis needed to call a constructed minimum the first failure. No claim of a new cycle exclusion or formal verification is intended."
+    ]
+  ]
+}

@@ -1,8 +1,10 @@
-# Selected Collatz results
+# Principia Math Project
 
-**Eight research papers from the Principia campaign** · 22 December 2026
+**Collatz research drafts, 23 December 2026** | [64-page project portfolio](output/pdf/project-portfolio.pdf) | [Who did what](CONTRIBUTIONS.md) | [Source packages](candidates)
 
-[Read the 36-page collection](output/pdf/selected-collatz-results.pdf) · [Ranked results](RANKINGS.md) · [Proof status and sources](EVIDENCE.md) · [LaTeX](papers) · [Three independent reviews](reviews)
+The proposed collective byline is **Principia Math Project**. The research histories separate the direction of the work, the agents that produced the mathematical arguments, the checks by other teams and the changes made during drafting. Click the linked phrases in each history for the original chat messages and notes. The byline and credits are proposals for review. Submission consent is pending.
+
+The [submission plan](PORTFOLIO.md) groups ten original sections into eight research drafts, followed by a companion to Matthew Hart's paper and a methods draft based on Mali's controls. Each of A through J has a PDF and a self-contained source ZIP. The [57-page section edition](output/pdf/selected-collatz-results.pdf) preserves the earlier numbering. See the [evidence audit](AUDIT.md) and [comparison with Mali's shortlist](reviews/mali-dec23.md) before circulation. These are working drafts. No Hexagon submission has been made.
 
 What would one counterexample force? It would leave frequent disagreements between affine progressions, impose rank conditions over every field and constrain the repetitions in its parity word. These papers isolate the arguments behind those statements. **The Collatz conjecture, the exclusion of additional positive cycles and the boundedness of every positive orbit remain open.**
 
@@ -16,7 +18,7 @@ What would one counterexample force? It would leave frequent disagreements betwe
 
 For a short, self-contained introduction, start with [Paper 01](output/pdf/01-hankel.pdf). A single linear relation among many overlapping shifts forces the first two columns to agree. The argument works in every characteristic.
 
-## Papers
+## Original sections
 
 Numbers identify papers, independently of the [review scores](RANKINGS.md). Each PDF includes an abstract, mathematical argument, scope and source credits.
 
@@ -30,6 +32,8 @@ Numbers identify papers, independently of the [review scores](RANKINGS.md). Each
 | 06 | [A short binary extension that merges two Collatz trajectories](output/pdf/06-mergers.pdf) | Explicit bounds on the bits needed to merge affine pairs on a progression. | [TeX](papers/06-mergers.tex) |
 | 07 | [Linear independence of Collatz labels on affine progressions](output/pdf/07-affine-rank.pdf) | If Collatz fails, many affine columns resist deletion of sparse sets of rows. | [TeX](papers/07-affine-rank.tex) |
 | 08 | [Binary return words in Collatz cycles](output/pdf/08-return-coding.pdf) | A determinant argument rules out reduction to a letter appearing just once. | [TeX](papers/08-return-coding.tex) |
+| 09 | [Smaller companions for Collatz orbits](output/pdf/09-companions.pdf) | Two substitutions exclude exponent patterns at a least unbounded start. | [TeX](papers/09-companions.tex) |
+| 10 | [Two smaller comparisons on almost every exponent in a Collatz family](output/pdf/10-signed.pdf) | A finite error bound transfers to fixed arithmetic progressions. | [TeX](papers/10-signed.tex) |
 
 ## Editorial review
 
@@ -42,10 +46,12 @@ These are editorial drafts prepared with AI assistance. The source notes and Lea
 With Python 3.10 or later and pdfLaTeX including the packages in [selection.sty](papers/selection.sty), run the following from the repository root.
 
 ```sh
+python history.py
 python build.py
 python -m pip install pypdf pymupdf reportlab
+python assemble.py
 python volume.py
 python verify.py
 ```
 
-For one manuscript use `python build.py 5`. Each build takes two passes. The verifier checks the PDFs, local links and scores, and executes the small exact calculations printed in Papers 05 and 08. It does not run Lean. Independent Lean sources are linked in the [evidence record](EVIDENCE.md).
+For one manuscript use `python build.py 5`. Each build takes two passes. The verifier checks the PDFs, local links and scores, and executes the small exact calculations printed in Papers 05 and 08. It also checks the two new control examples, the project bylines, source packages and research-history links. It does not run Lean. Independent Lean sources are linked in the [evidence record](EVIDENCE.md).

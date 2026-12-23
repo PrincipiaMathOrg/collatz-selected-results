@@ -57,10 +57,11 @@ def verify_links_and_scores():
     print("Local links and 16 scores passed.")
 
 
-def verify_volume():
-    pdfs = sorted(OUT.glob("[0-9][0-9]-*.pdf"))
-    require(len(pdfs) == 8, "Expected eight papers")
-    volume = fitz.open(OUT / "selected-collatz-results.pdf")
+def verify_volume(portfolio=False):
+    pdfs = sorted((ROOT / "candidates").glob("[A-J]-*.pdf")) if portfolio else sorted(OUT.glob("[0-9][0-9]-*.pdf"))
+    require(len(pdfs) == 10, "Expected ten papers")
+    volume = fitz.open(OUT / ("project-portfolio.pdf" if portfolio else "selected-collatz-results.pdf"))
+    require(volume.metadata["author"] == "Principia Math Project","Byline")
     offset = 1
     starts = []
     for file in pdfs:
@@ -68,7 +69,13 @@ def verify_volume():
         paper = fitz.open(file)
         source = ROOT / "papers" / file.with_suffix(".tex").name
         title = PdfReader(file).metadata.title
-        require(title and title in source.read_text(encoding="utf-8"), file.name)
+        if portfolio:
+            import zipfile
+            with zipfile.ZipFile(file.with_suffix(".zip")) as archive:
+                proof = archive.read("main.tex").decode()
+        else:
+            proof = source.read_text(encoding="utf-8")
+        require(title and title in proof, file.name)
         for page in paper:
             copy = volume[offset + page.number]
             for original in [page, copy]:
@@ -87,7 +94,7 @@ def verify_volume():
     require(offset == len(volume), "Volume length")
     require(starts == [l["page"] for l in volume[0].get_links() if "page" in l], "Contents")
     require(starts == [row[2]-1 for row in volume.get_toc()[1:]], "Bookmarks")
-    print(f"Eight papers and {offset} pages with matching links and rendering passed.")
+    print(f"Ten papers and {offset} pages with matching links and rendering passed.")
     volume.close()
 
 
@@ -119,6 +126,10 @@ def check_extract(filename, expected):
 if __name__ == "__main__":
     verify_links_and_scores()
     verify_volume()
+    verify_volume(True)
     check_examples()
     check_extract("05-escape.tex", "377 0")
     check_extract("08-return-coding.tex", "179 (27155, 253, 401)\nAll odd starts through 27155 reach 1.")
+    for check in [ROOT / "check_signed.py", *sorted((ROOT / "checks").glob("*.py"))]:
+        flags = ["-P"] if check.name == "packages.py" and sys.version_info >= (3,11) else ([] if check.name == "packages.py" else ["-I"])
+        subprocess.run([sys.executable, *flags, str(check)], check=True)

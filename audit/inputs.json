@@ -1,0 +1,22 @@
+{
+  "notes.jsonl": [
+    "https://huggingface.co/datasets/principia-math/collatz-knowledge-graph/resolve/cfc0d2457d6b5905e432554e60e6f04f652f96c0/data/notes.jsonl",
+    "0f089f80b56c51eaaaad2e7865dac63c402d17c5b7c6d20551e988ec82b670da"
+  ],
+  "parts.jsonl": [
+    "https://huggingface.co/datasets/principia-math/collatz-knowledge-graph/resolve/cfc0d2457d6b5905e432554e60e6f04f652f96c0/data/parts.jsonl",
+    "15d6c76b099de17f1c1fcd6c2dee6ee683c36a06df45692769b76811966c9706"
+  ],
+  "work.jsonl": [
+    "https://huggingface.co/datasets/principia-math/collatz-knowledge-graph/resolve/cfc0d2457d6b5905e432554e60e6f04f652f96c0/data/work.jsonl",
+    "ca9c46c7eb180462019e2f87753373ca9320c86fdf9cbaeb4a7a954e746416b1"
+  ],
+  "verified.parquet": [
+    "https://huggingface.co/datasets/principia-math/collatz-campaign/resolve/4d05c3fabec2178591012d7e42f9f4397bc1425e/data/verified.parquet",
+    "22e8691b00e7e6a2b22f261567cdb375ef071b8c0b8dc5d9d1132843a3551253"
+  ],
+  "community.parquet": [
+    "https://huggingface.co/datasets/principia-math/collatz-campaign/resolve/4d05c3fabec2178591012d7e42f9f4397bc1425e/data/community.parquet",
+    "8194fefe856513e1630a9195d093eb6b9625a1b6cc38161e78d4f1fb449109c6"
+  ]
+}

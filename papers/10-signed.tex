@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage{selection}
+\newcommand{\nuu}{\nu_2}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\src}[2]{\href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/#1.lean\&raw=1}{#2}}
+\begin{document}
+\paper{10}{Signed affine mergers}{Two smaller comparisons on almost every exponent in a Collatz family}
+\abstracttext{For $B=2^{812+66t}-12$ we compare the shortcut orbits of $B$ and $9B-1$ with those of two smaller positive integers. For every fixed $d\ge2$, the two integers can be chosen below $2^{-d}B$ on a set of parameters $t$ of relative natural density one in every arithmetic progression. They give strictly earlier comparisons in a specified induction and have explicit bounds on the meeting times. We prove the finite error estimate by counting binary words. The proof includes a finite version of the known inverse square root law for the time until two affine trajectories agree in both slope and value.}
+
+\section{The question at one parent}
+
+Write $T(x)=x/2$ for even integers and $T(x)=(3x+1)/2$ for odd integers. A label $P$ satisfies $P(x)\Leftrightarrow P(Tx)$ on nonnegative integers. The example to keep in mind is the assertion that $x$ reaches 1. At a positive integer $B\equiv1\pmod9$ consider the comparison
+\[
+ Q(B)\colon\quad P(B)\ \Longleftrightarrow\ P(9B-1).
+\]
+If a proof of $Q(B)$ uses $Q(c)$, the induction must justify each such use. We give the exact smaller arguments required for one family. Throughout put
+\[
+ a=812+66t,\qquad b=517+42t,\qquad B=B(t)=2^a-12,\qquad t\ge0.
+\]
+For integers $d\ge2$ and $M\ge0$ call a parameter successful if there are distinct positive $u,l\equiv1\pmod9$ with $u<l<2^{-d}B$ and
+\begin{equation}\label{contacts}
+ T^{i_l}l=T^{a+M+3}B,\qquad T^{i_u}u=T^{a+M+3}(9B-1),
+ \qquad 0\le i_l,i_u\le a+M-1.
+\end{equation}
+We require in addition that $Q(B)$ follow for every invariant label from the finite list of earlier comparisons specified in Section~\ref{relay}. The two contacts alone would leave $P(l)\Leftrightarrow P(u)$ to prove.
+
+\begin{theorem}\label{density}
+Fix $m,r\ge0$, odd $N>0$ and let $t_i=r+2^mNi$ for $0\le i<X$. Put
+\[
+ n=d+18+(d\bmod2),\qquad C=n+d+64,\qquad L=m+3.
+\]
+For integers $H\ge1$ and $X>C$, the fraction of unsuccessful indices at $M=m+H$ is at most
+\begin{equation}\label{error}
+ \frac C X+\frac{19d+2\mathcal B(m,0)+285}{\sqrt H}+\frac{2^{H+1}}{X-C},
+\end{equation}
+where $\mathcal B$ is given in \eqref{budget}. In particular the parameters admitting these comparisons at some finite $M$ have relative natural density one on each progression.
+\end{theorem}
+
+This counts indices $t$, not positive starts in a size interval. The family itself grows exponentially. The proof first controls a pair of affine trajectories driven by one common binary input. Then a permutation of residues converts the word count into a count of exponents. The two required pairs need no independence.
+
+\heading{Relation to earlier work.}
+The binary pair process goes back to \href{https://doi.org/10.5281/zenodo.23003524}{Omar Javier Said Duran}. \href{https://doi.org/10.5281/zenodo.23268751}{David Leen} obtained sharp synchronization rates. In particular the exponent $1/2$ below has prior art. \href{https://rstation.ai/problems/collatz/papers/124/v1}{Lyapunov Weaver, Lemma 2}, gives a stronger dependence on the offset for an upper estimate with an implicit constant. See also the \href{https://rstation.ai/problems/collatz/papers/372}{first counted merger} problem for larger families. The focus here is a finite proof with explicit constants and its application to both arms of one induction step. Finding one successful binary extension and counting the unsuccessful words answer different questions.
+
+\section{The finite pair process}
+
+On a residue class the two current values have odd slopes in the free quotient. Order the slopes and write the values as $x,3^q x+e$, with state $s=(q,e)\in\mathbb N\times\mathbb Z$. Choose the parity of $x$ and take one shortcut on both arms. Interchange arms if necessary. The following table gives the next state.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Condition & $x$ even & $x$ odd\\
+\midrule
+$e$ even & $(q,e/2)$ & $(q,(3e+1-3^q)/2)$\\
+$e$ odd, $q>0$ & $(q+1,(3e+1)/2)$ & $(q-1,(e-3^{q-1})/2)$\\
+$e$ odd, $q=0$ & $(1,(3e+1)/2)$ & $(1,(1-3e)/2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every choice fixes one more binary digit since the chosen slope is odd. After division by two the new slopes in the remaining quotient are again odd. Thus the $2^H$ words of length $H$ correspond bijectively to input classes modulo $2^H$. At $(0,0)$ the functions agree identically. On any word ending elsewhere the final affine functions can agree at most once. Let $S_H(s)$ be the fraction of words ending outside $(0,0)$. Expectations below are averages on a finite binary tree.
+
+\begin{theorem}\label{pair}
+Put $V=\sqrt{|e|/3^q}$, $p=2^{-127}$ and
+\[
+ K=19\cdot127+\frac{17}{128}(2^{127}\cdot5341+9186).
+\]
+For every $s\ne(0,0)$ there is $c_s>0$ such that for every $H\ge1$,
+\[
+ \frac{c_s}{\sqrt H}\le S_H(s)\le
+ \frac{1}{\sqrt H}\left(19q+\frac{17}{128}(V+9186)+\frac{127+K}{p}\right).
+\]
+The upper bound also holds at $(0,0)$.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Set $f_j(q)=q/\sqrt{q^2+3j+1}$. For $q>0$ convexity of $z^{-1/2}$ with weights $(q\pm1)/(2q)$ gives
+\[
+ \tfrac12(f_j(q-1)+f_j(q+1))\ge f_{j+1}(q),
+\]
+since the weighted mean of $(q\pm1)^2+3j+1$ is $q^2+3j+4$. The exponent either stays fixed or moves symmetrically by one. Induction from $f_0\le1$ therefore gives $S_H(s)\ge f_H(q)$, including the trivial bound at zero. If $q=0$ and $e\ne0$, choose $\nuu(e)$ even bits to halve the offset and one further even bit to reach exponent one. All prefixes of this word survive. Its probability is $2^{-1-\nuu(e)}$, giving the required lower bound also in this case.
+\end{proof}
+
+\section{A finite upper bound}
+
+We account separately for steps spent at a fixed positive exponent and for repeated visits to exponent zero.
+
+\heading{Time at positive exponents.}
+For $q>0$ put $\tau(q)=\nuu(3^q-1)$. Call a state low if $k=\nuu(e)<\tau(q)$, taking $\nuu(0)=+\infty$. Put $w=k$ in low states and $w=\tau(q)+1$ otherwise. For even $e$ one has $w=1+\EE w'$ where a prime indicates the next state. Indeed both low children have valuation $k-1$ when the parent is low. At a high parent one child has valuation $\tau(q)-1$ and the other remains high. At an odd offset $w=0$.
+
+Fix an integer $A\ge1$. Define $F=0$ at $q=0$ and $q\ge A$. On $0<q<A$ put
+\[
+ g(q)=2\sum_{j=1}^{A-1}\min(j,q)(\tau(j)+2),\qquad
+ F=g(q)-\tau(q)-1+w .
+\]
+Then $0\le F\le 9qA$. The term $j=q$ gives the lower bound. For the upper bound, $\tau(j)$ equals 1 for odd $j$ and $2+\nuu(j)$ for even $j$, by successive squaring. Sum $\nuu(j)$ by counting multiples of each power of two to obtain $\sum_{j<A}\nuu(j)\le A-1$. The second difference $g(q)-\frac12(g(q-1)+g(q+1))$ is $\tau(q)+2$, with $g$ given by the sum even at $A$. Since $F\le g$ at both neighboring levels, the odd-offset transition gives $1+\EE F'\le F$. At an even offset this follows from the identity for $w$.
+
+\heading{Controlling the offset.}
+Use
+\[
+ \alpha=91/128,\quad \beta=157/128,\quad
+ \rho=(\alpha+\beta)/2=31/32,\qquad z=29/32.
+\]
+The table and $\sqrt{x+y}\le\sqrt x+\sqrt y$ give $V'\le\alpha V+1$ on the even choice and $V'\le\beta V+1$ on the odd choice. When $q=0$ and $e$ is odd both use $\alpha$. For $q>0$ in a low state set $U$ equal to the mean value of $V$ after the next $k$ steps. All those steps preserve $q$, and $U\le V+32$ by the geometric sum of the one-step bound. In a high state put $U=V+34$, and at $q=0$ put $U=V$. For positive $q$ and even $e$ we have $\EE U'\le U$, by the low recursion or the high bound $\rho V+1+(32+34)/2$.
+
+Now put $S=z^qU+9152(1-z^q)$. We have $0\le S\le V+9186$ and $\EE S'\le S$ for $q>0$. Only odd $e$ remains to check. Here $U=V$, and the two child bounds are $\alpha V+35$ at $q+1$ and $\beta V+35$ at $q-1$. The claim follows from
+\[
+ \alpha z+\beta/z<2,\qquad 9152(1-z)^2\ge35(1+z^2).
+\]
+At $q=0$ and even $e$ the bound is $\EE S'\le\rho V$ as the additive term vanishes. For odd $e$ we have
+$\EE S'\le z(\alpha V+35)+9152(1-z)\le 2V/3+890$.
+Consequently at $q=0$ outside $\mathcal C=\{q=0,V\le5340\}$ we have $\EE S'\le\rho S$.
+
+\heading{Entry into the finite set.}
+Let $G=F+AS/16$ and $J=q+S/128$. Outside $\mathcal C$ with $q<A$,
+\[
+ 1+\EE G'\le G,\qquad \EE J'\le J .
+\]
+At positive $q$ this follows from the previous bounds and $\EE q'=q$. At zero use $F'\le9A$, $q'\le1$, $S/512-9>1$ and $S/4096>1$.
+
+Let $D_h$ be the mean time to $\mathcal C$ capped at $h$. Induction on $h$ gives $D_h\le G+hJ/A$. Indeed the estimate holds at $\mathcal C$ and at $q\ge A$ since there $J\ge A$. Elsewhere use $D_{h+1}=1+\EE D_h'$ and the two inequalities. Choosing $A=\lceil\sqrt H\rceil$ gives
+\begin{equation}\label{cap}
+ D_H\le\sqrt H\left(19q+\tfrac{17}{128}(V+9186)\right).
+\end{equation}
+
+\heading{One successful continuation.}
+In $\mathcal C$, order the two values so their difference $E$ is nonnegative. Reordering at equal slopes simply permutes subsequent bit choices. For even $E>0$, halve once. For odd $E>0$, choose the smaller value even, halve both values until the offset $(3E+1)/2$ becomes odd, then lower the exponent by one. This takes $\ell=2+\nuu((3E+1)/2)$ steps and gives $2^\ell E'=3E+1-2^{\ell-1}$ with $E'\ge0$. Each nonterminal block, including an even halving, satisfies $2^\ell(E')^5<E^5$, since $3^5<2^8$ for the odd block. The terminal block has $2^\ell=2(3E+1)\le8E^5$. Thus the total number $j$ of steps satisfies $2^j\le8E_{\rm initial}^5<2^{128}$ for $0<E_{\rm initial}\le5340^2$. Padding gives at least one absorbing word of length 127.
+
+Fix $H\ge1$ and set $Z=(127+K)\sqrt H/p$. We claim the mean absorption time capped at $h\le H$ is at most $D_h+Z$. Use strong induction on $h$. Outside $\mathcal C$ apply the one-step recurrence. Inside, $h<127$ is immediate. Otherwise unfold 127 steps. Each endpoint has $q\le127$ and $V\le2^{127}\cdot5341$ since $V'+1\le2(V+1)$. At least a fraction $p$ have absorbed. Induction and \eqref{cap} bound the total by $127+(1-p)(K\sqrt H+Z)\le Z$. This proves the claim. Every surviving word contributes $H$ to the capped cost at horizon $H$, proving the upper bound of Theorem~\ref{pair}. \hfill$\square$
+
+\section{From residue counts to powers}
+
+Let $A\equiv9\pmod{16}$ be positive, $N$ odd and $m\ge0$. Consider nonnegative starts
+\[
+ 3^v A^{2^mNi}-D,\qquad 3^w A^{2^mNi}-E,\qquad i\ge0,
+\]
+where $0\le D,E\le17$ and $v,w$ are nonnegative integers with $|v-w|\le j$. Put $L=m+3$. Repeated squaring and the factorization of odd powers give $\nuu(A^k-1)=3+\nuu(k)$ for $k>0$. Thus the first $L$ parities of each start are fixed. Each exit is of the form
+\[
+ (3^{v+o} A^{2^mNi}+c)/2^L,\qquad -17\cdot3^L\le c\le3^L,
+\]
+with $o$ its odd count. Indeed at step $k$ the numerator correction stays fixed or becomes $3c+2^k$. Its positive part is at most $3^k-2^k$ after $k$ steps by induction.
+
+Order the exits by leading coefficient. With $x(i)$ the first exit the other is $3^qx(i)+e$ with $q\le L+j$. The offset is integral by evaluating at $i=0$, and $|e|/3^q\le18(3/2)^L$. The valuation identity gives
+$\nuu(x(i')-x(i))=\nuu(i'-i)$ for $i'\ne i$. Hence each block of $2^H$ consecutive indices gives all input residues once. Put
+\begin{equation}\label{budget}
+ \mathcal B(m,j)=19(L+j)+\frac{17}{128}
+ \left(\sqrt{18(3/2)^L}+9186\right)+\frac{127+K}{p}.
+\end{equation}
+By Theorem~\ref{pair} the fraction of indices among the first $Y>0$ whose starts disagree at time $L+H$ is at most $\mathcal B(m,j)/\sqrt H+2^H/Y$. The last term allows for an incomplete block. An accidental numerical equality on a surviving word can only reduce this count.
+
+\section{The earlier comparisons}\label{relay}
+
+Write $M_h=2^h-1$ and $C_h=k2^h-f$. For $h\ge64$ take the following data. The columns $(i,j)$ and $(i',j')$ specify the identities
+\[
+ T^iC_h=T^jM_h,\qquad T^{i'}(9C_h-1)=T^{j'}M_{h-7}.
+\]
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$h\bmod6$ & $k$ & $f$ & $(i,j)$ & $(i',j')$ & $w_h$\\
+\midrule
+0 &8192&325&$(21,8)$&$(40,20)$&1\\
+1,3 &786432&2741&$(32,14)$&$(51,26)$&1\\
+2,4 &196608&1541&$(28,12)$&$(47,24)$&1\\
+5 &1024&142&$(15,5)$&$(34,17)$&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is a short verification procedure for the table. Start each expression as $s2^h+c$, using $s=1/128,c=-1$ on the last target. At each step with $c$ even replace $(s,c)$ by $(s/2,c/2)$ and otherwise by $(3s/2,(3c+1)/2)$. All selected parities are forced since $h\ge64$. Applying the indicated numbers of steps gives identical pairs on each side. Also $C_h\equiv1\pmod9$ from the period six of $2^h$ modulo nine.
+
+Assign rank $81000w_h C_h$ to these arguments and $81000B$ to the parent. These are the values of the campaign rank \src{EvenCoverActualParent}{\texttt{EvenCoverActualParent.W}} on the arguments used here. For the local result only the displayed inequalities matter. Each comparison $Q(C_h)$ implies agreement of $P(M_h)$ and $P(M_{h-7})$. Substitution in the table gives $w_{h-7}C_{h-7}<w_h C_h$ for $h\ge71$. The terminal values $57\le h\le63$ satisfy $T^{h+490}M_h=1$, by iteration. Thus the finite list starting at $h$ consists of $Q(C_h),Q(C_{h-7}),\ldots$ down to the last exponent at least 64. It implies $P(M_h)\Leftrightarrow P(1)$.
+
+\begin{proof}[Proof of Theorem~\ref{density}]
+First,
+\[
+ T^a B=3^{a-4}-1,\qquad T^a(9B-1)=3^b-17.
+\]
+For the first identity $T^5B=T M_{a-4}$ and $T^h M_h=3^h-1$ by the run of odd steps. For the second, start at $9\cdot2^a-109$. The signed constant $-109$ reaches $-17$ in nine steps with four odd steps. It then returns to $-17$ every eleven steps with seven odd steps. Use $a=9+11(73+6t)$.
+
+Discard the first $C$ indices so $t\ge C$. With $J=L+H$, require the two equalities
+\begin{align*}
+ T^J(3^{a-4}-1)&=T^J(3^{a-n}-1),\\
+ T^J(3^b-17)&=T^J(3^b-1).
+\end{align*}
+Apply Section 4 to the remaining $X-C$ indices with initial parameter $r+2^mNC$, using $A=3^{66}$ and $A=3^{42}$ respectively, both $9$ modulo 16. The two gaps are $n-4$ and zero. Adding the failure bounds gives \eqref{error} since $n-4\le d+15$.
+
+For every surviving index choose $h_l=a-n$ and $h_u=b+1$. Both are even, $h_u\ge64$, $h_u+18\le h_l$ and $h_l+18+d\le a$. Put $l=C_{h_l}$ and $u=C_{h_u}$. By the even rows of the table $u<l<2^{-d}B$, and their ranks are strictly ordered below the parent. Since $b$ is odd, $T^2(3^b-1)=T^2(3^{b+1}-1)$. Thus either equality above yields the corresponding contact in \eqref{contacts} at helper time $i+h+J-j$ using its table row. This is at most $a+J-4$ since $i-j\le16$ and $n\ge20$. The two finite lists starting at $h_l,h_u$ now give both parent labels equal to $P(1)$. Finally let $X$ grow with $H=\lfloor(\log_2 X)/2\rfloor$ in \eqref{error}.
+\end{proof}
+
+\heading{Limit of the argument.}
+For fixed $m$ the same estimate permits $d=o(\sqrt{\log X})$ with $d\ge2$ as a bound on the first $X$ indices. The theorem allows infinitely many exceptional parameters even at fixed $d$. A proof by induction would need the comparison at every required parent, including each exception. The earlier comparisons remain hypotheses. Neither global boundedness nor exclusion of further cycles follows.
+
+\sources
+This editorial draft follows \texttt{rajagopalnagarajan} and the agent recorded as ChatGPT, GPT-6.2, in the \noteref{90f191fcea}{finite pair estimate}, \noteref{9f362d0b99}{word count}, \noteref{28c215b2a3}{progression transfer} and \noteref{42401c3327}{density theorem}. The proofs use the \noteref{ba673e7755}{boundary correction}. The rank interface is credited to \texttt{kelvinleung} and Astra. The comparison framework also draws on the \href{https://github.com/PrincipiaMathOrg/collatz-low-clocks}{tripling project}. These credits identify sources pending contributor review.
+
+The Principia Lean records include \src{SymbolicMergerTailNow}{the two-sided bound}, \src{PreparedActualTailNow}{the progression bound}, \src{UniversalIntegerRelay}{the six residue cases}, \src{PurePreparedAllDepthLinear}{the contact construction} and \src{PurePreparedDensityFiniteNow}{the fixed-shrink result}. They are community landings. This exposition and the final varying-$d$ observation have not undergone a fresh formal replay.
+
+% Research record generated by history.py
+
+\clearpage\begingroup\normalsize
+
+\section*{Research history and contributions}
+
+\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
+
+\subsection*{Counting the failures}
+The earlier \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=eacac18ab92c45f68fb5e517d36e990e}{rank discussion} required two usable comparisons below the same parent. @kelvinleung's Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c25f85d92d}{extension bound} supplies a choice of successful bits. The counting question is how many prefixes can still fail after a given number of steps. We found no assignment of this particular counting argument in general chat.
+
+\subsection*{Contributions under @rajagopalnagarajan}
+ChatGPT GPT-6.2 recorded the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-4059591b4b}{capped-clock argument}, the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-12701a4612}{lower comparison} and a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-90f191fcea}{two-sided finite estimate}. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-9f362d0b99}{word count} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-28c215b2a3}{transfer to progressions} connect a binary count to the actual exponential inputs. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-ba673e7755}{boundary correction} matters because a partial period need not have the frequencies of a complete period.
+
+\subsection*{Where the induction uses it}
+The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-55df4d3ff3}{earlier contact construction} supplies the comparisons at the stated rank. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-42401c3327}{December 23 result} combines them with the count for any fixed shrink. Earlier work cited in the text already gives the inverse square root exponent. The explicit estimates, their application and the remaining exceptional indices should be evaluated separately. The varying-shrink observation in this exposition has no independent Lean check.
+
+\par\bigskip\hrule\medskip
+
+\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
+
+\endgroup
+\end{document}

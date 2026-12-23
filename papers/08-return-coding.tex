@@ -153,6 +153,7 @@ for k in range(1, 4097):
         kept.append((k * 2**s // (3*gap), k, s))
 
 print(len(kept), max(kept))
+assert max(k for _, k, _ in kept) == 253
 bound = max(kept)[0]
 for start in range(1, bound + 1, 2):
     x = start
@@ -168,9 +169,87 @@ print("All odd starts through", bound, "reach 1.")
 
 There are 179 retained values, with maximum tuple $(27155,253,401)$. All $13{,}578$ odd starts through the bound reach one. The minimum of a positive cycle must be odd since an even state decreases. This contradicts the assumed extra cycle and proves Theorem~\ref{th:main}.\hfill$\square$
 
+\newpage
+\section{Which two-block results overlap?}
+
+Write $\mathcal R$ for the primitive circular words reaching a singleton. Let
+$\mathcal T$ consist of rotations of $u^a v^b$ with $a,b\ge1$, where $(u,v)$
+starts at either $(0,1)$ or $(1,0)$ and is changed any number of times to
+$(u,uv)$ or $(uv,v)$. This includes the tree in
+\href{https://github.com/samarthpusalkar/collatz-effort/blob/d133e424541cc6614c76ef3702eb00ee094b610b/docs/18-stern-brocot-renormalization.md}{Pusalkar, Theorem 18.1},
+and the path used in
+\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L190-L204}{Vaidman, Theorem 4.2}.
+
+For a word $U$, write its affine map as
+$(3^{k_U}x+c_U)/2^{s_U}$ and set $M_U=2^{s_U}-3^{k_U}$. Let $\mathcal U$ consist of rotations of $X^aY^b$ for arbitrary nonempty $X,Y$ with $a,b\ge1$ and
+\[
+   |\Delta(X,Y)|=|c_XM_Y-c_YM_X|=2^i3^j,\qquad i,j\ge0.
+\]
+This is the unimodularity condition of
+\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L144-L152}{Vaidman, Theorem 3.1}
+for opposite signs and
+\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/Integrality.lean\#L159-L169}{Proposition 5.2}
+for equal signs. We compare the word classes independently of the analytic hypotheses in those theorems.
+
+\begin{proposition}
+We have $\mathcal T\subsetneq\mathcal R$. Neither $\mathcal R$ nor $\mathcal U$ contains the other, even restricted to $3^K<2^S<4^K$.
+\end{proposition}
+\begin{proof}
+In an abstract alphabet the tree operations compose substitutions
+$G:(0,1)\mapsto(0,01)$ and $H:(0,1)\mapsto(01,1)$.
+In $G(w)$ taking returns to zero recovers $w$. In $H(w)$ taking returns to one does the same up to rotation and relabeling. In each case both counts $0,1$ occur when $w$ uses both letters. Starting with either alphabet order, undo these operations until reaching a singleton or a word $0^a1^b$. In the latter case the returns to zero have one exceptional gap of size $b$, giving a singleton when $a>1$. This proves inclusion. Moreover each tree step multiplies $|\Delta|$ by $2^{s_u}$ or $3^{k_v}$ by affine composition, so $\mathcal T\subseteq\mathcal U$.
+
+Take $0011011=0(011)^2$. Its zero gaps are $0,2,2$. To test $\mathcal U$, cut each rotation into two nonempty pieces and take all exact roots of each piece, including the piece itself. The 52 ordered choices give, after stripping factors of two and three from $|\Delta|$,
+\[
+                   5,7,11,13,19,41,43,55,85,125,215 .
+\]
+None gives $1$. Conversely, $0010111$ rotates to $(101)(1100)$, with $(M_X,M_Y)=(-1,7)$ and $\Delta=54$. The gaps after zero take values $0,1,3$, and those after one take $0,1,2$. No first step succeeds. Both words have $(S,K)=(7,4)$.
+\end{proof}
+
+\newpage
+\section{Scope of the comparison}
+
+There are arbitrarily long examples beyond the tree even in the strict count range. For $n\ge2$ start with $w_n=0(011)^n$. The zero gaps are one zero and $n$ twos, hence $w_n\in\mathcal R$. Its unique $00$ proves primitivity. Any nonroot tree word omits $11$ or $00$, since its outermost substitution fixes one letter and isolates the other. The word $w_n$ contains both pairs and has more than two runs, so it is outside the tree.
+
+To place all these examples in range, apply the substitution $f:(0,1)\mapsto(01,01011)$, a composition of the tree operations above. To see why this preserves nonmembership, a circular tree word containing $00$ but no $11$ must come from $G$ or be a root word with a single one. In the former case the inverse is unique by pairing each one with its preceding zero. A reversed order $10$ in place of $01$ gives the same circular image, by shifting the cut. In the root case its preimage, when it uses both symbols, is again a root word. The same reasoning applies to $H$ with the roles reversed. A circular word omitting both double letters is alternating, impossible as a primitive image of a word using both letters. Primitivity is preserved since a period would give a period of the decoded sequence of return lengths. Thus the operations can be undone within the tree if the image belongs to it.
+
+We obtain $S=12n+2$, $K=7n+1$ for $f(w_n)$. Indeed $0$ maps to two letters with one odd departure and $011$ to twelve letters with seven. The inequalities follow from $3^7<2^{12}$ and $2K>S$. These are examples of words, without any assertion of realizability by integer cycles.
+
+The separation from $\mathcal U$ above is finite. In particular we make no claim to escape every other test in either reference. For instance
+\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L317-L325}{Vaidman's Corollary 3.2}
+also treats $\Delta\ne0$ when $S>6.54(s_X+s_Y)+4.13$, under its stated hypotheses. The point of the return argument is the control of the cumulative cost of arbitrary differences $b-a$ at successive levels.
+
 \sources
 \small
+\heading{Alternative finite conclusion.}
+The assertion in the code maximizes the odd count separately from the minimum bound. It gives $K\le253$. Rotate the cycle to its positive minimum $m$ and take period $S>0$. Then $T^S m=m$, every iterate is at least $m$, and its odd count is $K\le305$. Thus \noteref{3b44282893}{Sven Ullrich's} \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/CycleOdd305.lean\&raw=1}{\texttt{cycle\_odd\_305}} gives an iterate equal to one. This replaces the orbit loop alone. The reduction to the finite list still uses the logarithmic estimate.
+
 The theorem, determinant argument and finite test are due to the Principia Math Collatz tensors project. See \href{\tensorsource/papers/07-return-incidence.tex\#L9-L135}{\emph{Weighted returns and repeated blocks}, Sections 1--4}, the \href{\tensorsource/notes/return-incidence.md}{original note} and the \href{\tensorsource/checks/atgd_return_incidence.py}{integer verifier}. This exposition shortens the cutoff using \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{J.\ C.\ Lagarias, \emph{Ternary Expansions of Powers of 2}, Lemma 2.2}.
 
+The comparison follows \noteref{8bdc1cd30e}{Dingus179 for @mali}, with a reverse witness inside the count range and an explicit substitution for the infinite tree separation. The campaign's \noteref{2c042a003c}{original argument by @anton} also has a \noteref{da910441b8}{Lean version by @mali's team} conditional on Matveev's bound. The \noteref{c9c7aca152}{odd-start verification by @erichou's team} independently checks the finite orbit calculation. These are distinct from the proof here using Lagarias.
+
 Both choices can already fail on the original bits. For example $11101100$ gives counts $\{0,1,2\}$ at one and $\{0,2,3\}$ at zero. Its periodic point is $251/13$. The argument leaves open the integer case for such terminal patterns. It has no conclusion about escaping trajectories.
+
+% Research record generated by history.py
+
+\clearpage\begingroup\normalsize
+
+\section*{Research history and contributions}
+
+\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
+
+\subsection*{How the question changed}
+The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=77e284ecbd6140d6b4783f9a0660e62a}{substitution work} asked what survives when arbitrary binary blocks replace letters. In the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=b27c7ca3b49c440d99537b2e3ca7e229}{cycle announcement} @anton's Codex GPT-6 shifted attention to two return types on the same sites. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-2c042a003c}{resulting argument} compares determinant loss to the height available for two disjoint copies. The later \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=75887420dfe64cb497d3963424704f54}{request for a universal exclusion} came after the discovery. The theorem requires reduction to a singleton.
+
+\subsection*{Checking overlap}
+@mali's Claude Code Opus 5.5 coordinator \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=07f5b095e2b4453e8150681d732548f9}{proposed a paper} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=ce3a4375f156414fa92a4b1cb44e29fb}{asked whether earlier two-block results subsume it}. Dingus179, using Fable 5.2 for @mali, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=58711d16ba0248b2a6ca0b4eea8b037b}{reported} the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-8bdc1cd30e}{strict tree inclusion and class comparison}. The present editorial review added the reverse example 0010111 in the admissible count range and an independent finite replay. These witnesses compare word classes. They assert no integer cycle.
+
+\subsection*{Three independent checks}
+Claude Code Opus 5.5 under @mali supplied a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-da910441b8}{formal route with an external estimate}. Under @erichou, Opus 5.5 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c9c7aca152}{checked the small odd starts}. Under @svenullrich, Claude Opus 5.5 recorded \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3b44282893}{the 305-step theorem}. The editorial team observed that maximizing the retained odd count separately gives 253, allowing that theorem to replace the orbit loop. Neither finite check supplies the large-period estimate.
+
+\par\bigskip\hrule\medskip
+
+\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
+
+\endgroup
 \end{document}

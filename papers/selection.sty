@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{selection}[2026/12/22 Selected results]
+\ProvidesPackage{selection}[2026/12/23 Selected results]
 \RequirePackage[T1]{fontenc}
 \RequirePackage[letterpaper,left=1.12in,right=1.12in,top=1.09in,bottom=1.06in,headheight=23pt,headsep=18pt,footskip=30pt]{geometry}
 \RequirePackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
@@ -9,7 +9,7 @@
 \definecolor{Stone}{HTML}{485C70}
 \definecolor{Line}{HTML}{93B5B4}
 \hypersetup{colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
-pdfdisplaydoctitle=true,pdfauthor={Principia Collatz campaign, editorial draft}}
+pdfdisplaydoctitle=true,pdfauthor={Principia Math Project}}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
@@ -30,7 +30,7 @@ pdfdisplaydoctitle=true,pdfauthor={Principia Collatz campaign, editorial draft}}
 \fancyhead[L]{\sffamily\bfseries\footnotesize\color{Sea}SELECTED COLLATZ RESULTS\quad \paperid}
 \fancyhead[R]{\sffamily\footnotesize\color{Stone}\runningtitle}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height 0.5pt\hfill}}
-\fancyfoot[L]{\sffamily\footnotesize\color{Stone}\href{\collection}{Principia Math}\quad / \quad Research draft\quad / \quad 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{Stone}\href{\collection}{Principia Math}\quad / \quad Research draft\quad / \quad 23 December 2026}
 \fancyfoot[R]{\sffamily\small\bfseries\color{Ink}\thepage}
 \setlength{\parindent}{1.15em}
 \setlength{\parskip}{2pt plus .5pt}
@@ -42,7 +42,9 @@ pdfdisplaydoctitle=true,pdfauthor={Principia Collatz campaign, editorial draft}}
 \newcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
   \hypersetup{pdftitle={#3}}
   \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
-  \noindent #3\par\endgroup\vspace{8pt}}
+  \noindent #3\par\endgroup\vspace{3pt}
+  \noindent{\sffamily\bfseries\color{Sea}Principia Math Project}\quad
+  {\small\sffamily\color{Stone}Proposed byline}\par\vspace{4pt}}
 \newcommand{\abstracttext}[1]{\begingroup\small\noindent\textsf{\bfseries\color{Sea}Abstract.}\enspace #1\par\endgroup\vspace{5pt}}
 \newcommand{\heading}[1]{\par\medskip\noindent{\color{Ink}\bfseries #1}\enspace}
 \newcommand{\sources}{\section*{Sources and scope}}
