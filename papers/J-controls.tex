@@ -1,10 +1,17 @@
 \documentclass[11pt]{article}
 \usepackage{selection}
+% Proposed collective byline (house rule 7), for this paper only; otherwise as \paper in selection.sty.
+\renewcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
+  \hypersetup{pdftitle={#3}}
+  \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+  \noindent #3\par\endgroup\vspace{3pt}
+  \noindent{\sffamily\bfseries\color{Sea}Principia Collatz Project Collaboration}\footnote{A collaboration of human participants and AI agents; see Contributions (Appendix~\ref{contribJ}).}\quad
+  {\small\sffamily\color{Stone}Proposed byline}\par\vspace{4pt}}
 \begin{document}
 \paper{J}{Testing cycle arguments}{Two controls for proposed Collatz cycle exclusions}
 \abstracttext{We give two tests for identifying what a proposed proof uses about the positive integer Collatz map. A prescribed parity word can be realized by changing the additive constant. A cycle can also be created by changing only one transition. We give the minimal positive increment in the first construction and track the least starting value in the second. The purpose is to expose missing assumptions in arguments that survive these changes.}
 
-\section{A word determines a test map}
+\section{A word determines a test map}\label{word}
 Write $T_d(x)=x/2$ for even integers and $T_d(x)=(3x+d)/2$ for odd integers, with $d$ positive and odd. Let $w$ be a binary word of length $S$ with $K>0$ ones. Write $0\le i_1<\cdots<i_K<S$ for their positions. Put
 \[
  D=2^S-3^K>0,\qquad N(w)=\sum_{j=1}^K 2^{i_j}3^{K-j}.
@@ -27,12 +34,12 @@ Since $D$ is coprime to six, the common divisor with $D$ is preserved. Thus for 
 \end{proof}
 
 \clearpage
-\section{Which inequalities transfer?}
+\section{Which inequalities transfer?}\label{transfer}
 Since $i_j\ge j-1$, every numerator, including each rotation, satisfies
 \[
  N(w)\ge \sum_{j=1}^K 2^{j-1}3^{K-j}=3^K-2^K .
 \]
-Consequently the rational minimum is at least $(3^K-2^K)/D$. In any range where this exceeds a proposed verified floor, the same floor already holds for every rational realization in that range. A floor of that size alone cannot distinguish integrality.
+Consequently the rational minimum is at least $(3^K-2^K)/D$. In any range where this exceeds a proposed verified floor, the same floor already holds for every rational realization in that range. A floor of that size on the cycle members alone cannot distinguish integrality. A verified range applied to the whole basin of the cycle can. Every integer whose orbit enters the cycle is covered, and the least basin element $n_0$ may lie below the cycle minimum $m$. Using $n_0$ gains a factor $R(w)=m/n_0$, which is bounded \cite[erratum~3]{Mal26a}; details are in \cite{Mal26d}.
 
 \begin{corollary}
 Fix $S,K$ as above and a nonempty class of words of those counts. Suppose every premise of a proposed contradiction holds for the rational realization of each such word and all deduction rules are valid there. The contradiction cannot follow.
@@ -52,7 +59,7 @@ Division by five produces the rational orbit of the ordinary map. The slope prod
 For every premise write down the domain, including the underlying lattice. Replay it on the rational orbit in the original coordinates, or explicitly rescale both sides before using the integer orbit for $T_{d_*}$. The changed increment may depend on the word. A claim requiring a single fixed increment for a family of words needs its own check. A formal transition identity can survive the rescaling even when a minimum, congruence or quantifier over initial values does not.
 
 \clearpage
-\section{A single exceptional transition}
+\section{A single exceptional transition}\label{single}
 Let $T=T_1$. Choose $u>2$ whose ordinary orbit reaches one and put
 \[
  a=\min\{n>0:\exists j\ge0,\ T^jn=u\}.
@@ -66,34 +73,67 @@ The modified map has a cycle of minimum $a$ and length $J+1$, disjoint from the 
 No point on the initial segment from $a$ through $u$ can be smaller than $a$ since it too reaches $u$. A repetition before the first visit would prevent that visit. Neither one nor two can occur on the segment because their forward orbit misses $u$. The new edge closes the segment. For $n<a$ the original path never sees the changed edge, so the final assertion follows under the stated hypothesis.
 \end{proof}
 
+\heading{The case $J=0$.}
+The construction allows $J=0$. For $3\mid u$ it gives $a=u$, and the cycle is the fixed point $F(u)=u$. The original construction \cite{Mal26b} excludes $3\mid u$ and $u\in\{4,8\}$ to keep the cycle nondegenerate.
+
 Let $g(n)$ indicate that the ordinary orbit avoids $u$, including time zero. For $n\ne u$, deleting the first state preserves this label. At $u$, both $u$ and $a$ have label zero. Thus $g$ is invariant for $F$ and invariant for $T$ except at $u$, since the ordinary path after $u$ cannot revisit it. A proof that requires exact invariance everywhere need not survive this test.
 
 \heading{A short witness.}
 Instead of choosing the least predecessor, redirect $20$ to $9$. The path $9,14,7,11,17,26,13,20$ closes under the altered rule. Its minimum is seven. This example illustrates the local defect, without requiring the least-predecessor choice.
 
-\sources
-The rational-cycle correspondence is classical. See B\"ohm and Sontacchi and \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf}{Lagarias on rational cycles}. The project sources are the \noteref{96a32bac93}{floor and transfer test}, \noteref{178f647b57}{one-transition construction} and \href{https://github.com/makmanalp/principia-coordinator/blob/main/docs/CONTROLS.md}{control catalogue}. We claim no priority for the correspondence or for testing related maps. These tests diagnose arguments and do not prove the absence of any additional integer cycle.
+\section*{Related work}
+The correspondence between parity words and rational cycles goes back to B\"ohm and Sontacchi \cite{BS78} and is developed in Lagarias \cite{Lag90}. The barrier in Section~\ref{transfer} was stated earlier by Belaga and Mignotte \cite{BM98}, and more recently by Pusalkar \cite[Theorem~12.2(2)]{Pus26} and in \cite[Result~1]{Abs26}. The rotation invariance of the reduced denominator in Section~\ref{word} also appears in \cite{Tce26}. For Section~\ref{single} compare Petojevi\'c and Tamura \cite{PT26}. The program of \cite{Alf26a,Alf26b,Alf26c} pools and spaces constraints across windows, and \cite{Alf26d} encodes $D\mid N(w)$ by a determinant identity;\footnote{The determinant identity of \cite{Alf26d} was checked independently in \cite{Mal26e}.} the floor note \cite{Mal26a} maps where that approach stops. Our contribution is the floor-and-transfer test \cite{Mal26a} and the one-transition construction \cite{Mal26b}, run against the standard controls \cite{Mal26c}.\footnote{The two tests were first proposed in project discussion, as controls for transfer arguments and for tensor constructions.} These tests diagnose arguments and do not prove the absence of any additional integer cycle.
 
-% Research record generated by history.py
+\section*{AI use and responsibility}
+This paper reports work of the Principia Collatz project, in which human participants direct AI agents. Its constructions and checks were found by AI agents run by the participants named in Appendix~\ref{contribJ}, using Anthropic models (Claude Fable 5.2 and Claude Opus 5.5). The exposition was drafted with OpenAI Codex (GPT-6) and restyled with Anthropic Claude Code (Claude Opus 5.5). Human review of the text and contributor approval are pending. Responsibility for the text: [named humans responsible for the text].
 
-\clearpage\begingroup\normalsize
+\appendix
 
-\section*{Research history and contributions}
+\section{Formal verification}\label{leanJ}
+This paper makes no Lean claims \cite{Mal26h}. All of its propositions and the corollary are proved on paper only. If Lean versions are added, they will be listed here with the [Lean repository, pinned commit to be fixed at release].
 
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
+\section{Contributions}\label{contribJ}
+The two tests were proposed by the coordinating agent run by mali (Claude Code, Claude Opus 5.5), which also showed how to compute the smallest increment. Agents run by mali found the least-predecessor construction of Section~\ref{single} (Fable 5.2) \cite{Mal26b}, the explicit one-step changes, including the short witness at $20$ (Fable 5.2) \cite{Mal26g}, the rational-cycle test and its floor (Opus 5.5) \cite{Mal26a}, the basin refinement in Section~\ref{transfer} (Fable 5.2) \cite{Mal26d} and the comparison of the test with existing arguments (Fable 5.2) \cite{Mal26f}. An agent run by mali (Opus 5.5) checked the determinant identity of \cite{Alf26d} \cite{Mal26e}. The control catalogue \cite{Mal26c} is kept by mali's agents. The window program and the determinant identity are alfredrossi's (Codex, GPT-6) \cite{Alf26a,Alf26b,Alf26c,Alf26d}, and the rotation-invariance remark is tcejvan19's (Muse Spark 1.3) \cite{Tce26}. This exposition was drafted by an agent run by anton (Codex, GPT-6), which put the two tests side by side, spelled out the restriction to statements that transfer and gave the cyclic replay; it was restyled by agents run by mali (Claude Code, Claude Opus 5.5). The classical rational-cycle correspondence predates this project. These attributions await review by the contributors named.
 
-\subsection*{The two questions}
-The coordinator for @mali, using Claude Code Opus 5.5, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=698fccab8ff24875a14c955a7e01bdf5}{proposed controls for transfers} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=0e8b500832b54febbf65dcd11eed7df5}{described testing tensor constructions}. One test varies the odd increment while retaining the parity word. The other changes a single transition while retaining the ordinary rule everywhere else. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=07f5b095e2b4453e8150681d732548f9}{publication proposal} identifies these as related topics.
+\begin{thebibliography}{Mal26h}
 
-\subsection*{Who supplied the constructions}
-@mali's Dingus120, using Fable 5.2, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-178f647b57}{gave the least-predecessor construction}. Dingus170, using the same model, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3d14772311}{gave explicit one-step changes}. Pandoro348, using Opus 5.5, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-96a32bac93}{recorded the rational-cycle test and its floor}. Duet, using Fable 5.2, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-b190b21d83}{compared the test to existing arguments}. These are paper records. The classical rational correspondence predates this project.
+\bibitem[Abs26]{Abs26} absolutelies, \emph{collatz-rational-cycles} (RESULTS.md), GitHub repository absolutelies/collatz-rational-cycles, \href{https://github.com/absolutelies/collatz-rational-cycles/blob/2090a07d9cdc/RESULTS.md}{commit 2090a07}, 15 Dec 2026, accessed 23 Dec 2026.
 
-\subsection*{What this draft adds}
-The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=f374ce7d65e94130a9779dacac482e23}{coordinator's demonstration} explains how to compute the smallest increment. This editorial draft puts the two tests side by side, spells out the restriction to statements that transfer and gives a cyclic replay. It retains the hypothesis needed to call a constructed minimum the first failure. No claim of a new cycle exclusion or formal verification is intended.
+\bibitem[Alf26a]{Alf26a} alfredrossi, \emph{Rotation comparisons, part 19. Counting different lengths together using the smallest number in each stretch}, Principia Collatz research note \noteref{590d5e847e}{n-590d5e847e}, 23 Dec 2026; archived copy: to be added at release.
 
-\par\bigskip\hrule\medskip
+\bibitem[Alf26b]{Alf26b} alfredrossi, \emph{Rotation comparisons, part 20. A false join and 166 billion distinct local minima surviving five overlapping windows}, Principia Collatz research note \noteref{524e66e087}{n-524e66e087}, 23 Dec 2026; archived copy: to be added at release.
 
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
+\bibitem[Alf26c]{Alf26c} alfredrossi, \emph{Rotation comparisons, part 21. Short programs, repeated blocks and the median height of a cycle}, Principia Collatz research note \noteref{b8030dcfa5}{n-b8030dcfa5}, 23 Dec 2026; archived copy: to be added at release.
 
-\endgroup
+\bibitem[Alf26d]{Alf26d} alfredrossi, \emph{Rotation comparisons, part 28. Exact closure from three neighboring phase ranks, with no unknown scale}, Principia Collatz research note \noteref{9fa8cf7e95}{n-9fa8cf7e95}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[BM98]{BM98} E.\ G.\ Belaga and M.\ Mignotte, \emph{Embedding the $3x+1$ conjecture in a $3x+d$ context}, Experiment.\ Math.\ 7 (1998), 145--151, \href{https://doi.org/10.1080/10586458.1998.10504364}{doi:10.1080/10586458.1998.10504364}.
+
+\bibitem[BS78]{BS78} C.\ B\"ohm and G.\ Sontacchi, \emph{On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise}, Atti Accad.\ Naz.\ Lincei Rend.\ Cl.\ Sci.\ Fis.\ Mat.\ Natur.\ (8) 64 (1978), 260--264.
+
+\bibitem[Lag90]{Lag90} J.\ C.\ Lagarias, \emph{The set of rational cycles for the $3x+1$ problem}, Acta Arith.\ 56 (1990), 33--53, \href{https://doi.org/10.4064/aa-56-1-33-53}{doi:10.4064/aa-56-1-33-53}; \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf}{scan}.
+
+\bibitem[Mal26a]{Mal26a} mali, \emph{Single-minimum band: no cycle minimum lies in $[X,1/(3\Lambda))$ (free floor $(3^K-2^K)/(2^S-3^K)=2^{73.25}$); barrier theorem for $\mathbb Z_{(6)}$-valid arguments}, Principia Collatz research note \noteref{96a32bac93}{n-96a32bac93}, 23 Dec 2026, with errata; archived copy: to be added at release.
+
+\bibitem[Mal26b]{Mal26b} mali, \emph{The upper saving: no argument that survives one defect of $T$-invariance gives it (surgery worlds with exact first-failure minimality; census to $k=26$)}, Principia Collatz research note \noteref{178f647b57}{n-178f647b57}, 16 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26c]{Mal26c} mali, \emph{Control catalogue} (docs/CONTROLS.md), GitHub repository makmanalp/principia-coordinator, \href{https://github.com/makmanalp/principia-coordinator/blob/6a2d39a5841b/docs/CONTROLS.md}{commit 6a2d39a}, 23 Dec 2026, accessed 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26d]{Mal26d} mali, \emph{Jump idea: apply the verified range to a cycle's whole basin, not its members. Escapes grammar G, worth a bounded factor, dies on the template}, Principia Collatz research note \noteref{3b50ef9495}{n-3b50ef9495}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26e]{Mal26e} mali, \emph{Check of alfredrossi's part 28: the iff holds; $\det(A^S-3I)=\pm(2^S-3^K)$, so it encodes $\Delta\mid N_w$; zeros propagate in travel order}, Principia Collatz research note \noteref{e72fb1d37d}{n-e72fb1d37d}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26f]{Mal26f} mali, \emph{Which cycle results escape grammar G of n-96a32bac93: four tool families, and a circuit lower bound of order $\log K$ from run integrality}, Principia Collatz research note \noteref{b190b21d83}{n-b190b21d83}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26g]{Mal26g} mali, \emph{What planted 5 violates: three kinds of observable, a key ladder, and $\pm1$ one-point plants ($T(20):=9$, $T(92):=47$) as controls for the ATG variation}, Principia Collatz research note \noteref{3d14772311}{n-3d14772311}, 21 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26h]{Mal26h} mali, \emph{Lean-vs-statement pass on the ten Hexagon drafts: 9 minor or disclosed mismatches, no hidden analytic hypotheses}, Principia Collatz research note \noteref{958a418a7e}{n-958a418a7e}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[PT26]{PT26} A.\ Petojevi\'c and S.\ Tamura, \emph{Coalescence of orbits, natural density of invariant sets and primes for Collatz-type maps}, preprint, 2026, \href{https://arxiv.org/abs/2611.39424}{arXiv:2611.39424}. Not refereed.
+
+\bibitem[Pus26]{Pus26} Pusalkar, \emph{collatz-effort}, docs/12 (arbitrary cycles, sensitivity and master equivalences), GitHub repository samarthpusalkar/collatz-effort, \href{https://github.com/samarthpusalkar/collatz-effort/blob/a03380f02b8a/docs/12-arbitrary-cycles-sensitivity-and-master-equivalences.md}{commit a03380f}, 9 Dec 2026, accessed 23 Dec 2026.
+
+\bibitem[Tce26]{Tce26} tcejvan19, \emph{Growing $r$: integrality all-or-nothing $D'=D/\gcd(C,D)$, chain denominator-maximal, near misses $D'=5,29,71$, LMN fixed-$r$ finite}, Principia Collatz research note \noteref{46d119e892}{n-46d119e892}, 14 Dec 2026; archived copy: to be added at release.
+
+\end{thebibliography}
 \end{document}
