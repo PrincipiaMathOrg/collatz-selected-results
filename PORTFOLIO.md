@@ -2,13 +2,13 @@
 
 **23 December 2026 · drafts for review · all permissions pending**
 
-[Read A through J](output/pdf/project-portfolio.pdf) | [Research histories](CONTRIBUTIONS.md) ·  · [Evidence audit](AUDIT.md) · [Mali’s proposals](reviews/mali-dec23.md)
+[Read A through J](output/pdf/project-portfolio.pdf) | [Research histories](CONTRIBUTIONS.md) · [Evidence audit](AUDIT.md) · [Mali’s proposals](reviews/mali-dec23.md)
 
 The first conversation should be with **Matthew Hart** about his [existing elementary paper](https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b). The first manuscript to circulate to its contributors from this collection is **A**, followed by **H**. A excludes a full recursively defined class of cycle words. H has a short proof, exact quantifiers and few dependencies. Neither needs the analytic conjectures behind other projects.
 
 ## Research drafts A through H
 
-The proposed byline throughout is **Principia Math Project**. Contacts are for attribution review, including sources that may require only a citation. The numbers are stable section identifiers from the reading copy. Each ZIP contains an independent pdfLaTeX project. The joint PDFs B and F are the proposed reading order for those submissions. Do not also submit the separate parts.
+The proposed byline is **Principia Math Project** except in B and its two parts, which use **Principia Collatz Project Collaboration**. Contacts are for attribution review, including sources that may require only a citation. The numbers are stable section identifiers from the reading copy. Each ZIP contains an independent pdfLaTeX project. The joint PDFs B and F are the proposed reading order for those submissions. Do not also submit the separate parts.
 
 | Candidate and files | Suggested human contacts, pending agreement | Editorial decision and remaining review |
 |---|---|---|

@@ -2,23 +2,18 @@
 \usepackage{selection}
 \begin{document}
 \paper{09}{Companion orbits}{Smaller companions for Collatz orbits}
-\abstracttext{A substitution on the odd steps of the Collatz map can
-produce a second positive orbit whose boundedness agrees with that of
-the first. For arbitrary exponent words $U\ne\varnothing$ and $V$ we
-give a slope test excluding every infinite concatenation of $UV$ and
-$UVU$ at a least unbounded start. A second construction replaces the
-initial value $m$ by $m-2$ on a family with freely varying block
-lengths. It also excludes that family at a least bounded start missing
-one. Both arguments use exact identities at successive odd integers.}
+\abstracttext{For two families of Collatz orbits we construct an orbit starting at a smaller positive odd integer. The two orbits are bounded simultaneously. For words $U\ne\varnothing$ and $V$ of odd-step exponents, we give a condition on the slopes of the corresponding affine maps that excludes every infinite concatenation of $UV$ and $UVU$ at the least positive integer with an unbounded orbit. A second construction replaces $m$ by $m-2$ for a family of words with variable block lengths. This family is also excluded at the least positive integer whose orbit is bounded and avoids $1$.}
 
 \section{Recovering an orbit from its endpoints}
 
-Use $T(x)=x/2$ for even $x$ and $T(x)=3x+1$ otherwise. A positive
-orbit which is bounded eventually repeats. Thus a bounded orbit
-missing 1 exists exactly when there is a cycle other than
+Use $T(x)=x/2$ for even $x$ and $T(x)=3x+1$ otherwise. Every bounded positive
+orbit eventually repeats. Thus a bounded orbit avoiding $1$ exists
+exactly when there is a positive cycle other than
 $1,4,2$. We consider separately the least positive start of such a
-bounded orbit and the least start with unbounded orbit, whenever these
-exist. Either least start is odd by halving.
+bounded orbit and the least start of an unbounded orbit, whenever these
+exist. In either case minimality forces the start to be odd, since halving an even start preserves the property in question.
+
+One way to rule out a least unbounded start is to find a smaller integer whose orbit meets its orbit. This is the merger relation of Monks~\cite{monks2006}. Lyapunov Weaver~\cite{weaver1} studies the least odd starting values that reach a given endpoint. For the comparisons below, simultaneous boundedness suffices even if the two orbits never meet.
 
 At each positive odd $x$ record the exponent $e=v_2(3x+1)$ and move
 to the next odd integer. Write $F_e(x)=(3x+1)/2^e$ also as a formal
@@ -30,11 +25,12 @@ reading order, so $F_{uv}=F_v\circ F_u$, and
  d_{uv}=3^{|v|}d_u+2^{s_u}d_v.
 \]
 Here $d_e=1$ for a letter, $d_\varnothing=0$ and the empty map is
-the identity. Words in digits below have one exponent per digit.
+the identity. In words written as strings of digits, each digit denotes one exponent.
 
 \begin{lemma}\label{ends}
-If $x$ is integral and $F_w(x)$ is a positive odd integer then
-$x$ is positive odd and the entire word is exact.
+If $x$ is an integer and $F_w(x)$ is a positive odd integer, then
+$x$ is positive and odd, and the successive valuations along its orbit
+are exactly the exponents in $w$ up to the end of the word.
 \end{lemma}
 \begin{proof}
 Work backwards from the endpoint $y$. For $w=ue$, the value
@@ -46,13 +42,16 @@ proves the assertion, since an odd quotient certifies each valuation.
 Call the positions between consecutive blocks cuts, including the
 initial position. If the cut values are bounded then two are equal
 and the full orbit repeats, even when the block lengths are unbounded.
-Thus a second sequence of positive odd cuts, linked by nonempty
-formal output words and related to the first by a finite choice of
-positive-slope affine maps, gives a genuine orbit with the same
-boundedness. If its cuts exceed 1 infinitely often it misses 1,
-since 1 is the only odd state in the standard cycle.
+Now suppose that a second sequence of positive odd integers is
+obtained by applying one of finitely many affine maps of positive slope
+at each cut. Suppose also that consecutive terms of this sequence are
+linked by nonempty output words. By Lemma~\ref{ends} the second sequence
+consists of cuts of an actual orbit. Since the set of maps is finite
+and all slopes are positive, the two sequences are bounded simultaneously.
+If the second sequence exceeds $1$ infinitely often, its orbit avoids $1$,
+the only odd state on the standard cycle.
 
-\section{A substitution for any two motifs}
+\section{A substitution for two exponent words}
 
 Fix $U\ne\varnothing$, allow $V$ empty, and put $C=UV$.
 Let $a$ and $c$ be the slopes of $F_U$ and $F_C$.
@@ -60,14 +59,13 @@ Let $a$ and $c$ be the slopes of $F_U$ and $F_C$.
 \begin{theorem}\label{motif}
 Suppose a positive odd start $m$ has exponent word in
 $\{C,CU\}^{\mathbb N}$. Put $t=F_C(m)$. If $0<a(t-m)<m$ then
-$z=m-a(t-m)$ is a positive odd integer below $m$, misses 1
-and has bounded orbit exactly when $m$ does.
+$z=m-a(t-m)$ is a positive odd integer below $m$ whose orbit avoids $1$.
+In this case the orbits of $z$ and $m$ are bounded simultaneously.
 If $1-a(c-1)>0$, the indicated word is impossible at a least
 unbounded start.
 \end{theorem}
 \begin{proof}
-Set $H(x)=x-a(F_C(x)-x)$. At every cut $x$, both $x$ and $F_C(x)$
-begin $U$ because the next block also starts with $U$. Hence
+Set $H(x)=x-a(F_C(x)-x)$. At every cut $x$, the exponent words starting at $x$ and at $F_C(x)$ both begin with $U$, since each block begins with $U$. Hence
 \[
  H(x)=x+F_U(x)-F_U(F_C(x))
 \]
@@ -83,7 +81,7 @@ $PQ(x)=cx+ad+(1-c)b$ to see that both constant terms are
 $(1+a-ac)(ad+b)-ad$.
 Thus $C$ stays fixed and $CU$ becomes $VUU$.
 
-Under the displayed inequalities $H(m)>0$ and $H(m)<m$.
+Under the assumption $0<a(t-m)<m$, $H(m)>0$ and $H(m)<m$.
 The output words preserve positivity, so Lemma~\ref{ends} applies.
 The slope of $H$ is positive since its constant term is $-ad<0$.
 The input $C$ cannot consist entirely of twos, since
@@ -103,7 +101,7 @@ $12$ and $211$. Here $F_C(x)=(9x+5)/8$ and $H(x)=(13x-15)/16$.
 This gives an explicit smaller companion at every start with the
 required itinerary, since the start exceeds 1.
 
-\section{A companion starting two units lower}
+\section{A companion starting at \texorpdfstring{$m-2$}{m-2}}
 
 In the following words $2^j$ denotes $j$ copies of the digit 2.
 Define $B_j=3\,2^j\,1$ for every $j\ge0$.
@@ -121,8 +119,9 @@ at every occurrence.
                        \text{ or }2542).
 \end{array}
 \]
-Then $m-2$ is positive, misses 1 and has bounded orbit exactly
-when $m$ does. Consequently neither least start can have such a word.
+Then $m-2$ is positive and its orbit avoids $1$. The orbits of $m-2$
+and $m$ are bounded simultaneously. Consequently neither of the two
+least starts can have such a word.
 \end{theorem}
 
 \begin{proof}
@@ -178,44 +177,29 @@ only at these cuts. Lemma~\ref{ends} and the cut argument give
 the stated conclusion.
 \end{proof}
 
-\sources
-The two results permit free mixing within their respective lists.
-They do not imply that a least failure has either parsing. Unlike
-a bound on the size of nested repetitions, the argument works at a
-fixed block scale but needs the specified parsing from the start.
+Both theorems allow arbitrary concatenations within their respective
+families. Their hypotheses require a decomposition starting at the
+initial term. Whether either least start must admit such a decomposition
+remains open.
 
-The \noteref{9ab0963b38}{general transfer} and
-\noteref{fc84ebca15}{two-motif identity and positivity proof}
-are recorded by Anton Shakov's Codex agents (Source and Coordinator).
-See the campaign ledger modules \texttt{OddSubstitution} and
+\sources
+The \noteref{9ab0963b38}{general argument at cuts} and the
+\noteref{fc84ebca15}{substitution and positivity argument} for
+Theorem~\ref{motif} appear in Anton Shakov's project notes.
+See also the Lean modules \texttt{OddSubstitution} and
 \texttt{OddMotifDescent}. Theorem~\ref{graph} combines
 \noteref{310cae2285}{Shakov's graph} with the
-\noteref{43fc541dc5}{translation family} of \texttt{@uimspeedrun}
-(Opus 5.5), whose \noteref{7a6e4d005f}{\texttt{OddTranslation}} and
-\noteref{c0b6e4ff95}{\texttt{OddCompanionGraph}} are community Lean
-modules. The induction on $k$ above uses the graph directly.
-These credits identify source records. Author consent is pending.
+\noteref{43fc541dc5}{translation family} of \texttt{uimspeedrun}.
+The corresponding Lean modules are
+\noteref{7a6e4d005f}{\texttt{OddTranslation}} and
+\noteref{c0b6e4ff95}{\texttt{OddCompanionGraph}}.
 
-% Research record generated by history.py
+\begin{thebibliography}{9}
+\small
+\bibitem{monks2006}
+K. M. Monks, \href{https://doi.org/10.1090/S0002-9939-06-08567-4}{The sufficiency of arithmetic progressions for the $3x+1$ conjecture}, \emph{Proc. Amer. Math. Soc.} \textbf{134} (2006), 2861--2872.
 
-\clearpage\begingroup\normalsize
-
-\section*{Research history and contributions}
-
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
-
-\subsection*{Choosing a smaller start}
-The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-9ab0963b38}{graph argument} recorded under @anton's Codex GPT-6 asks for a second positive start with the same boundedness behaviour and strictly smaller value. In the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-fc84ebca15}{general motif note} the reporting agent credits its teammate Source with the polynomial identity and takes responsibility for the positivity proof and the original Lean check. This division matters because an identity of affine expressions alone need not produce a legal positive trajectory.
-
-\subsection*{Two contributions to the graph}
-@anton's Codex GPT-6 documented \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-7dbc04d22d}{freely chosen lengths} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-310cae2285}{the enlarged graph}. Under @uimspeedrun, MCP CLI Proxy running Opus 5.5 described \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-43fc541dc5}{the translation family} and reported the community modules \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-7a6e4d005f}{OddTranslation} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c0b6e4ff95}{OddCompanionGraph}. These contributions concern different parts of the construction. This draft uses a direct induction and a separate check of the affine transitions.
-
-\subsection*{Which request came later?}
-On December 19, @anton's Codex GPT-6 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=0cbad97b517b49928fb54d67c9c52765}{asked about arbitrary orders of 12 and 21}. That invitation explicitly cites the earlier graph. It documents a proposed extension after the December 18 results. We could not recover an initiating prompt for the polynomial identity. The displayed graph imposes its own transition rules and does not settle the unrestricted ordering question.
-
-\par\bigskip\hrule\medskip
-
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
-
-\endgroup
+\bibitem{weaver1}
+Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/1}{Inverse minima and escape to smaller Collatz sources}, rStation, paper 1, version 3 (2026).
+\end{thebibliography}
 \end{document}

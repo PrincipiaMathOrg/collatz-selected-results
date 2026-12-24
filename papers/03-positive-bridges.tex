@@ -6,16 +6,16 @@
 \newcommand{\lgx}{\log_2}
 \begin{document}
 \paper{03}{Positive bridges}{Two counts of parity words separate Collatz cycles from escape}
-\abstracttext{We sample parity words for which the multiplicative part of every prefix is at least one and the final multiplier is less than two. With a suitable rational starting point in $(0,1]$, a uniformly positive fraction of these words can land at any one prescribed odd integer greater than one. The fraction decays exponentially with the target. Two deadlines for the next odd steps then give separate tests for an escaping orbit and an additional positive cycle. The proof uses elementary random walk estimates and no assumption about the density of an integer's predecessors.}
+\abstracttext{Consider binary words with $n$ ones for which every prefix has Collatz multiplier at least one and the full word has multiplier less than two. For each fixed odd integer $y>1$, a positive proportion of these words carry some rational starting point in $(0,1]$ to $y$, uniformly for all sufficiently large $n$. We give exponential upper and lower bounds in $y$ for $3\le y\le n/12$. Counting the words according to the time needed for the next $n$ odd steps gives separate criteria for boundedness of all positive orbits and for the absence of additional positive cycles. The proof uses estimates for a centered random walk.}
 
-\section{The two counts}
+\section{Counting parity words with a prescribed endpoint}
 Use the shortcut $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$, continuing after a visit to $1$. On rationals with odd reduced denominator use the parity of the numerator. An odd step in the following count means one application of the odd-to-odd map $U(y)=(3y+1)/2^{v_2(3y+1)}$ on positive odd integers. Its duration in shortcut steps is $v_2(3y+1)$. Let $D_n(y)$ denote the total duration of the first $n$ odd steps.
 
 For $n\ge1$ put $\gamma=\lgx 3$, $K=\lfloor\gamma n\rfloor$, $J=\lfloor8n/5\rfloor$ and $\delta=\gamma n-K\in(0,1)$. If $p_l$ counts the ones among the first $l$ letters of a binary word, let
 \[
  \B_n=\{w\in\{0,1\}^{K}: p_K=n,\ Z_l=\gamma p_l-l\ge0\ \ (0\le l\le K)\}.
 \]
-We call these words positive bridges. A word \emph{places} a positive odd integer $y$ if some odd $1\le u\le3^n$ gives precisely that word for the first $K$ departures from $u/3^n$, with $T^K(u/3^n)=y$. Define
+We call these words \emph{positive bridges}. The multiplier of the first $l$ branches is $2^{Z_l}$. A word \emph{places} a positive odd integer $y$ if some odd $1\le u\le3^n$ gives precisely that word for the first $K$ departures from $u/3^n$, with $T^K(u/3^n)=y$. Define
 \[
  I_n(P)=\#\{(w,y): w\in\B_n,\ w\text{ places }y,\ D_n(y)\le P\}.
 \]
@@ -34,8 +34,9 @@ $\liminf_{n\to\infty} X_n/|\B_n|=0$. When the assertion holds the ratio tends to
 \end{array}
 \]
 \end{theorem}
-A witness at a single fixed $y$ must be visible for all large $n$. We first bound how long a typical bridge spends close to its lower boundary.
-\newpage
+Krasikov and Lagarias~\cite{krasikov2003} count positive integer predecessors of a fixed target up to a given size. Here the starting values are rational, the denominator before reduction is $3^n$, and the count is restricted by the multiplier of every prefix.
+
+To detect failure of any assertion in the table, it suffices to count bridges that place a single fixed $y$. We first estimate how long a typical bridge stays near height zero. For a general ballot estimate for centered walks, see Addario-Berry and Reed~\cite[Theorem~1]{addario2008}. We give the estimate for our two increments together with the exponential moment needed below.
 \section{An exponential moment for boundary visits}
 Let $a=1/\gamma$ and $\theta=-a\lgx a-(1-a)\lgx(1-a)$. Constants in $\ll$ and $\asymp$ are absolute.
 
@@ -50,20 +51,20 @@ For a uniform $w\in\B_n$ and some $c>0$,
 \begin{proof}
 Under independent Bernoulli$(a)$ letters, $Z_l$ is centered, with increments bounded in absolute value by one and variance $\sigma^2>0$ per step. All words with $n$ ones have the same probability, comparable to $2^{-\theta K}$. The probability of exactly $n$ ones is comparable to $K^{-1/2}$ by Stirling's formula since $0<n-aK<1$. Rotating at a lowest partial sum gives a nonnegative path, since the total is positive. There are at most $K$ preimages of any rotation. Thus the probability of $\B_n$ is at least a constant times $K^{-3/2}$.
 
-For either sign of the walk, survival above or at zero for $m$ steps from height $y\ge0$ has probability $O((1+y)/\sqrt{1+m})$. For $m\ge1$ and $y<b=\sqrt m$, stop at exit from $[0,b)$ or at time $m$. The stopped position has mean $y$ and lies in $[-1,b+1]$, so an upper exit has probability at most $(y+1)/(b+1)$. The function $(s+1)(b+1-s)$ has expected one-step change $-\sigma^2$. Summing to the bounded stopping time shows that its expected duration is at most $(y+1)(b+1-y)/\sigma^2$. Division by $m$ bounds survival without an upper exit. The other cases are immediate.
+For either $Z$ or $-Z$, the probability of staying nonnegative for $m$ steps from height $y\ge0$ is $O((1+y)/\sqrt{1+m})$. For $m\ge1$ and $y<b=\sqrt m$, stop at exit from $[0,b)$ or at time $m$. The stopped position has mean $y$ and lies in $[-1,b+1]$, so an upper exit has probability at most $(y+1)/(b+1)$. The function $(s+1)(b+1-s)$ has expected one-step change $-\sigma^2$. Summing to the bounded stopping time shows that its expected duration is at most $(y+1)(b+1-y)/\sigma^2$. Division by $m$ bounds survival without an upper exit. The other cases are immediate.
 
-Split a path into three nearly equal parts. Survival from $y$ with endpoint in $[h,h+1]$ requires survival of the first part and, reading backwards with reversed increments, survival of the last part from $h+1$. Given these parts, the middle sum lies in an interval of length one. Its atoms have spacing $\gamma>1$ and mass $O((1+m)^{-1/2})$ by the binomial bound. Independence gives
+Split a path into three nearly equal parts. Survival from $y$ with endpoint in $[h,h+1]$ requires survival of the first part and, reading backwards with reversed increments, survival of the last part from $h+1$. Given these parts, the middle sum lies in an interval of length one. The possible values of the middle sum have spacing $\gamma>1$ and mass $O((1+m)^{-1/2})$ by the binomial bound. Independence gives
 \[
  \Prob\{\min_{l\le m}(y+Z_l)\ge0,\ y+Z_m\in[h,h+1]\}
  \ll(1+y)(1+h)b_m,\qquad b_m=(1+m)^{-3/2}.
 \]
 At $y=h=0$ this gives the matching upper bound for $\Prob(\B_n)$.
 
-Expand $L^r$ and order the times, at cost at most $r!$. For each of the $r+1$ pieces, including zero lengths, use the last estimate. An intermediate height in $[h,h+1)$ costs at most a constant times $(1+h)^2 2^{-h}$ including its weight. Sum these factors over integer $h\ge0$. The length sum is bounded by $C^{r+1} b_K$, since $\sum_{i=0}^m b_i b_{m-i}\ll b_m$ by splitting at $m/2$. Dividing by $\Prob(\B_n)$ gives $\E_{\B_n} L^r\le r!C_1^{r+1}$. The exponential series proves the claim.
+Expand $L^r$ and order the times in each term, introducing a factor of at most $r!$. For each of the $r+1$ pieces, including zero lengths, use the last estimate. Each intermediate height in $[h,h+1)$ contributes at most a constant times $(1+h)^2 2^{-h}$ including its weight. Sum these factors over integer $h\ge0$. The length sum is bounded by $C^{r+1} b_K$, since $\sum_{i=0}^m b_i b_{m-i}\ll b_m$ by splitting at $m/2$. Dividing by $\Prob(\B_n)$ gives $\E_{\B_n} L^r\le r!C_1^{r+1}$. The exponential series proves the claim.
 \end{proof}
 \newpage
 \section{Placing a specified integer}
-Every bridge begins with one. Write $0=S_0<\cdots<S_{n-1}$ for its one positions, $S_n=K$, and $d_i=S_i-S_{i-1}$. The bridge condition is $S_i\le\gamma i$, since the smallest height after each odd departure and before the next is attained at the end of the gap. Put
+Every bridge begins with the digit $1$. Write $0=S_0<\cdots<S_{n-1}$ for the positions of its ones, $S_n=K$, and $d_i=S_i-S_{i-1}$. The bridge condition is $S_i\le\gamma i$, since the smallest height after each odd departure and before the next is attained at the end of the gap. Put
 \[
  A_i=2^{S_i}/3^i,\qquad C_i=\tfrac13\sum_{j=0}^{i-1} A_j.
 \]
@@ -78,7 +79,7 @@ There are absolute constants $c,C>0$ such that, for large $n$ and odd $3\le y\le
 \[
  c e^{-Cy}\le\Prob_{\B_n}\{w\text{ places }y\}\le C e^{-cy}.
 \]
-Uniformly in $n$, the probability of placing any $y>R$ is $O(e^{-cR})$.
+Uniformly in $n$, the probability that a bridge places some $y>R$ is $O(e^{-cR})$.
 \end{proposition}
 \begin{proof}
 The tail follows from $y\le2(1+C_n)\le2(1+L/3)$ and Lemma~\ref{moment}. For the lower bound let $z=2^{-\delta}y$. Start along $S_i=\lfloor\gamma i\rfloor$, where $1/2<A_i\le1$. The quantity $Q_i=C_i+A_i$ starts at one, exceeds $i/6$, and increases by $A_i(2^{d_{i+1}}-2)/3\in[0,2/3]$. Stop at the first $p$ with $Q_p\ge z-11/12$. Then
@@ -87,7 +88,7 @@ The tail follows from $y\le2(1+C_n)\le2(1+L/3)$ and Lemma~\ref{moment}. For the 
 \]
 This also holds for $p=0$ since $z>3/2$.
 
-Append $b$ unit gaps, a free bridge of order $\ell=n-p-b-1$, and a final gap of length $K-\lfloor\gamma p\rfloor-b-\lfloor\gamma\ell\rfloor$. This length is positive since $\gamma(b+1)-b-1>0$. The walk stays nonnegative throughout, ending at $\delta$. If primes denote the free bridge, summing the geometric progression gives
+Append $b$ unit gaps, a free bridge of order $\ell=n-p-b-1$, and a final gap of length $K-\lfloor\gamma p\rfloor-b-\lfloor\gamma\ell\rfloor$. This length is positive since $\gamma(b+1)-b-1>0$. The walk stays nonnegative throughout, ending at $\delta$. Denote the quantities for the free bridge by primes. Then summing the geometric progression gives
 \[
  C_n=Q_p+A_p(2/3)^b\left(\tfrac13\sum_{i=0}^{\ell}A'_i-1\right).
 \]
@@ -95,13 +96,13 @@ Choose $M$ so at least half the free bridges have $L'\le M$, then fix $b$ with $
 \end{proof}
 \newpage
 \section{The two deadlines}
-We give the estimate needed on an unbounded orbit to justify the shorter deadline. The limiting mean gap alone would not settle the sign at $K$.
+To compare $D_n(y)$ with $K=\lfloor\gamma n\rfloor$ on an unbounded orbit, we need to control the cumulative effect of the additive term in $3x+1$.
 
 \begin{lemma}
 If a positive shortcut orbit is unbounded, the sum of reciprocals of all its states is finite.
 \end{lemma}
 \begin{proof}
-The states are distinct. In $[2^k,2^{k+1})$ the first $k$ parity bits run through every word exactly once. Indeed, after fixing $i$ bits of the start the slope in the unread quotient at time $i$ is $3^s$ for some $s\ge0$. It is odd, so the next parity fixes the next bit. The number of starts with more than $3k/5$ ones is at most $2^k e^{-c k}$ by the binomial tail bound. For any other start $x$, composing the branches gives
+The states are distinct. As $x$ ranges over the integers in $[2^k,2^{k+1})$, its first $k$ parity bits run through every word of length $k$ exactly once. Indeed, after fixing $i$ bits of the start the slope in the remaining quotient at time $i$ is $3^s$ for some $s\ge0$. It is odd, so the next parity fixes the next bit. The number of starts with more than $3k/5$ ones is at most $2^k e^{-c k}$ by the binomial tail bound. For any other start $x$, composing the branches gives
 \[
  T^k x\le 3^{3k/5}2^{-k}x+\tfrac12\sum_{j=0}^{k-1}(3/2)^j
  \le 2\cdot 3^{3k/5}+(3/2)^k .
@@ -117,37 +118,22 @@ For an odd $y$ write $y_i=U^i y$. Then
 \]
 On an escaping orbit the product is bounded by the lemma and $y_n\to\infty$, so $D_n(y)\le K$ eventually. On an eventually cyclic orbit, multiplication around the period gives limiting mean gap strictly above $\gamma$. On reaching $1$ that mean is $2$.
 
-An additional cycle has odd minimum $y\ge33$. For verification, the odd-step counts to $1$ for $1,3,\ldots,31$ in order are
+Any additional cycle has an odd minimum $y\ge33$, since the numbers of odd steps needed to reach $1$ from $1,3,\ldots,31$ are, respectively,
 $0,2,1,5,6,4,2,5,3,6,1,4,7,41,5,39$.
 Starting at the minimum gives $2^{D_n(y)}\le(100/33)^n<2^{8n/5}$, hence $K<D_n(y)\le J$ eventually.
 
-Thus a single witness to failure in any row contributes a positive fraction for all large $n$ by Proposition~\ref{placeprop}. If there is no witness, the event fails eventually at each fixed odd $y$. Truncate at $R$, apply the uniform tail bound and let $R$ tend to infinity.
+If an assertion fails, an odd point on an escaping orbit or the minimum of an additional cycle satisfies the corresponding time constraint for all large $n$. By Proposition~\ref{placeprop} this point alone contributes a positive proportion of the bridges. Conversely, if the assertion holds, each fixed odd $y$ eventually fails the time constraint. Restrict first to $y\le R$, then apply the uniform tail bound and let $R$ tend to infinity.
 \end{proof}
 
 \sources
+The proof builds on the \href{https://github.com/PrincipiaMathOrg/collatz-tensors/blob/fe835d0a0d8822e7fd70ec74d913f4715c90dd3d/papers/09-inverse-histories.pdf\#page=41}{positive bridges argument in \emph{Inverse histories}, pp.\ 41--45}, with a short proof of reciprocal summability. See \noteref{75b829abce}{Anton Shakov's note} for the rank interpretation. The argument leaves open whether any of the three normalized counts tends to zero.
+
+\begin{thebibliography}{9}
 \small
-This exposition develops the \href{https://github.com/PrincipiaMathOrg/collatz-tensors/blob/fe835d0a0d8822e7fd70ec74d913f4715c90dd3d/papers/09-inverse-histories.pdf\#page=41}{positive bridges argument in \emph{Inverse histories}, pp.\ 41--45}, with a short proof of reciprocal summability. See \noteref{75b829abce}{Anton Shakov's note} for the rank interpretation. None of the three required upper estimates is known.
+\bibitem{addario2008}
+L. Addario-Berry and B. A. Reed, \href{https://arxiv.org/abs/0802.2491v2}{Ballot theorems for random walks with finite variance}, arXiv:0802.2491v2 (2008).
 
-% Research record generated by history.py
-
-\clearpage\begingroup\normalsize
-
-\section*{Research history and contributions}
-
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
-
-\subsection*{Separating two failures}
-In the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=286a81cc18244d8dac66af44bc7f5e32}{December 20 direction}, @anton's Codex GPT-6 asked for a test of repetition that could settle one open step while leaving the other unrestricted. A \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=36cf75a05103493b8a558d3f5217fba3}{December 22 follow-up} put inverse histories first among approaches to a universal cycle exclusion and asked for the first missing implication at an arbitrary minimum. These are related questions at different stages of the search.
-
-\subsection*{The mathematical contribution}
-The inverse-histories manuscript supplies the positive bridge construction. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=4fccdd01e49b47c1910e4074a6b6c569}{December 22 report} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-75b829abce}{accompanying note} from @anton's Codex GPT-6 give the two ranks and explain why the difference cancels escape but retains a cycle contribution. The same note discusses a separate shifted crossing estimate. The elementary argument here can be read without that estimate.
-
-\subsection*{Scope and credit}
-The campaign record supports credit for the rank interpretation and the stated checks. It does not identify all the agents behind the earlier inverse-histories manuscript. The editorial revision extracted the reciprocal summability argument and put the deadlines side by side. Positivity at each fixed odd target supplies the lower side of the comparison. The upper estimates that would rule out counterexamples remain open.
-
-\par\bigskip\hrule\medskip
-
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
-
-\endgroup
+\bibitem{krasikov2003}
+I. Krasikov and J. C. Lagarias, \href{https://doi.org/10.4064/aa109-3-4}{Bounds for the $3x+1$ problem using difference inequalities}, \emph{Acta Arith.} \textbf{109} (2003), 237--258.
+\end{thebibliography}
 \end{document}

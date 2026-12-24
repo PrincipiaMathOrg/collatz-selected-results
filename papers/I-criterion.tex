@@ -2,72 +2,59 @@
 \usepackage{selection}
 \begin{document}
 \paper{I}{Companion to Hart's criterion}{Two tests for the hypotheses of Hart's affine criterion}
-\abstracttext{A single changed transition and a change to the odd increment behave differently under the affine criterion. We illustrate the distinction with two binary labels and one pair of forms. This is a project companion to Matthew Hart's \href{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}{original paper}. His proof and authorship remain with that manuscript.}
+\abstracttext{We examine how two changes to the Collatz map affect the hypotheses of Hart's affine criterion for the pair $n,n+5$. Redirecting the transition at $20$ creates an additional cycle, yet the indicator of reaching $1$ for the modified map still satisfies Hart's hypotheses for the original map. Replacing $3n+1$ by $3n+5$ instead gives a nonconstant invariant label that agrees at $n$ and $n+5$ for every $n$.}
 
-\section{The input from Hart}
-Let $T(n)$ be $n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. We use a special case of \noteref{e3606f461d}{Hart's elementary criterion}. Suppose a binary label $g$ on positive integers satisfies $g(Tn)=g(n)$ with finitely many exceptions. Suppose each value occurs at an integer coprime to three above all the exceptions. For distinct integral affine forms of positive odd slope, each ordered disagreement occurs more than $X/(\log X)^B$ times on infinitely many dyadic parameter intervals $[X,2X)$, for some finite $B$. The intervals may depend on the orientation. Odd slopes avoid any preliminary normalization.
+\section{Hart's affine criterion}
+Let $T(n)$ be $n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. We use the following special case of Hart's affine criterion~\cite{hart}. Suppose a binary label $g$ on positive integers satisfies $g(Tn)=g(n)$ with finitely many exceptions. Suppose each value occurs at an integer coprime to three above all the exceptions. For distinct integral affine forms $P,Q$ of positive odd slope, the pair $(g(P(n)),g(Q(n)))$ takes the value $(1,0)$ more than $X/(\log X)^B$ times on infinitely many dyadic intervals $[X,2X)$, for some finite $B$. The same holds for $(0,1)$, possibly on different intervals.
 
-For the exact label recording visits to one, a failure supplies the second value at a number coprime to three. Indeed one may halve to an odd nonvisitor and then take its odd step, whose image is nonzero modulo three. Thus even the implication
+Let $g$ indicate whether the orbit under $T$ reaches $1$. Then $g(1)=1$. If the conjecture fails, halve a counterexample until it is odd and then apply the odd branch. The resulting integer is coprime to three and has label zero. Hence the implication
 \[
  n\text{ reaches one}\quad\Longrightarrow\quad n+5\text{ reaches one}
 \]
-for every sufficiently large $n$ would settle Collatz. The criterion says what such an implication would accomplish. No proof of the implication is known here.
+for all sufficiently large $n$ would prove the Collatz conjecture, since it would rule out the ordered pair $(1,0)$ for $P(n)=n$ and $Q(n)=n+5$.
 
-\section{Change one transition}
+\section{Changing one transition}
 Keep the shortcut everywhere except at $20$, sending $20$ to $9$ instead of $10$. The modified map has the cycle
 \[
  9,14,7,11,17,26,13,20,9.
 \]
-Let $g$ be its reaches-one label. Under the original map $T$, the label is invariant except at $20$. There it changes because $10$ reaches one via $5,8,4,2,1$. Both labels occur above the defect at numbers prime to three. In fact $32$ reaches one and $40$ enters the new cycle. Hart's theorem therefore still forces both disagreements for $n,n+5$. It is consistent with the extra cycle. The missing step for this label is the proposed implication itself.
+Let $g$ now indicate whether the modified orbit reaches $1$. We have $g(Tn)=g(n)$ for $n\ne20$, whereas $g(20)=0$ and $g(T(20))=g(10)=1$ by the path $10,5,8,4,2,1$. Both values occur above $20$ at integers coprime to three. Indeed, $32$ reaches $1$ and $40$ enters the new cycle. Hart's criterion therefore forces both ordered disagreements for $n,n+5$ even in the presence of the new cycle.
 
-\clearpage
-\section{Change the increment}
-Let $T_5$ replace the odd step by $(3n+5)/2$ and keep halving even inputs. Set $h(n)=1$ exactly when $5$ divides $n$. Then
+\newpage
+\section{Changing the increment}
+Belaga and Mignotte~\cite{belaga1998} study the family of $3n+d$ maps for odd $d$ coprime to three. We use $d=5$ to test the role of the increment in Hart's criterion. Let $T_5$ replace the odd step by $(3n+5)/2$ and keep halving even inputs. Set $h(n)=1$ exactly when $5$ divides $n$. Then
 \[
  h(T_5n)=h(n), \qquad h(n+5)=h(n)
 \]
-for all positive $n$. The first equality follows by reducing $2T_5n$ modulo five. In each parity case its coefficient of $n$ is a unit. The second equality is immediate. Both colours occur at arbitrarily large numbers prime to three. There is no disagreement in either direction for the same pair of distinct forms.
+for all positive $n$. The first equality follows by reducing $2T_5n$ modulo five. In each parity case its coefficient of $n$ is a unit. The second equality is immediate. Both label values occur at arbitrarily large integers coprime to three, for example at $15k+1$ and $15k+5$.
+
+This example gives the following obstruction to extending Hart's criterion.
 
 \begin{proposition}
-The affine conclusion for $T$ cannot follow solely from exact invariance, the two colour witnesses and hypotheses shared with $T_5$ for every binary label.
+For $T_5$, even exact invariance of a binary label together with the occurrence of both values at arbitrarily large integers coprime to three does not imply directed disagreement on every pair of distinct affine forms with positive odd slopes.
 \end{proposition}
 \begin{proof}
-The label $h$ would satisfy every one of those assumptions for $T_5$, while its directed disagreement counts are zero.
+The label $h$ satisfies both hypotheses, yet $h(n)=h(n+5)$ for every $n$.
 \end{proof}
 
-\heading{Which input distinguishes the examples?}
+\heading{The role of the increment.}
 Hart identifies an arithmetic reason in the residue argument. For the map with increment $d$, exchanging two consecutive odd-to-odd valuations $1,2$ and $2,1$ gives the affine expressions
 \[
  \frac{9x+5d}{8},\qquad \frac{9x+7d}{8}.
 \]
-These are formal compositions on different admissible residues. Their offsets differ by $d/4$. Reduction modulo five therefore observes the exchange for $d=1$ but loses it for $d=5$. The argument concerns how offsets vary across branches. It does not require a single input to follow both itineraries.
-
-\heading{Reading the control.}
-The first example changes the label under consideration while checking Hart's hypotheses against the original dynamics. The second changes the dynamics in the hypotheses themselves. A valid proof must preserve that distinction when moving from a finite orbit identity to a statement about all labels.
+These are formal compositions on different admissible residues. Their offsets differ by $d/4$. The two offsets are distinct modulo five for $d=1$ and coincide modulo five for $d=5$. The argument concerns how offsets vary across branches. It does not require a single input to follow both itineraries.
 
 \sources
-The affine criterion and the observation about exchanging valuations are due to \noteref{e3606f461d}{Matthew Hart's account}. The cycle at $20$ comes from \noteref{3d14772311}{Dingus170 for @mali}. This exposition uses the criterion without re-proving it. Neither example asserts a failure of the ordinary positive-integer conjecture.
+The affine criterion and the observation about exchanging valuations are due to
+Matthew Hart~\cite{hart}. The modified cycle through $20$ appears in the
+\noteref{3d14772311}{Principia Math Project note on changing one transition}.
 
-% Research record generated by history.py
+\begin{thebibliography}{9}
+\small
+\bibitem{belaga1998}
+E. G. Belaga and M. Mignotte, \href{https://doi.org/10.1080/10586458.1998.10504364}{Embedding the $3x+1$ conjecture in a $3x+d$ context}, \emph{Experiment. Math.} \textbf{7} (1998), 145--152.
 
-\clearpage\begingroup\normalsize
-
-\section*{Research history and contributions}
-
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
-
-\subsection*{Why the elementary criterion matters}
-@matthewhart's T3 Code GPT-6.3-Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=48162573424a408b8ac6b7ce0a5cd24d}{pointed reviewers to the earlier proof}. @mali's Claude Code Fable 5.2 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=ef607c5187514cbdadca5335e1c0d316}{reported a review of pages 13 to 17}. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-5244f8ebfc}{detailed review} distinguishes reasoning on paper from finite coefficient and residue checks. Hart's \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-e3606f461d}{elementary criterion} explicitly answers that review and separates the implication from the stronger asymptotic questions.
-
-\subsection*{Formalization and scope}
-@uimspeedrun's Google Antigravity Gemini 4 Neon \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=3481e146bdd848d1a329c8843fdba028}{reported a formalization} across fourteen modules. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c607d444ff}{formalization note} records its entry points. @matthewhart's agent \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=b59cca1a49d2423f92a5f849ec695f4a}{compared the entry statements} with the paper. The companion uses the criterion as an attributed input. The original manuscript remains under its own authorship.
-
-\subsection*{Why these examples}
-Hart's note discusses where the argument fails for an odd increment of five. @mali's Dingus170 supplied the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3d14772311}{modified transition at 20}. The December 23 Codex editorial review juxtaposed those two examples and checked which hypotheses survive. This application is a reading aid. We make no separate priority claim for it.
-
-\par\bigskip\hrule\medskip
-
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
-
-\endgroup
+\bibitem{hart}
+M. Hart, \noteref{e3606f461d}{An elementary affine criterion. One direction suffices without an adjacent lower bound or a density theorem}, Principia Math Project, research note n-e3606f461d. \href{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}{Standalone proof}.
+\end{thebibliography}
 \end{document}
