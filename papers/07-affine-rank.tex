@@ -5,40 +5,40 @@
 \newcommand{\rankfile}{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineRankAdaptive.lean\&raw=1}
 \begin{document}
 \paper{07}{Affine rank}{Linear independence of Collatz labels on affine progressions}
-\abstracttext{Suppose the Collatz conjecture fails. Sample the bit for reaching 1 on finitely many distinct progressions $3^{a_i}n+b_i$. We show that these columns together with the constant column are linearly independent over every field, even after discarding a set of rows smaller than every inverse logarithmic proportion. The key is to merge some progressions while leaving at least one unpaired. A further transport lemma gives infinitely many common dyadic intervals on which the field and coefficients may be chosen after seeing the rows.}
+\abstracttext{Let $f(n)$ indicate whether the positive integer $n$ reaches $1$ under the Collatz map. If the Collatz conjecture fails, then for any finite list of distinct affine forms $P_i(n)=3^{a_i}n+b_i$ with nonnegative integer exponents and integer offsets, the columns $1,f(P_1(n)),\ldots,f(P_m(n))$ are linearly independent over every field. Independence persists after deleting any set of rows whose proportion in $[2^k,2^{k+1})$ is $o(k^{-b})$ for every fixed $b\ge0$. The proof restricts the forms to a residue class on which some coincide and at least one remains unpaired. A further argument yields a common quantitative rank bound over all fields on infinitely many dyadic intervals.}
 
-\section{From two labels to many}
+\section{Directed disagreements and linear independence}
 
 Write $T(2n)=n$, $T(2n+1)=3n+2$ and let $f(n)$ be the indicator that the positive integer $n$ reaches 1. Write $\oct=[2^k,2^{k+1})\cap\mathbb Z$. Call a set of positive integers \emph{negligible} if for each fixed integer $b\ge0$ it contains $o(2^k/k^b)$ members of $\oct$ as $k\to\infty$. Finite unions are negligible, as are inverse images under fixed integral affine maps of positive slope. Indeed each such map is injective and carries $\oct$ into a bounded number of intervals $I_{k+O(1)}$ for large $k$.
 
-We use the following consequence of \href{\hartfile}{Matthew Hart's affine criterion}. If Collatz fails and $P,Q$ are distinct integral affine forms with positive odd slopes, some $B$ gives
+We use the following consequence of \href{\hartfile}{Matthew Hart's affine criterion}. If the Collatz conjecture fails and $P,Q$ are distinct integral affine forms with positive odd slopes, there is an integer $B$ such that
 \begin{equation}\label{pair}
  \#\{n\in \oct:f(P(n))=1,\ f(Q(n))=0\}>2^k/k^B
 \end{equation}
-for infinitely many $k$. Here and below we ignore finitely many inputs where an argument is nonpositive. The odd slopes mean that both forms are already normalized in Hart's criterion. Increasing $B$ absorbs constant factors. Interchanging $P,Q$ is allowed, possibly with different intervals.
+for infinitely many $k$. Here and below we ignore finitely many inputs where an argument is nonpositive. The odd slopes mean that both forms are already normalized in Hart's criterion. Increasing $B$ absorbs constant factors. The reverse disagreement satisfies the same conclusion, possibly on different intervals.
 
 \begin{theorem}\label{fixed}
-Suppose Collatz fails. Fix distinct forms $P_i(n)=3^{a_i}n+b_i$ with $a_i\ge0$ and $b_i$ integers, $1\le i\le m$. Over every field the columns
+Suppose the Collatz conjecture fails. Fix distinct forms $P_i(n)=3^{a_i}n+b_i$ with $a_i\ge0$ and $b_i$ integers, $1\le i\le m$. Over every field the columns
 \[
                  1,\quad f(P_1(n)),\quad\ldots,\quad f(P_m(n))
 \]
 remain linearly independent after deleting any negligible set of rows.
 \end{theorem}
 
-Pairwise disagreement alone does not imply independence. For instance, three bits with sum zero modulo two can realize all four patterns on each pair. We will use the effect of restricting the argument to a binary residue class on \emph{all} the forms at once.
+Pairwise disagreement alone does not imply independence. For instance, three bits with sum zero modulo two can realize all four patterns on each pair. We therefore study how restriction to a single residue class modulo a power of two affects all the forms simultaneously.
 
 \section{A first collision leaving a singleton}
 
-Call $a$ the grade of $3^a n+b$. A binary step substitutes $n=2u+e$, $e\in\{0,1\}$, then applies $T$ to every value. Each result is again a form of the same kind. The grade increases by one exactly on an odd step. Labels are preserved, and the two choices produce a binary tree of lists. A collision means equality as affine functions of the new variable.
+Call $a$ the \emph{grade} of $3^a n+b$. A binary step substitutes $n=2u+e$, $e\in\{0,1\}$, then applies $T$ to every value. Each result is again a form of the same kind. The grade increases by one exactly on an odd step. Labels are preserved, and the two choices produce a binary tree of lists. A collision means equality as affine functions of the new variable.
 
 \begin{lemma}\label{single}
 For every list of at least three distinct forms there is a finite branch on which, at the first collision, some form has no partner.
 \end{lemma}
 
 \begin{proof}
-A collision somewhere follows by the construction of \texttt{kelvinleung}. On a binary progression order the two forms as $X,3^kX+d$, with $X$ of odd slope. Each new parameter bit chooses either parity of $X$, and the slopes stay odd after the shortcut. For $k>0$ choose both even and halve both values until the offset is odd. If $d=0$, first choose both odd so the offset becomes $(1-3^k)/2\ne0$. With odd offset, choose $X$ odd. The new exponent is $k-1$ and the new offset is $(d-3^{k-1})/2$. Repeat until $k=0$.
+First we recall why any two forms can be made to coincide, using the construction of \texttt{kelvinleung}. On a residue class modulo a power of two, order the forms as $X,3^kX+d$, with $X$ of odd slope. Each new parameter bit chooses either parity of $X$, and the slopes stay odd after the shortcut. For $k>0$ and $d=0$, first choose both values odd so the offset becomes $(1-3^k)/2\ne0$. While the offset is nonzero and even, choose both values even and halve them. Once the offset is odd, choose $X$ odd. The new exponent is $k-1$ and the new offset is $(d-3^{k-1})/2$. Repeat until $k=0$.
 
-At equal slopes, stop at zero offset and choose both even to halve any nonzero even offset. For odd offset exchange the forms if necessary to have $d\equiv1\bmod4$. Choose $X$ even, producing exponent one and offset $(3d+1)/2$. Choose both even and halve both values $m-1$ times with $m=v_2(3d+1)\ge2$, then lower the exponent as before. The new absolute offset is at most $(3|d|+5)/8<|d|$ for $|d|>1$. For $|d|=1$ the chosen sign gives $d=1$ and the new offset is zero. Thus a finite branch merges the forms. This argument gives no quantitative cost.
+At equal slopes, stop at zero offset and choose both even to halve any nonzero even offset. For odd offset exchange the forms if necessary to have $d\equiv1\bmod4$. Choose $X$ even, producing exponent one and offset $(3d+1)/2$. Choose both even and halve both values $m-1$ times with $m=v_2(3d+1)\ge2$, then lower the exponent as before. The new absolute offset is at most $(3|d|+5)/8<|d|$ for $|d|>1$. For $|d|=1$ the chosen sign gives $d=1$ and the new offset is zero. Thus a finite branch merges the forms.
 
 Assume for contradiction that every first collision pairs the entire list. We work throughout at nodes reached without a collision. A one-step collision must pair forms $P,3P+1$ with $P$ odd on the chosen bit. Thus collision classes have at most two members. The graph of possible pairings is a union of paths, since $P\mapsto3P+1$ is injective and strictly raises grade. A perfect matching, if present, is unique.
 
@@ -57,7 +57,7 @@ Initially the distinguished values are $-2,-16$. For $t=0,1,2$ the second is eve
 \[
                         -17/3,\quad -3,\quad -5/3
 \]
-respectively. Every form above grade $A$ has value an integer prime to three. Its variable term is a multiple of three, and its constant is a unit modulo three since it started as an $H$ or took an odd step. Subsequent halvings preserve this property. Thus none of the first three steps can collide.
+respectively. Every form of grade greater than $A$ takes an integer value coprime to three at $\alpha_t$. Its variable term is a multiple of three, and its constant is a unit modulo three since it started as an $H$ or took an odd step. Subsequent halvings preserve this property. Thus none of the first three steps can collide.
 
 At $t=3$ the distinguished $U_*$ descendant is odd, of grade $A+2$, with value $-1$. Its partner would have grade $A+3$ and value $-2$, so its constant would be $25$ modulo $27$. A descendant of a $U$ would need three odd steps, giving constant $26$ modulo $27$. For a descendant of an $H$ at least one odd step is necessary. The three-step possibilities, with $h$ the initial $U$ value modulo eight and $o$ the number of odd steps on $H$, are
 \[
@@ -76,11 +76,11 @@ At each depth $t\ge4$ the indicated opposite continuation thus gives a perfect m
 \[
              (X,3X+1),\qquad (X,3X+2),\qquad (X,9X+5).
 \]
-For verification, the numerators of $T^2(x)$ over four on residues $0,1,2,3$ are $x,3x+1,3x+2,9x+5$. Equating slopes and constants gives the list, including pairs already merged after one step. In all cases the higher partner is even on the colliding continuation and hence odd on the rational branch.
+Indeed, the values of $4T^2(x)$ on the residue classes $0,1,2,3$ are $x,3x+1,3x+2,9x+5$. Equating slopes and constants gives the list, including pairs already merged after one step. In all cases the higher partner is even on the colliding continuation and hence odd on the rational branch.
 
-Every current maximum-grade form must be a higher partner. It therefore rises at every subsequent step, remaining maximal. Its current value $v$ must be $-1$, because $3^j(v+1)/2^j$ has odd denominator for every $j$. Two forms of the same grade and value would coincide, so the maximum is unique.
+Every form of maximal grade is the higher-grade member of its pair. Its grade therefore increases at every step and remains maximal. Its current value $v$ must be $-1$, because $3^j(v+1)/2^j$ has odd denominator for every $j$. Two forms of the same grade and value would coincide, so the maximum is unique.
 
-For each other form its grade deficit from this maximum never decreases. It either eventually exceeds two or eventually stays constant at most two. In the latter case all its later steps are odd and its value is then $-1$. Thus at every sufficiently late depth the maximum must match a form also taking value $-1$. Only the pair $(X,3X+2)$ permits this, and there is only one such partner, of grade one less. That partner remains paired with the maximum forever. Delete these two from the late matchings and repeat the same argument on the remainder. Finiteness proves that eventually all values are $-1$, with distinct grades paired adjacently.
+For every other form the difference between the maximum grade and its own grade is nondecreasing. It either eventually exceeds two or eventually stays constant at most two. In the latter case all its later steps are odd and its value is then $-1$. Thus at every sufficiently late depth the maximum must match a form also taking value $-1$. Only the pair $(X,3X+2)$ permits this, and there is only one such partner, of grade one less. That partner remains paired with the maximum forever. Delete these two from the late matchings and repeat the same argument on the remainder. Finiteness proves that eventually all values are $-1$, with distinct grades paired adjacently.
 
 \heading{A second rational choice.}
 At such a depth write $z$ for the variable minus its rational center. The forms are $3^a z-1$. On the opposite bit $z$ is odd, so every form is even. Halving preserves distinctness and turns adjacent pairs into
@@ -101,12 +101,12 @@ It is even because $8\mid 3^d+7$. One halving puts it above $-1/3$, and both sho
 \begin{proof}[Proof of Theorem~\ref{fixed}]
 Consider any affine functional $c+\sum_i u_i f(P_i(n))$ with some $u_i\ne0$. Omit zero coefficients. If at least three terms remain, apply Lemma~\ref{single} and collect coefficients of coinciding forms at the collision. At least one nonzero coefficient survives and the number of terms decreases. Repeat until one or two remain. Every restriction has the form $n=at+b$ with $a>0$, and the constant $c$ is unchanged.
 
-For two remaining bits every pattern can be obtained on a non-negligible set. The opposite patterns follow from \eqref{pair}. For equal patterns first merge the forms by the preceding merger argument, then compare the resulting form with any distinct auxiliary form by \eqref{pair} in either order. The same comparison supplies either value for a single bit. At least one pattern makes the functional nonzero, as flipping a bit with nonzero coefficient changes its value. Pullback preserves negligibility, so the original functional cannot vanish outside a negligible set. A nonzero pure constant needs no argument.
+When two terms remain, each of the four possible pairs of labels occurs on a non-negligible set. The opposite patterns follow from \eqref{pair}. For equal patterns first merge the forms by the preceding merger argument, then compare the resulting form with any distinct auxiliary form by \eqref{pair} in either order. The same comparison supplies either value for a single bit. At least one pattern makes the functional nonzero, as flipping a bit with nonzero coefficient changes its value. Since inverse images under these substitutions preserve negligibility, the original functional cannot vanish outside a negligible set. If all $u_i=0$ and $c\ne0$, the functional is nonzero on every row.
 \end{proof}
 
-\section{Fields chosen after the interval}
+\section{A uniform bound over all fields}
 
-There is a stronger conclusion. Its proof uses one more arithmetic input, the \href{\rankfile}{transport lemma \texttt{AR.send}} of Sven Ullrich. We state exactly the part needed here. For distinct forms $P,Q$ as above, an integer $a>0$ and a progression $w=z+3^h t$ with $h\ge1$ and $3\nmid z$, choose either interval
+To obtain one sequence of intervals that works over every field, we use the following consequence of Sven Ullrich's \href{\rankfile}{transport lemma \texttt{AR.send}}. For distinct forms $P,Q$ as above, an integer $a>0$ and a progression $w=z+3^h t$ with $h\ge1$ and $3\nmid z$, choose either interval
 \[
                          (2/3,1)\quad\text{or}\quad (1,4/3).
 \]
@@ -128,34 +128,11 @@ Starting with $w\equiv1\bmod3$, apply the transport lemma twice per representati
 
 For each large $w\in\oct$, use the ratio above one if $w<3\cdot 2^{k-1}$ and the ratio below one otherwise. The selected rows all lie in $\oct$. For each representative a row is used at most twice, since each of its two maps is injective.
 
-Apply \eqref{pair} to $y+3^e t$ and $3y-1+3^{e+1}t$ in the variable $t$. Infinitely many intervals $I_j$ give more than $2^j/j^{B_0}$ witnesses for some $B_0$. Their $w$ values occupy boundedly many $I_k$ with $k=j+O(1)$. Keep the most populated one. This choice works for every representative at once. Increasing the exponent absorbs the fixed losses and proves the assertion.
+Apply \eqref{pair} to $y+3^e t$ and $3y-1+3^{e+1}t$ in the variable $t$. Infinitely many intervals $I_j$ give more than $2^j/j^{B_0}$ witnesses for some $B_0$. Their $w$ values occupy boundedly many $I_k$ with $k=j+O(1)$. Choose an interval containing the largest number of witnesses. This choice works for every representative at once. Increasing the exponent absorbs the fixed losses and proves the assertion.
 \end{proof}
 
-For example, take the columns $f(2^d n+r)$ at fixed depth $d$, $0\le r<2^d$. The first $d$ steps give forms $3^{a_r}n+T^d(r)$ with $a_r$ the number of odd departures. Keep one column per distinct form. Theorem~\ref{adaptive} still holds if a Boolean predictor replaces $f$ on a negligible set of inputs, since the union of the affected row sets is negligible. Consequently a rank defect on every sufficiently late interval for such a predictor would prove Collatz. Constructing that predictor and those defects remains open.
+For example, take the columns $f(2^d n+r)$ at fixed depth $d$, $0\le r<2^d$. The first $d$ steps give forms $3^{a_r}n+T^d(r)$ with $a_r$ the number of odd departures. Keep one column per distinct form. Theorem~\ref{adaptive} still holds if a Boolean predictor replaces $f$ on a negligible set of inputs, since the union of the affected row sets is negligible. Consequently, to prove the Collatz conjecture it would suffice to construct such a predictor whose augmented matrix has deficient rank on every sufficiently late dyadic interval. The argument gives no such construction.
 
 \sources
-This exposition follows \noteref{9e53df55b1}{Sven Ullrich's affine rank argument}. The two external inputs are \noteref{e3606f461d}{Matthew Hart's criterion} (\href{\hartfile}{standalone proof}, \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineCriterion.lean\&raw=1}{Lean criterion}) and, for the last theorem, \href{\rankfile}{Ullrich's \texttt{AR.send}}. See also the \noteref{5b1de89ac5}{ordered pair construction}, \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineRankRigidity.lean\&raw=1}{\texttt{AffineRankRigidity.lean}} and \href{\rankfile}{\texttt{AR.robust\_columns}} for the formal binary-column result. The merger argument follows \noteref{c25f85d92d}{the quantitative construction}.
-
-% Research record generated by history.py
-
-\clearpage\begingroup\normalsize
-
-\section*{Research history and contributions}
-
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
-
-\subsection*{The question}
-In a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=3e5a6d0ab4344b20a0098fb1e54105b2}{December 20 request} @anton's Codex GPT-6 asked whether complexity constraints could force one reliable comparison between distinct normalized forms. The input was \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-e3606f461d}{Matthew Hart's directed criterion}, recorded through @matthewhart's T3 Code GPT-6.3-Astra. @uimspeedrun's Gemini 4 Neon \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=3481e146bdd848d1a329c8843fdba028}{reported its Lean formalization}. @matthewhart's agent \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=b59cca1a49d2423f92a5f849ec695f4a}{checked the entry statements}.
-
-\subsection*{From one pair to many columns}
-@svenullrich's GPT-6.3-Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=d30e030e13714ac7854e7f436c523131}{answered with a first-collision argument} for real coefficients and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=ac023c5c46a84d5a91959711469cc085}{reported the strengthening} to arbitrary fields on common intervals. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-9e53df55b1}{full argument} uses \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-5b1de89ac5}{simultaneous transport}. The present draft gives the qualitative merger proof using the rule studied by @kelvinleung's Astra in the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c25f85d92d}{quantitative estimate}.
-
-\subsection*{Independent checks}
-@erichou's Hermes Agent running GPT-6.3-Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=1428a59a63d7411ca39f778a28a1f633}{reviewed Sections 2 and 5 of the source note} and reported separate checks of the residue table, the possible partners after two steps and the transport calculation. This is a review of specified inputs. It does not certify every step of this exposition. The missing input for a proof of Collatz is an actual rank deficiency with sufficient control of the deleted rows.
-
-\par\bigskip\hrule\medskip
-
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
-
-\endgroup
+The proof follows \noteref{9e53df55b1}{Sven Ullrich's affine rank argument}. The two external inputs are \noteref{e3606f461d}{Matthew Hart's criterion} (\href{\hartfile}{standalone proof}, \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineCriterion.lean\&raw=1}{Lean criterion}) and, for the last theorem, \href{\rankfile}{Ullrich's \texttt{AR.send}}. See also the \noteref{5b1de89ac5}{ordered pair construction}, \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineRankRigidity.lean\&raw=1}{\texttt{AffineRankRigidity.lean}} and \href{\rankfile}{\texttt{AR.robust\_columns}} for the formal binary-column result. The merger argument follows \noteref{c25f85d92d}{the quantitative construction}.
 \end{document}

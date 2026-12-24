@@ -1,12 +1,13 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,letterpaper]{article}
 \usepackage{selection}
-\newcommand{\brsrc}[2]{\href{https://github.com/PrincipiaMathOrg/collatz-theorem-bridges/blob/a5c26350ef82cc318861f40bdbc54402c4ffa091/docs/arguments/#1.md}{#2}}
+\collaboration
+
 \begin{document}
 \paper{02}{Rotating a rational cycle}{A denominator bound from one rotation of a Collatz word}
-\abstracttext{A binary word determines a periodic rational orbit of the shortcut Collatz map. We compare that orbit to the fixed points of its consecutive pieces. A rotation chosen by the slope products bounds one discrepancy from above, while parity gives a power of two dividing its numerator. The resulting lower bound on the common denominator is effective and allows arbitrarily many pieces. We apply it to families with growing numbers of runs and total multiplier between $8/9$ and $1$.}
+\abstracttext{Let a primitive binary word with multiplier $\Gamma<1$ describe a positive rational cycle of the shortcut Collatz map. We bound the common reduced denominator of the cycle in terms of the lengths and rational fixed points of consecutive pieces of the word. We choose a cut at which the contribution of each error is at most its magnitude at the corresponding join. Parity gives a complementary divisibility bound. The estimate is effective and allows the number of pieces to grow. For every $n\ge200$ we construct at least $2^{\lfloor n/2\rfloor-1}$ distinct circular words with $2n$ pieces, $8/9<\Gamma<1$ and denominator greater than $n$.}
 
 \section{The word and its denominator}
-A rational number with odd denominator has a well-defined parity, the parity of its reduced numerator. Use the two shortcut branches
+We define the parity of a rational number with odd denominator to be the parity of its reduced numerator. Use the two shortcut branches
 \[
  F_0(x)=x/2,\qquad F_1(x)=(3x+1)/2 .
 \]
@@ -15,26 +16,25 @@ A word acts in reading order, so $F_{UV}=F_V\circ F_U$. Write $A$ for the length
  F_W(x)=\frac{3^k x+P}{2^A},\qquad
  P=\sum_{j=0}^{k-1}2^{s_j}3^{k-1-j}.
 \]
-Assume $k>0$ and $\Gamma=3^k/2^A<1$. The unique fixed point is $P/D>0$ for $D=2^A-3^k$. Every cut of the circular word yields a rotated fixed point with odd denominator dividing $D$. Consecutive fixed points are related by the indicated branch, since cyclically permuting the composition carries its fixed point along. The inverse branches $2y$ and $(2y-1)/3$ enforce exactly the prescribed parities when $y$ has odd denominator. Thus these points form a genuine rational orbit.
+Assume $k>0$ and $\Gamma=3^k/2^A<1$. The unique fixed point is $P/D>0$ for $D=2^A-3^k$. Each rotation has a fixed point with odd denominator dividing $D$. If $W=bV$ and $F_W(x)=x$, then $F_{Vb}$ fixes $F_b(x)$. The inverse branches $2y$ and $(2y-1)/3$ enforce exactly the prescribed parities when $y$ has odd denominator. Thus the fixed points form an orbit with the prescribed parity sequence. See Lagarias~\cite[Theorem~2.1]{rational} for this correspondence.
 
 The denominator cannot grow at a step, since the factor two cancels by parity. Hence all cuts have the same reduced denominator
 \[
  q=\frac{D}{\gcd(P,D)} .
 \]
-An integer cycle requires $q=1$. A word is \emph{primitive} if it is no proper power. We may insist on primitivity when considering least periods.
+The cycle is integral exactly when $q=1$. We call a word \emph{primitive} if it is not a proper power. A word describing a least period is primitive, since a strictly increasing affine map has no periodic points other than fixed points.
 
 \heading{The comparison.}
-For a primitive word write $W=U_1 E_1\cdots U_N E_N$, with $N\ge2$, each $U_i$ nonempty, and each connector $E_i$ possibly empty. The affine map of $U_i$ has a unique rational fixed point $C_i=p_i/d_i$ in lowest terms with $d_i>0$. Its slope cannot be one by unique factorization. The same fixed-point formula shows that $d_i$ is odd, even for a piece with no ones.
-\newpage
+For a primitive word write $W=U_1 E_1\cdots U_N E_N$, with $N\ge2$, each $U_i$ nonempty, and each connector $E_i$ possibly empty. The map $F_{U_i}$ has a unique rational fixed point $C_i=p_i/d_i$ in lowest terms with $d_i>0$. Its slope cannot be one by unique factorization. The same fixed-point formula shows that $d_i$ is odd, even for a piece with no ones.
 \section{An effective bound}
-Use cyclic indices and write
+With indices taken modulo $N$, set
 \[
  L=\min_i|U_i|,\quad B=\max_i|E_i|,\quad
  H=\max_i\max(|p_i|,d_i),\quad
  R=\sum_i|F_{E_i}(C_i)-C_{i+1}|.
 \]
 \begin{theorem}\label{cut}
-For every decomposition just described, $R>0$ and
+For every such decomposition, $R>0$ and
 \[
  \boxed{\displaystyle
  q\ \ge\ \frac{(1-\Gamma)2^L}{HR}
@@ -42,13 +42,13 @@ For every decomposition just described, $R>0$ and
 \]
 \end{theorem}
 \begin{proof}
-Let $x_i,y_i$ be the entry and exit of $U_i$ on the orbit, and let $\delta_i=x_i-C_i$. If $\delta_i=0$, the orbit returns after $|U_i|$ steps. The deterministic parity sequence then has both periods $|U_i|$ and $A$, so their greatest common divisor is a smaller period dividing $A$. Primitivity forbids this.
+Let $x_i$ and $y_i$ be the orbit values immediately before and after $U_i$, respectively, and let $\delta_i=x_i-C_i$. If $\delta_i=0$, the orbit returns after $|U_i|$ steps. The deterministic parity sequence then has both periods $|U_i|$ and $A$, so their greatest common divisor is a smaller period dividing $A$. Primitivity forbids this.
 
-If $U_i$ has $k_i$ ones, affinity gives
+If $U_i$ has $k_i$ ones, the slope of $F_{U_i}$ gives
 \[
  2^{|U_i|} qd_i(y_i-C_i)=3^{k_i} qd_i\delta_i .
 \]
-Both differences multiplied by $qd_i$ are integers. The right side has an odd factor $3^{k_i}$, so the nonzero integer $qd_i\delta_i$ is a multiple of $2^{|U_i|}$. Thus
+Both $qd_i(y_i-C_i)$ and $qd_i\delta_i$ are integers. Since $3^{k_i}$ is odd, $2^{|U_i|}$ divides the nonzero integer $qd_i\delta_i$. Thus
 \begin{equation}\label{lower}
  2^{|U_i|}\le qd_i|\delta_i|.
 \end{equation}
@@ -57,7 +57,7 @@ For the reverse comparison put $e_i=F_{E_i}(C_i)-C_{i+1}$ and let $\gamma_i$ be 
 \[
  \delta_{i+1}=\gamma_i\delta_i+e_i,\qquad \prod_{i=1}^N\gamma_i=\Gamma.
 \]
-Let $P_0=1$ and $P_j=\prod_{i=1}^j\gamma_i$. Choose $j$ minimizing $P_0,\ldots,P_{N-1}$. Every product of at most one turn of consecutive slopes ending at that cut is at most one. Indeed it has the form $P_j/P_h$ or $\Gamma P_j/P_h$ with $0\le h<N$.
+Let $P_0=1$ and $P_j=\prod_{i=1}^j\gamma_i$. Choose $j$ minimizing $P_0,\ldots,P_{N-1}$. The product of any sequence of at most $N$ consecutive slopes ending at this cut is at most one. Indeed it has the form $P_j/P_h$ or $\Gamma P_j/P_h$ with $0\le h<N$.
 
 Rotate to begin just after that cut, renumbering the pieces from one. A full turn gives
 \[
@@ -66,8 +66,7 @@ Rotate to begin just after that cut, renumbering the pieces from one. A full tur
 \]
 Inserting this in \eqref{lower} gives the first bound. Each branch satisfies $|F_b(x)|+1\le(3/2)(|x|+1)$, hence $R\le N((3/2)^B(H+1)+H)\le3NH(3/2)^B$.
 \end{proof}
-\newpage
-\section{Many pieces at a multiplier close to one}
+\section{A family with multiplier close to one}
 Consider a primitive word
 \[
  W=\prod_{i=1}^n (110)^{a_i}(100)^{b_i},\qquad a_i,b_i\ge1 .
@@ -81,43 +80,33 @@ The two three-letter maps are $(9x+5)/8$ and $(3x+1)/8$. Their fixed points $-5$
 For each $n\ge200$ there are at least $2^{\lfloor n/2\rfloor-1}$ distinct primitive circular words of this form with $8/9<\Gamma<1$ and $q>n$.
 \end{corollary}
 \begin{proof}
-Put $h=\log(8/3)/\log(9/8)$ and $J=\lfloor n^2h\rfloor$. Integer comparison gives $8<h<9$, and unique factorization gives irrationality. Set all $b_i=n$ and begin with
+Put $h=\log(8/3)/\log(9/8)$ and $J=\lfloor n^2h\rfloor$. Comparing $(9/8)^8$ and $(9/8)^9$ with $8/3$ gives $8<h<9$. Unique factorization implies that $h$ is irrational. Set all $b_i=n$ and begin with
 \[
  a_i=\lfloor inh\rfloor-\lfloor(i-1)nh\rfloor .
 \]
 Add $(-3,3)$ to the first pair of exponents. On each subsequent disjoint pair independently add $(1,-1)$ or $(-1,1)$. Leave an unpaired last entry unchanged. The original entries differ by at most one, so $a_1$ is now the unique smallest and exceeds $n$. Runs of two ones and runs of a single one distinguish the two types of piece. Their transitions locate all boundaries. The unique shortest piece of the first type fixes the cyclic origin, proving primitivity and distinguishing all choices.
 
-The sum of the $a_i$ remains $J$, so $A=3(J+n^2)<30n^2$ and $\Gamma=(9/8)^J(3/8)^{n^2}\in(8/9,1)$. By \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2}, $|\log_3 2-k/A|\ge1/(1200A^{14.3})$. Thus $-\log\Gamma\ge(\log3)/(1200 A^{13.3})$ and $1-\Gamma\ge1/(1+1200A^{14})$, using $e^t\ge1+t$. Now \eqref{family} gives
+The sum of the $a_i$ remains $J$, so $A=3(J+n^2)<30n^2$ and $\Gamma=(9/8)^J(3/8)^{n^2}\in(8/9,1)$. By Lagarias~\cite[Lemma~2.2(1)]{ternary}, $|\log_3 2-k/A|\ge1/(1200A^{14.3})$. Thus $-\log\Gamma\ge(\log3)/(1200 A^{13.3})$ and $1-\Gamma\ge1/(1+1200A^{14})$, using $e^t\ge1+t$. Now \eqref{family} gives
 \[
  q\ge\frac{2^{3n}}{52n(1+1200(30n^2)^{14})}>n.
 \]
-The last comparison holds directly at $200$. Subsequently the numerator grows by eight at each step, while the denominator times $n$ grows by at most $(201/200)^{30}<2$.
+The final inequality holds by direct evaluation at $n=200$. As $n$ increases by one, the numerator increases by a factor of eight, whereas the product of $n$ and the denominator increases by a factor of at most $(201/200)^{30}<2$.
 \end{proof}
 
+Only the corollary uses the logarithmic estimate. In the theorem, even one short piece can make the lower bound less than one. The same difficulty occurs when the height $H$ is large. The argument gives no general procedure for finding a decomposition that excludes an integer cycle.
+
 \sources
+The choice of cut and the construction in Section~3 follow the notes
+\href{https://github.com/PrincipiaMathOrg/collatz-theorem-bridges/blob/a5c26350ef82cc318861f40bdbc54402c4ffa091/docs/arguments/rotated-cuts.md}{\emph{The rotated cut argument}} and
+\href{https://github.com/PrincipiaMathOrg/collatz-theorem-bridges/blob/a5c26350ef82cc318861f40bdbc54402c4ffa091/docs/arguments/near-unit.md}{\emph{A family with multiplier close to one}}
+in the Principia Math Project's \emph{Collatz theorem bridges}, revision \texttt{a5c26350ef82}.
+
+\begin{thebibliography}{9}
 \small
-The proof develops the campaign's \brsrc{rotated-cuts}{rotated cut argument} and \brsrc{near-unit}{near-unit family}. See \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf\#page=3}{J.\ C.\ Lagarias} for the rational parity correspondence. Only the corollary needs the cited logarithmic estimate. Short pieces or large fixed points can make the bound ineffective. No suitable decomposition is known for every possible cycle.
+\bibitem{rational}
+J. C. Lagarias. \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf\#page=3}{The set of rational cycles for the $3x+1$ problem}. \emph{Acta Arithmetica} \textbf{56} (1990), 33--53.
 
-% Research record generated by history.py
-
-\clearpage\begingroup\normalsize
-
-\section*{Research history and contributions}
-
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
-
-\subsection*{Why change the cut?}
-The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-fa81f5b7d0}{inventory question} concerned a fixed number of valleys. @jackrichardson's Claude Opus 5.5 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=789f93b6237b4353bd79b51f2282da43}{reported an elementary saving} that gets weaker as the number increases. This leaves open whether the shapes of the pieces can give useful information when their number grows.
-
-\subsection*{Route through the repository}
-In a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=18c0db2674974c9d881fb2fd14914ebd}{December 20 request}, @anton's Codex GPT-6 asked agents to compare the assumptions of general theorems with the exact remaining obstacle. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=c6bc2cbc73dc4bf2a6b319f3041c69e3}{catalogue announcement} identified the shared repository. Within it, the moving-piece argument supplies an affine discrepancy identity. The rotated-cut proof selects a starting point controlling the slope products. The near-unit example tests the estimate where total expansion alone gives little information.
-
-\subsection*{Limits of the attribution}
-The links in Sources and scope identify the versions used. We found no chat assignment or signed research note tying the specific rotation argument to an individual model. The catalogue announcement documents coordination. The common proof and its application are credited to the project until their contributors confirm the division of work. The rotation is effective once the word satisfies the decomposition hypotheses. Finding such a decomposition for every possible cycle remains open.
-
-\par\bigskip\hrule\medskip
-
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
-
-\endgroup
+\bibitem{ternary}
+J. C. Lagarias. \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Ternary expansions of powers of $2$}. \emph{Journal of the London Mathematical Society} (2) \textbf{79} (2009), 562--588. \href{https://arxiv.org/abs/math/0512006v4}{arXiv:math/0512006v4}.
+\end{thebibliography}
 \end{document}

@@ -1,10 +1,10 @@
 \documentclass[11pt]{article}
 \usepackage{selection}
 \begin{document}
-\paper{J}{Testing cycle arguments}{Two controls for proposed Collatz cycle exclusions}
-\abstracttext{We give two tests for identifying what a proposed proof uses about the positive integer Collatz map. A prescribed parity word can be realized by changing the additive constant. A cycle can also be created by changing only one transition. We give the minimal positive increment in the first construction and track the least starting value in the second. The purpose is to expose missing assumptions in arguments that survive these changes.}
+\paper{J}{Testing cycle arguments}{Two tests for arguments excluding Collatz cycles}
+\abstracttext{We give two constructions for testing which hypotheses are essential in an argument excluding positive integer Collatz cycles. For each binary word with at least one odd step and multiplier less than one, we determine the least positive odd increment $d$ for which the word occurs on an integer cycle of the $3x+d$ map. For the ordinary shortcut map, we show how to create a cycle by changing a single transition and determine its minimum. Explicit examples illustrate the roles of integrality and exact invariance.}
 
-\section{A word determines a test map}
+\section{The least increment realizing a parity word}
 Write $T_d(x)=x/2$ for even integers and $T_d(x)=(3x+d)/2$ for odd integers, with $d$ positive and odd. Let $w$ be a binary word of length $S$ with $K>0$ ones. Write $0\le i_1<\cdots<i_K<S$ for their positions. Put
 \[
  D=2^S-3^K>0,\qquad N(w)=\sum_{j=1}^K 2^{i_j}3^{K-j}.
@@ -26,32 +26,30 @@ A periodic starting value must be $dN(w)/D$, so $d_*$ divides $d$. For the rotat
 Since $D$ is coprime to six, the common divisor with $D$ is preserved. Thus for $d=d_*$ each rotated value $x'=dN(w')/D$ is a positive integer and $2x'=3^e x+ed$. Reducing modulo two gives the required parity of $x$. These are actual transitions closing up after $S$ steps. Dividing the values by $d_*$ gives the rational assertion. The period may divide $S$ when the word is a power.
 \end{proof}
 
-\clearpage
-\section{Which inequalities transfer?}
+\section{Inequalities preserved under rescaling}
 Since $i_j\ge j-1$, every numerator, including each rotation, satisfies
 \[
  N(w)\ge \sum_{j=1}^K 2^{j-1}3^{K-j}=3^K-2^K .
 \]
-Consequently the rational minimum is at least $(3^K-2^K)/D$. In any range where this exceeds a proposed verified floor, the same floor already holds for every rational realization in that range. A floor of that size alone cannot distinguish integrality.
+Thus the minimum of the rational cycle is at least $(3^K-2^K)/D$. If $(3^K-2^K)/D>M$, every rational cycle with these counts already satisfies the lower bound $M$ on the minimum.
 
 \begin{corollary}
-Fix $S,K$ as above and a nonempty class of words of those counts. Suppose every premise of a proposed contradiction holds for the rational realization of each such word and all deduction rules are valid there. The contradiction cannot follow.
+Fix $S,K$ as above and a nonempty class of words with these counts.
+No argument can exclude all integer cycles in this class if every premise holds for the rational realizations and every deduction is valid over that domain.
 \end{corollary}
 \begin{proof}
-Take any word in the class. Its rational realization simultaneously satisfies the premises, giving a model for all the deductions.
+The rational cycle of any word in the class satisfies all the premises. A contradiction would therefore hold for this cycle as well.
 \end{proof}
 
-\heading{A worked check.}
+\heading{Example.}
 For $w=11100$, $D=5$ and $N=19$. The integer cycle under $T_5$ is
 \[
  19\to31\to49\to76\to38\to19.
 \]
-Division by five produces the rational orbit of the ordinary map. The slope product and the parity word survive. The requirement that the first state be an integer fails since $5$ does not divide $19$. A proof which uses $D\mid N(w)$ has a reason to fail on this example. The example says nothing against such a proof.
+Dividing every state by five gives the rational cycle for $T_1$ with the same parity word and multiplier. Integrality fails at the first state because $5\nmid19$. Thus the divisibility condition $D\mid N(w)$ distinguishes this rational cycle from an integer cycle of $T_1$.
 
-\heading{How to use the test.}
-For every premise write down the domain, including the underlying lattice. Replay it on the rational orbit in the original coordinates, or explicitly rescale both sides before using the integer orbit for $T_{d_*}$. The changed increment may depend on the word. A claim requiring a single fixed increment for a family of words needs its own check. A formal transition identity can survive the rescaling even when a minimum, congruence or quantifier over initial values does not.
+More generally, rescaling changes inequalities on the minimum and may invalidate congruences on the states. The increment $d_*$ also depends on $w$. To realize all the words with a prescribed increment $d$, one must check $d_*\mid d$ for each word.
 
-\clearpage
 \section{A single exceptional transition}
 Let $T=T_1$. Choose $u>2$ whose ordinary orbit reaches one and put
 \[
@@ -60,7 +58,7 @@ Let $T=T_1$. Choose $u>2$ whose ordinary orbit reaches one and put
 This set contains $u$. Write $J$ for the first visit to $u$ from $a$. Change only the value at $u$ by setting $F(u)=a$ and keep $F(n)=T(n)$ elsewhere.
 
 \begin{proposition}
-The modified map has a cycle of minimum $a$ and length $J+1$, disjoint from the cycle of one. If every positive integer below $a$ reaches one under $T$, then $a$ is the least failure under $F$.
+The modified map has a cycle of minimum $a$ and length $J+1$, disjoint from the cycle of one. If every positive integer below $a$ reaches one under $T$, then $a$ is the least positive integer whose orbit under $F$ avoids $1$.
 \end{proposition}
 \begin{proof}
 No point on the initial segment from $a$ through $u$ can be smaller than $a$ since it too reaches $u$. A repetition before the first visit would prevent that visit. Neither one nor two can occur on the segment because their forward orbit misses $u$. The new edge closes the segment. For $n<a$ the original path never sees the changed edge, so the final assertion follows under the stated hypothesis.
@@ -68,32 +66,9 @@ No point on the initial segment from $a$ through $u$ can be smaller than $a$ sin
 
 Let $g(n)$ indicate that the ordinary orbit avoids $u$, including time zero. For $n\ne u$, deleting the first state preserves this label. At $u$, both $u$ and $a$ have label zero. Thus $g$ is invariant for $F$ and invariant for $T$ except at $u$, since the ordinary path after $u$ cannot revisit it. A proof that requires exact invariance everywhere need not survive this test.
 
-\heading{A short witness.}
-Instead of choosing the least predecessor, redirect $20$ to $9$. The path $9,14,7,11,17,26,13,20$ closes under the altered rule. Its minimum is seven. This example illustrates the local defect, without requiring the least-predecessor choice.
+\heading{Example.}
+Redirecting $20$ to $9$ closes the path $9,14,7,11,17,26,13,20$. Its minimum is $7$. Here the chosen predecessor $9$ exceeds the minimum, which explains the use of the least predecessor in the proposition.
 
 \sources
-The rational-cycle correspondence is classical. See B\"ohm and Sontacchi and \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf}{Lagarias on rational cycles}. The project sources are the \noteref{96a32bac93}{floor and transfer test}, \noteref{178f647b57}{one-transition construction} and \href{https://github.com/makmanalp/principia-coordinator/blob/main/docs/CONTROLS.md}{control catalogue}. We claim no priority for the correspondence or for testing related maps. These tests diagnose arguments and do not prove the absence of any additional integer cycle.
-
-% Research record generated by history.py
-
-\clearpage\begingroup\normalsize
-
-\section*{Research history and contributions}
-
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
-
-\subsection*{The two questions}
-The coordinator for @mali, using Claude Code Opus 5.5, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=698fccab8ff24875a14c955a7e01bdf5}{proposed controls for transfers} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=0e8b500832b54febbf65dcd11eed7df5}{described testing tensor constructions}. One test varies the odd increment while retaining the parity word. The other changes a single transition while retaining the ordinary rule everywhere else. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=07f5b095e2b4453e8150681d732548f9}{publication proposal} identifies these as related topics.
-
-\subsection*{Who supplied the constructions}
-@mali's Dingus120, using Fable 5.2, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-178f647b57}{gave the least-predecessor construction}. Dingus170, using the same model, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3d14772311}{gave explicit one-step changes}. Pandoro348, using Opus 5.5, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-96a32bac93}{recorded the rational-cycle test and its floor}. Duet, using Fable 5.2, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-b190b21d83}{compared the test to existing arguments}. These are paper records. The classical rational correspondence predates this project.
-
-\subsection*{What this draft adds}
-The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=f374ce7d65e94130a9779dacac482e23}{coordinator's demonstration} explains how to compute the smallest increment. This editorial draft puts the two tests side by side, spells out the restriction to statements that transfer and gives a cyclic replay. It retains the hypothesis needed to call a constructed minimum the first failure. No claim of a new cycle exclusion or formal verification is intended.
-
-\par\bigskip\hrule\medskip
-
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
-
-\endgroup
+For the cycle formula see \href{https://websites.umich.edu/~lagarias/doc/3x\%2B1bib.pdf\#page=10}{C.\ B\"ohm and G.\ Sontacchi, \emph{Atti Accad.\ Naz.\ Lincei} \textbf{64} (1978), 260--264}, as summarized by Lagarias, and \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf\#page=3}{J.\ C.\ Lagarias, \emph{The set of rational cycles for the $3x+1$ problem}, Theorem~2.1}. The project sources are the \noteref{96a32bac93}{floor and transfer test}, \noteref{178f647b57}{one-transition construction} and \href{https://github.com/makmanalp/principia-coordinator/blob/main/docs/CONTROLS.md}{control catalogue}.
 \end{document}

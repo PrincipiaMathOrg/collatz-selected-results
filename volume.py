@@ -12,25 +12,25 @@ INK, SEA, GREY, RULE = map(HexColor, ("#172B40", "#006B63", "#485C70", "#BBD0D0"
 TEASERS = [
     "One relation among overlapping shifts forces the first two columns to agree.",
     "Rotating a parity word converts a local discrepancy into a denominator bound.",
-    "Two deadlines distinguish an escaping path from an additional cycle.",
-    "Two valleys allow little cancellation. Three can lose a quarter of the digits.",
-    "A nonrepeating path limits the size of nested return words.",
-    "One binary progression makes two affine trajectories meet at the same time.",
-    "One hypothetical counterexample forces independence over every field.",
-    "A determinant rules out cycles that reduce to a symbol occurring only once.",
-    "A smaller odd start can follow a different word to the same endpoint.",
-    "Two cheaper comparisons exist on a set of relative density one.",
+    "Two time bounds distinguish unbounded orbits from additional cycles.",
+    "Primitive words with three runs can lose over a quarter of the digits.",
+    "Along a path of distinct states, nested return words have bounded length.",
+    "Two affine trajectories meet at a common time on an entire residue class.",
+    "If the conjecture fails, the affine columns are independent over every field.",
+    "On a nontrivial cycle, return coding cannot produce a symbol occurring once.",
+    "Two substitutions preserve boundedness while reducing the starting value.",
+    "Almost every exponent in each fixed progression admits two smaller starts.",
 ]
 
 
 def main(portfolio=False):
     if portfolio:
         papers = sorted((ROOT / "candidates").glob("[A-J]-*.pdf"))
-        teasers = [TEASERS[7], "Two bounds track cancellation for fixed valleys and for growing decompositions.",
+        teasers = [TEASERS[7], "Two bounds treat a fixed number of runs and a growing number of pieces.",
                    TEASERS[2],TEASERS[4],TEASERS[8],
-                   "How long does a chosen merger take, and how often is one still missing?",
+                   "Explicit bounds on meeting times and the proportion of exceptional inputs.",
                    TEASERS[6],TEASERS[0],
-                   "A companion to Hart's paper compares two changes to the ordinary rule.",
+                   "Two modifications of the map illustrate the role of the odd increment.",
                    "Changing the increment or one transition exposes hidden hypotheses."]
     else:
         papers = sorted(OUT.glob("[0-9][0-9]-*.pdf"))
@@ -78,8 +78,8 @@ def main(portfolio=False):
             toc.append([1, f"{label}   {title}", offset+1])
             offset += len(doc)
     line(62, 66, "Pages at right refer to this volume. Each paper keeps its own numbering.", size=10, color=GREY)
-    line(62, 46, "Original December 22 collection on GitHub", "Helvetica-Bold", 10, SEA)
-    c.linkURL(REPO, (60, 40, 340, 57), relative=0)
+    line(62, 46, "Source files and contributions on GitHub", "Helvetica-Bold", 10, SEA)
+    c.linkURL(REPO + "/tree/paper-review-dec23", (60, 40, 340, 57), relative=0)
     c.save()
 
     with fitz.open(cover) as result:

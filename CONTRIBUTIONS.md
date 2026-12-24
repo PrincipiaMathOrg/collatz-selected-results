@@ -143,7 +143,7 @@ The [graph argument](https://principia-math.com/projects/21101d29c1c16bddbe4be7f
 
 On December 19, @anton’s Codex GPT-6 [asked about arbitrary orders of 12 and 21](https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general&msg=0cbad97b517b49928fb54d67c9c52765). That invitation explicitly cites the earlier graph. It documents a proposed extension after the December 18 results. We could not recover an initiating prompt for the polynomial identity. The displayed graph imposes its own transition rules and does not settle the unrestricted ordering question.
 
-## 10 · [Two smaller comparisons on almost every exponent in a Collatz family](papers/10-signed.tex)
+## 10 · [Collatz orbit comparisons for almost all exponents in a progression](papers/10-signed.tex)
 
 **Counting the failures**
 
@@ -171,7 +171,7 @@ The [earlier contact construction](https://principia-math.com/projects/21101d29c
 
 Hart’s note discusses where the argument fails for an odd increment of five. @mali’s Dingus170 supplied the [modified transition at 20](https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3d14772311). The December 23 Codex editorial review juxtaposed those two examples and checked which hypotheses survive. This application is a reading aid. We make no separate priority claim for it.
 
-## J · [Two controls for proposed Collatz cycle exclusions](papers/J-controls.tex)
+## J · [Two tests for arguments excluding Collatz cycles](papers/J-controls.tex)
 
 **The two questions**
 

@@ -16,28 +16,54 @@ groups={
  'I-criterion':('I',),
  'J-controls':('J',)}
 front={
- 'B':('Cancellation and effective denominator bounds for rational Collatz cycles',
- r"""Two methods detect when the denominator of a rational cycle must grow. First we exploit the number of valleys and the arithmetic of repeated blocks. Then we discard the fixed bound on the number of pieces and choose the origin of the word to control one local discrepancy. The first approach explains why cancellation changes at three valleys. The second gives an effective test even near multiplier one. Both apply to restricted words. Neither gives a decomposition of every possible integral cycle."""),
+ 'B':('Cancellation and denominator bounds in rational Collatz cycles',
+ r"""Every nonempty parity word determines a rational cycle of the shortcut Collatz map. For words of length $S$ with a fixed number $r$ of cyclic runs of ones and $3^K<2^S<4^K$, where $K$ counts the ones, we obtain a lower bound of $S/r-o(S)$ binary digits for the reduced denominator. In primitive words, cancellation removes only $o(S)$ digits for two runs but can remove more than $S/4$ digits for three runs. We also give bounds for words assembled from long pieces. A suitable rotation gives an effective estimate for arbitrarily many pieces, even when the multiplier of the whole word is close to one."""),
  'F':('Constructing and counting simultaneous Collatz mergers',
- r"""How often can two affine inputs be made to agree at a common time? We first choose a binary extension and bound its length uniformly in the slope gap and offset. We then count prefixes that have still failed, and transport the count to powers of three. Two earlier comparisons follow for almost all parameters in each fixed progression. A prescribed successful extension alone gives no such frequency, while the frequency alone leaves individual failures possible.""")}
+ r"""For integers $g\ge0$ and $c$, we construct a residue class modulo $2^s$ on which $x$ and $3^g x+c$ agree after $s$ shortcut Collatz steps. We bound $s$ explicitly and show that for each fixed pair $(g,c)\ne(0,0)$ the proportion of classes on which the two iterates remain distinct as affine functions is of order $s^{-1/2}$. For $B=2^{812+66t}-12$, the orbits of $B$ and $9B-1$ each meet the orbit of a smaller positive integer for a set of parameters $t$ of relative density one in every arithmetic progression.""")}
+
 def read(i):
     return next((root/'papers').glob(i+'-*.tex')).read_text(encoding='utf-8-sig')
-def combine(k,ids):
-    if len(ids)==1:return read(ids[0])
-    title,abstract=front[k]
-    pre=[r'\documentclass[11pt]{article}',r'\usepackage{selection}']
-    body=[r'\begin{document}',r'\paper{'+k+'}{'+('Rational cycles' if k=='B' else 'Affine mergers')+'}{'+title+'}',r'\abstracttext{'+abstract+'}']
-    for j,i in enumerate(ids,1):
-        a,b=read(i).split(r'\begin{document}')
-        pre.append(a.split(r'\usepackage{selection}')[1])
-        b=b.split(r'\end{document}')[0].strip()
-        heading=re.search(r'\\paper\{.*?\}\{.*?\}\{(.*)\}',b)[1]
-        b=b.split('\n',1)[1]
-        if j==2:body.append(r'\clearpage')
-        body.extend([r'\section*{Part '+str(j)+'. '+heading+'}',r'\setcounter{section}{0}\setcounter{theorem}{0}\setcounter{equation}{0}',
-                     r'\renewcommand{\theHsection}{p'+str(j)+r'.\arabic{section}}\renewcommand{\theHtheorem}{p'+str(j)+r'.\arabic{theorem}}\renewcommand{\theHequation}{p'+str(j)+r'.\arabic{equation}}',
-                     b.replace(r'\abstracttext{',r'\heading{Overview.} {')])
-    return '\n'.join(pre+body+[r'\end{document}'])
+
+
+def combine(k, ids):
+    if len(ids) == 1:
+        return read(ids[0])
+    title, abstract = front[k]
+    running = 'Rational cycles' if k == 'B' else 'Affine mergers'
+    pre = [r'\documentclass[11pt]{article}', r'\usepackage{selection}']
+    body = [r'\begin{document}', rf'\paper{{{k}}}{{{running}}}{{{title}}}',
+            rf'\abstracttext{{{abstract}}}']
+    notes, references = [], {}
+    for j, i in enumerate(ids, 1):
+        header, text = read(i).split(r'\begin{document}')
+        for line in header.split(r'\usepackage{selection}')[1].splitlines():
+            if line and line not in pre:
+                pre.append(line)
+        heading = re.search(r'\\paper\{.*?\}\{.*?\}\{(.*)\}', text)[1]
+        # Each part uses the joint abstract and retains its original numbering.
+        text = text[text.index(r'\section{'):text.index(r'\end{document}')]
+        text, sources = text.split(r'\sources')
+        sources, _, bib = sources.partition(r'\begin{thebibliography}')
+        notes.append(rf'\heading{{Part {j}.}} ' + sources.strip())
+        for item in bib.partition(r'\end{thebibliography}')[0].split(r'\bibitem')[1:]:
+            key = item.split('}', 1)[0].lstrip('{')
+            if references.setdefault(key, item.strip()) != item.strip():
+                raise ValueError(f'Conflicting bibliography entries for {key}')
+        if j > 1:
+            body.append(r'\clearpage')
+        body.append(rf'\section*{{Part {j}. {heading}}}')
+        for counter in ('section', 'theorem', 'equation'):
+            body.append(rf'\setcounter{{{counter}}}{{0}}')
+            body.append(rf'\renewcommand{{\theH{counter}}}{{p{j}.\arabic{{{counter}}}}}')
+        body.append(text.strip())
+    body.extend([r'\sources', '\n\n'.join(notes)])
+    if references:
+        body.append(r'\begin{thebibliography}{9}')
+        body.extend(r'\bibitem' + item + '\n' for item in references.values())
+        body.append(r'\end{thebibliography}')
+    return '\n'.join(pre + body + [r'\end{document}', ''])
+
+
 if __name__=='__main__':
     for name,ids in groups.items():
         src=combine(name[0],ids)

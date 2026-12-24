@@ -4,11 +4,11 @@
 \newcommand{\tensorsource}{https://github.com/PrincipiaMathOrg/collatz-tensors/blob/fe835d0a0d8822e7fd70ec74d913f4715c90dd3d}
 \begin{document}
 \paper{08}{Binary return words}{Binary return words in Collatz cycles}
-\abstracttext{Choose either parity and count how many opposite parities intervene between successive occurrences. If exactly two counts occur, take the two resulting return words as a new alphabet and repeat. We prove that no sequence of choices on a nontrivial positive integer cycle can produce a letter occurring just once. The proof compares a product of determinants with the maximum rise along the same cycle. A logarithmic estimate of Lagarias reduces the remaining check to odd starting values through $27{,}155$.}
+\abstracttext{In the circular parity word of a Collatz cycle, count the occurrences of one symbol between consecutive occurrences of the other. If exactly two counts occur, take the two resulting return words as a new alphabet and repeat. We prove that no sequence of choices on a nontrivial positive integer cycle can produce a letter occurring just once. The proof compares a product of determinants with the maximum rise along the same cycle. A bound of Lagarias on rational approximations to $\log_3 2$ reduces the final calculation to odd starting values up to $27{,}155$.}
 
 \section{A restriction on every sequence of choices}
 
-Consider the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write one least period of a positive integer cycle as a circular word of departure parities. Call the cycle \emph{extra} if it differs from the loop $1,2$.
+Consider the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write one least period of a positive integer cycle as a circular word of departure parities. Call the cycle \emph{nontrivial} if it differs from the cycle $1,2$.
 
 Start with letters $0,1$. At each stage a letter represents a nonempty block of original bits. Stop if either letter occurs just once, an outcome we call a \emph{singleton}. Otherwise choose one letter $A$ and call the other $B$. Record the number of $B$'s strictly between each $A$ and the next $A$, counting zero for consecutive $A$'s. A choice succeeds when there are exactly two distinct counts $a<b$. Replace the circular list of blocks
 \[
@@ -17,15 +17,14 @@ Start with letters $0,1$. At each stage a letter represents a nonempty block of 
 by the corresponding list of two new symbols. Either symbol may be chosen next.
 
 \begin{theorem}\label{th:main}
-On an extra cycle no sequence of successful choices reaches a singleton. Every maximal sequence ends with at least three distinct counts for each choice of letter.
+On a nontrivial cycle no sequence of successful choices reaches a singleton. Every maximal sequence ends with at least three distinct counts for each choice of letter.
 \end{theorem}
 
-An extra cycle has both parities since the odd branch strictly increases and the even branch strictly decreases. A successful step shortens the list and preserves two types. A single count at a nonsingleton stage would make the original word a proper power. This is impossible. If a shorter word repeated, its affine map, being strictly increasing, could return under iteration only from a fixed point. That would contradict least period. Thus it suffices to exclude the singleton outcome.
+A nontrivial cycle has both parities since the odd branch strictly increases and the even branch strictly decreases. Each successful step shortens the list and retains both symbol types. If all counts were equal before reaching a singleton, the original word would be a proper power. The affine map of the shorter word is strictly increasing, so every periodic point of that map is fixed. This would contradict minimality of the period. Thus it suffices to exclude the singleton outcome.
 
 \heading{Example.}
-Let $0\le a<b$ and $h\ge1$. Any cyclic arrangement of $h$ copies of $10^a$ and one copy of $10^b$ is excluded as an extra cycle. The same holds after arbitrarily many substitutions sending the two symbols to $AB^u$ and $AB^v$ in either order, $0\le u<v$, where $A,B$ are distinct bits. The substitutions undo in reverse order, unless a singleton is already present. The theorem has no bound on the lengths or the number of substitutions.
+Let $0\le a<b$ and $h\ge1$. Any cyclic arrangement of $h$ copies of $10^a$ and one copy of $10^b$ is excluded as a nontrivial cycle. The same holds after arbitrarily many substitutions sending the two symbols to $AB^u$ and $AB^v$ in either order, $0\le u<v$, where $A,B$ are distinct bits. Return coding reverses the substitutions one by one until a singleton appears. Neither the block lengths nor the number of substitutions need be bounded in advance.
 
-\newpage
 \section{Two sums and their determinants}
 
 Suppose a singleton is reached. Write $S$ for the least period, $X_t$ for the states and $e_t$ for the bits. Put $J_t=\sum_{0\le i<t}e_i$, $K=J_S$, $m=\min X_t$, $M=\max X_t$ and $\gamma=\lgx 3$. Multiplying the step ratios gives
@@ -39,9 +38,9 @@ Write $D=2^S-3^K$ and $\delta=D/2^S$. Since $D$ is coprime to six, the weights $
  w_{t+1}-w_t&=(1-e_t)w_t-e_tw_t/3 .
  \end{aligned}
 \]
-Summing the first identity over a lap gives $\sum_{e_t=1}w_t=0$. Summing the second then gives $\sum_{e_t=0}w_t=0$.
+Summing the first identity over one period gives $\sum_{e_t=1}w_t=0$. Summing the second then gives $\sum_{e_t=0}w_t=0$.
 
-For a block $U$ of length $s_U$ with $k_U$ ones, write $r_U=2^{s_U}3^{-k_U}$. Let $V_U$ sum the weights at its starts in the current parsing. When $C=AB^a$ and $F=AB^b$, the $B$ starts within $AB^a$ have relative weights $r_A r_B^j$ for $0\le j<a$. With $[a]_r=\sum_{j=0}^{a-1}r^j$ we obtain
+For a block $U$ of length $s_U$ with $k_U$ ones, write $r_U=2^{s_U}3^{-k_U}$. Let $V_U$ be the sum of $w_t$ over the starting positions $t$ of blocks $U$ in the current parsing. When $C=AB^a$ and $F=AB^b$, the $B$ starts within $AB^a$ have relative weights $r_A r_B^j$ for $0\le j<a$. With $[a]_r=\sum_{j=0}^{a-1}r^j$ we obtain
 \[
  \binom{V_A}{V_B}
  =\begin{pmatrix}1&1\\r_A[a]_{r_B}&r_A[b]_{r_B}\end{pmatrix}
@@ -59,7 +58,6 @@ This argument preserves prime multiplicities even when the matrices are singular
 
 The ordinary count matrices have columns $(1,a)^t,(1,b)^t$ and determinant $d$. Their product up to permutations counts the original zeros and ones in the terminal pair. All four entries lie in $[0,S]$, so the absolute determinant gives $\prod_i d_i\le S^2$.
 
-\newpage
 \section{How repetitions limit the product}
 
 Define
@@ -90,17 +88,16 @@ The differences are nonzero because $0<s_B<S$ and the period is least. They have
                         (d-1)H(B)<\lgx M.
 \end{equation}
 
-\heading{The climb from the minimum.}
-Follow the arc of departures from $m$ up to, but excluding, $M$. Its log gain ignoring the additive terms is $(\gamma-1)K$ less one per included zero and $\gamma-1$ per omitted one. The loss is at least $L(W)$. Indeed a wholly included or wholly omitted copy of $W$ suffices. If both disjoint copies are partially included, the arc cuts a prefix from one and a suffix from the other. Place these on the same copy of $W$. If they cover it, the arc includes at least one copy's zeros. Otherwise they are disjoint there and the arc omits at least one copy's ones.
+\heading{Growth from the minimum to the maximum.}
+Follow the arc of departures from $m$ up to, but excluding, $M$. Ignoring the additive terms, the base-two logarithm of the multiplier equals $(\gamma-1)K$ minus a loss of one for each included zero and $\gamma-1$ for each omitted one. The loss is at least $L(W)$. Indeed a wholly included or wholly omitted copy of $W$ suffices. If both disjoint copies are partially included, the arc cuts a prefix from one and a suffix from the other. Place these on the same copy of $W$. If they cover it, the arc includes at least one copy's zeros. Otherwise they are disjoint there and the arc omits at least one copy's ones.
 
-\newpage
 \section{A direct cutoff for the period}
 
 The additive correction on the arc is at most the full correction
 \[
        \sum_{e_t=1}\lgx(1+1/(3X_t))=S-\gamma K .
 \]
-The estimate for the climb gives $\lgx M\le\lgx m+S-K-L(W)$. Inserting this in \eqref{eq:last} cancels $L(W)$ in \eqref{eq:prior}. Thus \eqref{eq:cost} implies
+The bound on growth along the arc gives $\lgx M\le\lgx m+S-K-L(W)$. Inserting this in \eqref{eq:last} cancels $L(W)$ in \eqref{eq:prior}. Thus \eqref{eq:cost} implies
 \[
  S+\lgx\delta\le 2\lgx S+S/2+\lgx m+S-K.
 \]
@@ -117,7 +114,7 @@ Therefore $\lgx m\le\lgx S-\lgx\delta$. Also $m\ge7$, since the odd starts $1,3,
 \end{equation}
 
 \begin{lemma}
-A singleton on an extra cycle would require $S<4096$.
+A singleton on a nontrivial cycle would require $S<4096$.
 \end{lemma}
 \begin{proof}
 By \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2(1), equation (2.4)}, for all integers $p$ and $q\ge1$ we have
@@ -132,7 +129,6 @@ Apply this with $p=K$, $q=S$. Then $x=S\ln2-K\ln3\ge(\ln3)/(1200S^{13.3})>1/(120
 Equation~\eqref{eq:critical} requires $S/10<31\lgx S+22$. At $S=4096$ the right side is $394$, below $409.6$. The ratio $(31\lgx S+22)/S$ decreases thereafter by differentiation.
 \end{proof}
 
-\newpage
 \section{The finite calculation}
 
 For each $1\le K\le4096$ let $s$ be the binary length of $3^K$ and $D_0=2^s-3^K$. Then $s\le S$ and $\delta\ge D_0/2^s$. Double \eqref{eq:critical} and use $2K-S>K/3$ and $S<2K$. Exponentiation and the earlier upper bound $\delta\le K/(3m)$ give two necessary tests
@@ -140,7 +136,7 @@ For each $1\le K\le4096$ let $s$ be the binary length of $3^K$ and $D_0=2^s-3^K$
  2^{\lfloor K/3\rfloor}D_0^4\le(2K)^6\,2^{4s},
  \qquad m\le\left\lfloor\frac{K2^s}{3D_0}\right\rfloor.
 \]
-Here is the complete finite part in Python 3 with integer arithmetic. The maximum tuple is ordered by the bound on $m$, then by $K$ and $s$.
+The following Python 3 calculation uses only integer arithmetic. It orders the retained triples lexicographically by the bound on $m$, then by $K$ and $s$.
 
 \begingroup\small
 \begin{verbatim}
@@ -167,10 +163,10 @@ print("All odd starts through", bound, "reach 1.")
 \end{verbatim}
 \endgroup
 
-There are 179 retained values, with maximum tuple $(27155,253,401)$. All $13{,}578$ odd starts through the bound reach one. The minimum of a positive cycle must be odd since an even state decreases. This contradicts the assumed extra cycle and proves Theorem~\ref{th:main}.\hfill$\square$
+There are 179 retained values, with maximum tuple $(27155,253,401)$. All $13{,}578$ odd starts through the bound reach one. The minimum of a positive cycle must be odd since an even state decreases. This contradicts the assumed nontrivial cycle and proves Theorem~\ref{th:main}.\hfill$\square$
 
 \newpage
-\section{Which two-block results overlap?}
+\section{Comparison with two-block exclusions}
 
 Write $\mathcal R$ for the primitive circular words reaching a singleton. Let
 $\mathcal T$ consist of rotations of $u^a v^b$ with $a,b\ge1$, where $(u,v)$
@@ -206,7 +202,6 @@ Take $0011011=0(011)^2$. Its zero gaps are $0,2,2$. To test $\mathcal U$, cut ea
 None gives $1$. Conversely, $0010111$ rotates to $(101)(1100)$, with $(M_X,M_Y)=(-1,7)$ and $\Delta=54$. The gaps after zero take values $0,1,3$, and those after one take $0,1,2$. No first step succeeds. Both words have $(S,K)=(7,4)$.
 \end{proof}
 
-\newpage
 \section{Scope of the comparison}
 
 There are arbitrarily long examples beyond the tree even in the strict count range. For $n\ge2$ start with $w_n=0(011)^n$. The zero gaps are one zero and $n$ twos, hence $w_n\in\mathcal R$. Its unique $00$ proves primitivity. Any nonroot tree word omits $11$ or $00$, since its outermost substitution fixes one letter and isolates the other. The word $w_n$ contains both pairs and has more than two runs, so it is outside the tree.
@@ -215,41 +210,20 @@ To place all these examples in range, apply the substitution $f:(0,1)\mapsto(01,
 
 We obtain $S=12n+2$, $K=7n+1$ for $f(w_n)$. Indeed $0$ maps to two letters with one odd departure and $011$ to twelve letters with seven. The inequalities follow from $3^7<2^{12}$ and $2K>S$. These are examples of words, without any assertion of realizability by integer cycles.
 
-The separation from $\mathcal U$ above is finite. In particular we make no claim to escape every other test in either reference. For instance
+The examples separating $\mathcal R$ and $\mathcal U$ concern membership in these classes. Other exclusion criteria may still apply. For instance,
 \href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L317-L325}{Vaidman's Corollary 3.2}
-also treats $\Delta\ne0$ when $S>6.54(s_X+s_Y)+4.13$, under its stated hypotheses. The point of the return argument is the control of the cumulative cost of arbitrary differences $b-a$ at successive levels.
+also treats $\Delta\ne0$ when $S>6.54(s_X+s_Y)+4.13$, under its stated hypotheses. In the return argument, \eqref{eq:cost} controls the combined contribution of the differences $b-a$ over all levels.
+
+The first coding step may already fail for both letters. For example, $11101100$ gives counts $\{0,1,2\}$ at one and $\{0,2,3\}$ at zero. Its periodic point is $251/13$. The theorem leaves open whether such terminal patterns can occur on a nontrivial integer cycle.
+
+\heading{An alternative finite check.}
+The maximum of $K$ over all retained triples is $253$. At the cycle minimum $m$ we have $T^S m=m$ and $T^j m\ge m$ for all $j\ge0$. The period has $K\le253<305$ odd steps. Thus \noteref{3b44282893}{Sven Ullrich's} \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/CycleOdd305.lean\&raw=1}{\texttt{cycle\_odd\_305}} implies that the cycle contains one. This replaces only the iteration over odd starts. The period cutoff still uses Lagarias's bound.
 
 \sources
-\small
-\heading{Alternative finite conclusion.}
-The assertion in the code maximizes the odd count separately from the minimum bound. It gives $K\le253$. Rotate the cycle to its positive minimum $m$ and take period $S>0$. Then $T^S m=m$, every iterate is at least $m$, and its odd count is $K\le305$. Thus \noteref{3b44282893}{Sven Ullrich's} \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/CycleOdd305.lean\&raw=1}{\texttt{cycle\_odd\_305}} gives an iterate equal to one. This replaces the orbit loop alone. The reduction to the finite list still uses the logarithmic estimate.
-
-The theorem, determinant argument and finite test are due to the Principia Math Collatz tensors project. See \href{\tensorsource/papers/07-return-incidence.tex\#L9-L135}{\emph{Weighted returns and repeated blocks}, Sections 1--4}, the \href{\tensorsource/notes/return-incidence.md}{original note} and the \href{\tensorsource/checks/atgd_return_incidence.py}{integer verifier}. This exposition shortens the cutoff using \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{J.\ C.\ Lagarias, \emph{Ternary Expansions of Powers of 2}, Lemma 2.2}.
-
-The comparison follows \noteref{8bdc1cd30e}{Dingus179 for @mali}, with a reverse witness inside the count range and an explicit substitution for the infinite tree separation. The campaign's \noteref{2c042a003c}{original argument by @anton} also has a \noteref{da910441b8}{Lean version by @mali's team} conditional on Matveev's bound. The \noteref{c9c7aca152}{odd-start verification by @erichou's team} independently checks the finite orbit calculation. These are distinct from the proof here using Lagarias.
-
-Both choices can already fail on the original bits. For example $11101100$ gives counts $\{0,1,2\}$ at one and $\{0,2,3\}$ at zero. Its periodic point is $251/13$. The argument leaves open the integer case for such terminal patterns. It has no conclusion about escaping trajectories.
-
-% Research record generated by history.py
-
-\clearpage\begingroup\normalsize
-
-\section*{Research history and contributions}
-
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
-
-\subsection*{How the question changed}
-The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=77e284ecbd6140d6b4783f9a0660e62a}{substitution work} asked what survives when arbitrary binary blocks replace letters. In the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=b27c7ca3b49c440d99537b2e3ca7e229}{cycle announcement} @anton's Codex GPT-6 shifted attention to two return types on the same sites. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-2c042a003c}{resulting argument} compares determinant loss to the height available for two disjoint copies. The later \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=75887420dfe64cb497d3963424704f54}{request for a universal exclusion} came after the discovery. The theorem requires reduction to a singleton.
-
-\subsection*{Checking overlap}
-@mali's Claude Code Opus 5.5 coordinator \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=07f5b095e2b4453e8150681d732548f9}{proposed a paper} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=ce3a4375f156414fa92a4b1cb44e29fb}{asked whether earlier two-block results subsume it}. Dingus179, using Fable 5.2 for @mali, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=58711d16ba0248b2a6ca0b4eea8b037b}{reported} the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-8bdc1cd30e}{strict tree inclusion and class comparison}. The present editorial review added the reverse example 0010111 in the admissible count range and an independent finite replay. These witnesses compare word classes. They assert no integer cycle.
-
-\subsection*{Three independent checks}
-Claude Code Opus 5.5 under @mali supplied a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-da910441b8}{formal route with an external estimate}. Under @erichou, Opus 5.5 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c9c7aca152}{checked the small odd starts}. Under @svenullrich, Claude Opus 5.5 recorded \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3b44282893}{the 305-step theorem}. The editorial team observed that maximizing the retained odd count separately gives 253, allowing that theorem to replace the orbit loop. Neither finite check supplies the large-period estimate.
-
-\par\bigskip\hrule\medskip
-
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
-
-\endgroup
+The determinant argument and finite test follow the Principia Math Project's
+\href{\tensorsource/papers/07-return-incidence.tex\#L9-L135}{\emph{Weighted returns and repeated blocks}, Sections 1--4}.
+See also the \href{\tensorsource/notes/return-incidence.md}{return-incidence note},
+the \href{\tensorsource/checks/atgd_return_incidence.py}{integer calculation}
+and the \noteref{c9c7aca152}{independent check of the odd starts}.
+The cutoff in Section~4 uses \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{J.\ C.\ Lagarias, \emph{Ternary expansions of powers of 2}, Lemma 2.2}. The \noteref{da910441b8}{Lean formalization} of the \noteref{2c042a003c}{earlier argument} assumes a bound of Matveev. Sections~6 and~7 build on the project's \noteref{8bdc1cd30e}{comparison with two-block exclusions}.
 \end{document}
