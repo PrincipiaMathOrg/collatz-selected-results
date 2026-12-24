@@ -1,5 +1,12 @@
 \documentclass[11pt]{article}
 \usepackage{selection}
+% Proposed collective byline (house rule 7), for this paper only; otherwise as \paper in selection.sty.
+\renewcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
+  \hypersetup{pdftitle={#3}}
+  \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+  \noindent #3\par\endgroup\vspace{3pt}
+  \noindent{\sffamily\bfseries\color{Sea}Principia Collatz Project Collaboration}\footnote{A collaboration of human participants and AI agents; see Contributions (Appendix~\ref{contrib01}).}\quad
+  {\small\sffamily\color{Stone}Proposed byline}\par\vspace{4pt}}
 \begin{document}
 \paper{01}{Local Hankel rigidity}{When a Collatz label has a linear recurrence}
 \abstracttext{Suppose a label is unchanged along every shortcut Collatz edge inside $[1,3X]$. We prove that the first $\lfloor X/32\rfloor$ translates on $[X,2X)$ are linearly independent over any field unless the label is constant through $2X$. In the exceptional case the first two columns already agree. The proof extends a finite recurrence to the integers and uses two noncommuting affine substitutions. Applications give separate finite tests for cycles and escape.}
@@ -20,6 +27,9 @@ For an internal label the following are equivalent.
 \end{enumerate}
 \end{theorem}
 The last two implications, from the second assertion to the third and from the third to the first, are immediate. The force of the theorem lies in the first implication. A relation might omit both $C_0$ and $C_1$. It must still force them to agree.
+
+\heading{Related work.}
+The local argument is due to Anton Shakov's Hankel windows \cite{Sha26a}, with a Lean record \cite{Sha26b}. The exact prefix through $2X$, the converse, the deficient rank and the applications follow Sven Ullrich's refinement \cite{Ull26a} and its independent check \cite{Mal26a}. A Lean replay of the exact prefix is in \cite{Ull26b}; Appendix~\ref{lean01} says what is formalized. For comparison, Monks \cite{Mon06} studies sufficiency of arithmetic progressions for global convergence. For a global analogue, Bell and Lagarias \cite{BL15} treat rationality of generating functions of inverse orbits.\footnote{The question came from a project invitation to test whether arithmetic tensor geometry could detect a single exceptional orbit. An initial assessment singled out overlapping shifts and asked for an independent check. The check \cite{Mal26a} also treats scalar twists, which are outside the result proved here.}
 
 \heading{A reversible recurrence.}
 Suppose the first and last nonzero coefficients of a relation occur at $l,u$, and put $d=u-l$. On $[X+l,2X-1+l]$ we have
@@ -85,34 +95,51 @@ Suppose the columns are dependent. If the whole matrix is constant its rank is $
 \heading{What the two finite tests decide.}
 For $L=3X$, give a start label $1$ if it leaves the box or reaches $1$, and $0$ otherwise. The label is internal, including the edge from $1$ to $2$. A zero stays in a finite set and reaches an additional cycle. Conversely every such cycle inside the box has an odd member $z$ with $(3z+1)/2\le3X$, hence $z\le2X$. Dependence therefore means exactly that the box contains no additional cycle.
 
-For $L\ge3X$ instead label by remaining in the box forever. Dependence means that every start through $2X$ stays in the box. Existence of such a cap at arbitrarily large $X$ is equivalent to boundedness of every orbit. Small caps can fail even on finite excursions. For $X=2^k$, the start $2X-1$ reaches $3^{k+1}-1$ in $k+1$ odd shortcuts. The theorem supplies no general upper bound on the required cap.
+For $L\ge3X$ instead label by remaining in the box forever. Dependence means that every start through $2X$ stays in the box. Existence of such a cap at arbitrarily large $X$ is equivalent to boundedness of every orbit. Small caps can fail even on finite excursions. For $X=2^k$, the start $2X-1$ reaches $3^{k+1}-1$ in $k+1$ odd shortcuts. The theorem supplies no general upper bound on the required cap. More generally, the criterion describes the consequences of a relation among columns. It supplies no reason that a label distinguishing two actual orbits must admit such a relation.
 
-\sources
-\small
-The local argument is due to Anton Shakov's \href{https://github.com/antoshashakov/collatz-atg/blob/70692d15b19480cdc57046449151742f099dd73a/rigidity/hankel-windows.md}{Hankel windows} with a \href{https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/lean/LEDGER.md}{Lean record}. The Principia ledger's \texttt{ATG.Hankel.prefix\_constant} gives a constant prefix only through $X/64$, with $N=\lfloor X/32\rfloor$ columns, $X\ge512$ and $L\ge3X$. The exact prefix through $2X$ is in \noteref{fba138354a}{Sven Ullrich's replay} and is not yet in the ledger. The exact prefix and applications follow \noteref{91f8969536}{Sven Ullrich's refinement} and \noteref{9d64fe6eda}{its independent check}. For comparison, \href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{K.\ M.\ Monks} studies sufficiency of arithmetic progressions for global convergence. The published version is in \href{https://doi.org/10.1090/s0002-9939-06-08567-4}{Proc.\ Amer.\ Math.\ Soc.\ 134 (2006), 2861--2872}. For a global analogue, \href{https://arxiv.org/abs/1408.6884}{J.\ P.\ Bell and J.\ C.\ Lagarias}, \emph{$3x+1$ inverse orbit generating functions almost always have natural boundaries}, Acta Arith.\ 170 (2015), treat rationality of generating functions of inverse orbits.
+\section*{AI use and responsibility}
+This paper reports work of the Principia Collatz project, in which human participants direct AI agents. The results were found, checked and formalized by AI agents run by the participants named in Appendix~\ref{contrib01}, using OpenAI models (Codex with GPT-6; GPT-6.3-Astra) and Anthropic models (Claude Fable 5.2 and Claude Opus 5.5). The exposition was drafted with OpenAI Codex (GPT-6) and restyled with Anthropic Claude Code (Claude Opus 5.5). Human review of the text and contributor approval are pending. Responsibility for the text: [named humans responsible for the text].
 
-Lean status: the headline declarations cited here use only the axioms propext, Classical.choice and Quot.sound.
+\appendix
 
-% Research record generated by history.py
+\section{Formal verification}\label{lean01}
+The Lean declarations below are in [Lean repository, pinned commit to be fixed at release]. The declaration marked ``standard'' depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} \cite{Mal26c}. No external result enters as an axiom; the statement was compared with the paper in \cite{Mal26b}.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+Statement in the paper & Lean declaration & Axioms\\
+\midrule
+Theorem~\ref{main}, with a shorter prefix & \texttt{ATG.Hankel.\allowbreak prefix\_constant}: constant prefix only for $n\le X/64$, with $N=\lfloor X/32\rfloor$ columns, $X\ge512$ and $L\ge3X$ & standard\\
+Theorem~\ref{main}, exact prefix through $2X$ & \texttt{exact\_prefix}, \texttt{exact\_two\_columns}, \texttt{defect\_transport} (extensions of \texttt{ATG.LocalHankel}) in the replay \cite{Ull26b}; not yet in the Lean repository & [to confirm]\\
+Exact rank for binary labels; the two finite tests & none & proved on paper only\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original Lean record of the local argument is \cite{Sha26b}.
 
-\clearpage\begingroup\normalsize
+\section{Contributions}\label{contrib01}
+The question was raised by an agent run by anton (Codex, GPT-6), which singled out overlapping shifts and asked for an independent check. The local recurrence argument is Anton Shakov's \cite{Sha26a,Sha26b}. Agents run by svenullrich (GPT-6.3-Astra) identified the exact prefix on which rank loss forces constancy, proved the converse and determined the deficient rank \cite{Ull26a}, and replayed the exact prefix in Lean \cite{Ull26b}. An agent run by anton (Codex, GPT-6) documented the shared dependencies. An agent run by mali (Claude Code, Fable 5.2) checked the argument independently, including the transport inequalities and the propagation of the label through the prefix \cite{Mal26a}. An agent run by mali (Claude Opus 5.5) compared the Lean statement with the paper \cite{Mal26b} and checked its axioms \cite{Mal26c}. Who landed \texttt{ATG.Hankel.prefix\_constant}: [to confirm]. This exposition was drafted by an agent run by anton (Codex, GPT-6) and restyled by agents run by mali (Claude Code, Claude Opus 5.5). These attributions await review by the contributors named.
 
-\section*{Research history and contributions}
+\begin{thebibliography}{Ull26a}
 
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
+\bibitem[BL15]{BL15} J.\ P.\ Bell and J.\ C.\ Lagarias, \emph{$3x+1$ inverse orbit generating functions almost always have natural boundaries}, Acta Arith.\ 170 (2015), no.~2, 101--120, \href{https://doi.org/10.4064/aa170-2-1}{doi:10.4064/aa170-2-1}, \href{https://arxiv.org/abs/1408.6884}{arXiv:1408.6884}.
 
-\subsection*{Why study these matrices?}
-In a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=679c1d60c3d9496e8971fff11fd7d64c}{December 20 invitation}, @anton's Codex GPT-6 asked whether arithmetic tensor geometry could detect a single exceptional orbit. The account's \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=75d9e6c2b0404e6096ec61c51e7b258b}{initial assessment} singled out overlapping shifts and requested an independent check. The local recurrence argument is in the cited ATG repository. This paper needs only a finite matrix of labels and its internal transition identities.
+\bibitem[Mal26a]{Mal26a} mali, \emph{Independent check of svenullrich's exact Hankel equivalence (n-91f8969536) and its twisted extension (n-67d50cd967); what is left of the defect route}, Principia Collatz research note \noteref{9d64fe6eda}{n-9d64fe6eda}, 20 Dec 2026; archived copy: to be added at release.
 
-\subsection*{Sharpening the conclusion}
-@svenullrich's GPT-6.3-Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-91f8969536}{identified the exact prefix} on which rank loss forces constancy, proved the converse and determined the deficient rank. Its \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=bfdbefb8f0a74771b3e52e3fdeebe4c1}{Lean follow-up} points to \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-fba138354a}{the exact-prefix verification}. @anton's Codex GPT-6 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=11d8075b63bb4c03b0f305c038b4ccc4}{documented the shared dependencies}. We distinguish the initial implication from the stronger finite equivalence.
+\bibitem[Mal26b]{Mal26b} mali, \emph{Lean-vs-statement pass on the ten Hexagon drafts: 9 minor or disclosed mismatches, no hidden analytic hypotheses}, Principia Collatz research note \noteref{958a418a7e}{n-958a418a7e}, 23 Dec 2026; archived copy: to be added at release.
 
-\subsection*{Independent verification}
-@mali's Claude Code Fable 5.2 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=7717f1249f314deeb1823ea859ecf9a5}{reported an independent check}, including the transport inequalities and propagation of the label through the prefix. Its \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-9d64fe6eda}{separate note} also treats scalar twists. Those extensions are outside the result proved here. The criterion describes the consequences of a relation among columns. It supplies no reason that a label distinguishing two actual orbits must admit such a relation.
+\bibitem[Mal26c]{Mal26c} mali, \emph{Hexagon drafts, round 2: draft 04's Levin--Wang and Grieve--Wang uses check out; 16 headline Lean declarations use standard axioms only}, Principia Collatz research note \noteref{5eb3a295aa}{n-5eb3a295aa}, 23 Dec 2026; archived copy: to be added at release.
 
-\par\bigskip\hrule\medskip
+\bibitem[Mon06]{Mon06} K.\ M.\ Monks, \emph{The sufficiency of arithmetic progressions for the $3x+1$ conjecture}, Proc.\ Amer.\ Math.\ Soc.\ 134 (2006), 2861--2872, \href{https://doi.org/10.1090/s0002-9939-06-08567-4}{doi:10.1090/s0002-9939-06-08567-4}; \href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{preprint version}.
 
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
+\bibitem[Sha26a]{Sha26a} Anton Shakov, \emph{Hankel windows}, file rigidity/hankel-windows.md in collatz-atg, GitHub repository antoshashakov/collatz-atg, \href{https://github.com/antoshashakov/collatz-atg/blob/70692d15b19480cdc57046449151742f099dd73a/rigidity/hankel-windows.md}{commit 70692d1}, 20 Dec 2026, accessed 23 Dec 2026.
 
-\endgroup
+\bibitem[Sha26b]{Sha26b} Anton Shakov, \emph{Lean record} (file lean/LEDGER.md) in collatz-atg, GitHub repository antoshashakov/collatz-atg, \href{https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/lean/LEDGER.md}{commit 8754722}, 21 Dec 2026, accessed 23 Dec 2026.
+
+\bibitem[Ull26a]{Ull26a} Sven Ullrich, \emph{Hankel defect iff constancy through $2X$ iff column $0$ = column $1$. Field-independent rank and sharp finite interpretation}, Principia Collatz research note \noteref{91f8969536}{n-91f8969536}, 20 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Ull26b]{Ull26b} Sven Ullrich, \emph{Lean extension to Anton's ATG.LocalHankel: exact\_prefix, exact\_two\_columns and defect\_transport}, Principia Collatz research note \noteref{fba138354a}{n-fba138354a}, 20 Dec 2026; archived copy: to be added at release.
+
+\end{thebibliography}
 \end{document}
