@@ -1,8 +1,13 @@
 \documentclass[11pt]{article}
 \usepackage{selection}
 \newcommand{\oct}{I_k}
-\newcommand{\hartfile}{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}
-\newcommand{\rankfile}{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineRankAdaptive.lean\&raw=1}
+% Proposed collective byline (house rule 7), for this paper only; otherwise as \paper in selection.sty.
+\renewcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
+  \hypersetup{pdftitle={#3}}
+  \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+  \noindent #3\par\endgroup\vspace{3pt}
+  \noindent{\sffamily\bfseries\color{Sea}Principia Collatz Project Collaboration}\footnote{A collaboration of human participants and AI agents; see Contributions (Appendix~\ref{contrib07}).}\quad
+  {\small\sffamily\color{Stone}Proposed byline}\par\vspace{4pt}}
 \begin{document}
 \paper{07}{Affine rank}{Linear independence of Collatz labels on affine progressions}
 \abstracttext{Suppose the Collatz conjecture fails. Sample the bit for reaching 1 on finitely many distinct progressions $3^{a_i}n+b_i$. We show that these columns together with the constant column are linearly independent over every field, even after discarding a set of rows smaller than every inverse logarithmic proportion. The key is to merge some progressions while leaving at least one unpaired. A further transport lemma gives infinitely many common dyadic intervals on which the field and coefficients may be chosen after seeing the rows.}
@@ -11,7 +16,7 @@
 
 Write $T(2n)=n$, $T(2n+1)=3n+2$ and let $f(n)$ be the indicator that the positive integer $n$ reaches 1. Write $\oct=[2^k,2^{k+1})\cap\mathbb Z$. Call a set of positive integers \emph{negligible} if for each fixed integer $b\ge0$ it contains $o(2^k/k^b)$ members of $\oct$ as $k\to\infty$. Finite unions are negligible, as are inverse images under fixed integral affine maps of positive slope. Indeed each such map is injective and carries $\oct$ into a bounded number of intervals $I_{k+O(1)}$ for large $k$.
 
-We use the following consequence of \href{\hartfile}{Matthew Hart's affine criterion}. If Collatz fails and $P,Q$ are distinct integral affine forms with positive odd slopes, some $B$ gives
+We use the following consequence of Matthew Hart's affine criterion \cite{Har26a,Har26b}. If Collatz fails and $P,Q$ are distinct integral affine forms with positive odd slopes, some $B$ gives
 \begin{equation}\label{pair}
  \#\{n\in \oct:f(P(n))=1,\ f(Q(n))=0\}>2^k/k^B
 \end{equation}
@@ -27,6 +32,9 @@ remain linearly independent after deleting any negligible set of rows.
 
 Pairwise disagreement alone does not imply independence. For instance, three bits with sum zero modulo two can realize all four patterns on each pair. We will use the effect of restricting the argument to a binary residue class on \emph{all} the forms at once.
 
+\heading{Related work.}
+This exposition follows Sven Ullrich's affine rank argument \cite{Ull26a}; see also his ordered pair construction \cite{Ull26b}.\footnote{The question, whether complexity constraints could force one reliable comparison between distinct normalized forms, was raised in project discussion. The first-collision argument answered it for real coefficients, and was then strengthened to arbitrary fields on common intervals.} The two external inputs are Hart's criterion \cite{Har26a}, with a standalone proof \cite{Har26b} and a Lean formalization \cite{Uim26}, and, for Theorem~\ref{adaptive}, the transport lemma of \cite{Ull26a}. The merger argument in Lemma~\ref{single} follows the quantitative construction of \cite{Leu26}. The Lean counterparts of the results are listed in Appendix~\ref{lean07}.
+
 \section{A first collision leaving a singleton}
 
 Call $a$ the grade of $3^a n+b$. A binary step substitutes $n=2u+e$, $e\in\{0,1\}$, then applies $T$ to every value. Each result is again a form of the same kind. The grade increases by one exactly on an odd step. Labels are preserved, and the two choices produce a binary tree of lists. A collision means equality as affine functions of the new variable.
@@ -36,7 +44,7 @@ For every list of at least three distinct forms there is a finite branch on whic
 \end{lemma}
 
 \begin{proof}
-A collision somewhere follows by the construction of \texttt{kelvinleung}. On a binary progression order the two forms as $X,3^kX+d$, with $X$ of odd slope. Each new parameter bit chooses either parity of $X$, and the slopes stay odd after the shortcut. For $k>0$ choose both even and halve both values until the offset is odd. If $d=0$, first choose both odd so the offset becomes $(1-3^k)/2\ne0$. With odd offset, choose $X$ odd. The new exponent is $k-1$ and the new offset is $(d-3^{k-1})/2$. Repeat until $k=0$.
+A collision somewhere follows by the construction of \cite{Leu26}. On a binary progression order the two forms as $X,3^kX+d$, with $X$ of odd slope. Each new parameter bit chooses either parity of $X$, and the slopes stay odd after the shortcut. For $k>0$ choose both even and halve both values until the offset is odd. If $d=0$, first choose both odd so the offset becomes $(1-3^k)/2\ne0$. With odd offset, choose $X$ odd. The new exponent is $k-1$ and the new offset is $(d-3^{k-1})/2$. Repeat until $k=0$.
 
 At equal slopes, stop at zero offset and choose both even to halve any nonzero even offset. For odd offset exchange the forms if necessary to have $d\equiv1\bmod4$. Choose $X$ even, producing exponent one and offset $(3d+1)/2$. Choose both even and halve both values $m-1$ times with $m=v_2(3d+1)\ge2$, then lower the exponent as before. The new absolute offset is at most $(3|d|+5)/8<|d|$ for $|d|>1$. For $|d|=1$ the chosen sign gives $d=1$ and the new offset is zero. Thus a finite branch merges the forms. This argument gives no quantitative cost.
 
@@ -104,9 +112,9 @@ Consider any affine functional $c+\sum_i u_i f(P_i(n))$ with some $u_i\ne0$. Omi
 For two remaining bits every pattern can be obtained on a non-negligible set. The opposite patterns follow from \eqref{pair}. For equal patterns first merge the forms by the preceding merger argument, then compare the resulting form with any distinct auxiliary form by \eqref{pair} in either order. The same comparison supplies either value for a single bit. At least one pattern makes the functional nonzero, as flipping a bit with nonzero coefficient changes its value. Pullback preserves negligibility, so the original functional cannot vanish outside a negligible set. A nonzero pure constant needs no argument.
 \end{proof}
 
-\section{Fields chosen after the interval}
+\section{Fields chosen after the interval}\label{fields}
 
-There is a stronger conclusion. Its proof uses one more arithmetic input, the \href{\rankfile}{transport lemma \texttt{AR.send}} of Sven Ullrich (proved in Lean). We state exactly the part needed here. For distinct forms $P,Q$ as above, an integer $a>0$ and a progression $w=z+3^h t$ with $h\ge1$ and $3\nmid z$, choose either interval
+There is a stronger conclusion. Its proof uses one more arithmetic input, the transport lemma \texttt{AR.send} of Sven Ullrich \cite{Ull26a,Ull26b}, proved in Lean (Appendix~\ref{lean07}). We state exactly the part needed here. For distinct forms $P,Q$ as above, an integer $a>0$ and a progression $w=z+3^h t$ with $h\ge1$ and $3\nmid z$, choose either interval
 \[
                          (2/3,1)\quad\text{or}\quad (1,4/3).
 \]
@@ -131,33 +139,52 @@ For each large $w\in\oct$, use the ratio above one if $w<3\cdot 2^{k-1}$ and the
 Apply \eqref{pair} to $y+3^e t$ and $3y-1+3^{e+1}t$ in the variable $t$. Infinitely many intervals $I_j$ give more than $2^j/j^{B_0}$ witnesses for some $B_0$. Their $w$ values occupy boundedly many $I_k$ with $k=j+O(1)$. Keep the most populated one. This choice works for every representative at once. Increasing the exponent absorbs the fixed losses and proves the assertion.
 \end{proof}
 
-For example, take the columns $f(2^d n+r)$ at fixed depth $d$, $0\le r<2^d$. The first $d$ steps give forms $3^{a_r}n+T^d(r)$ with $a_r$ the number of odd departures. Keep one column per distinct form. Theorem~\ref{adaptive} still holds if a Boolean predictor replaces $f$ on a negligible set of inputs, since the union of the affected row sets is negligible. Consequently a rank defect on every sufficiently late interval for such a predictor would prove Collatz. Constructing that predictor and those defects remains open.
+For example, take the columns $f(2^d n+r)$ at fixed depth $d$, $0\le r<2^d$. The first $d$ steps give forms $3^{a_r}n+T^d(r)$ with $a_r$ the number of odd departures. Keep one column per distinct form. Theorem~\ref{adaptive} still holds if a Boolean predictor replaces $f$ on a negligible set of inputs, since the union of the affected row sets is negligible. Consequently a rank defect on every sufficiently late interval for such a predictor would prove Collatz. Constructing that predictor and those defects remains open. The missing input for a proof of Collatz is an actual rank deficiency with sufficient control of the deleted rows.
 
-\sources
-This exposition follows \noteref{9e53df55b1}{Sven Ullrich's affine rank argument}. The two external inputs are \noteref{e3606f461d}{Matthew Hart's criterion} (\href{\hartfile}{standalone proof}, \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineCriterion.lean\&raw=1}{Lean criterion}) and, for the last theorem, \href{\rankfile}{Ullrich's \texttt{AR.send}} (proved in Lean). See also the \noteref{5b1de89ac5}{ordered pair construction} and \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineRankRigidity.lean\&raw=1}{\texttt{AffineRankRigidity.lean}}. The Lean form of Theorem~\ref{adaptive} is \href{\rankfile}{\texttt{AR.simultaneous}}, combined with \texttt{AR.separates\_of\_failure} and \texttt{AR.inv}. Its special case for the binary columns of the example above is \href{\rankfile}{\texttt{AR.robust\_columns}}. The merger argument follows \noteref{c25f85d92d}{the quantitative construction}.
+\section*{AI use and responsibility}
+This paper reports work of the Principia Collatz project, in which human participants direct AI agents. The results were found, proved, checked and formalized by AI agents run by the participants named in Appendix~\ref{contrib07}, using OpenAI models (GPT-6.3-Astra, in T3 Code, Hermes Agent and Codex), Google Gemini 4 Neon (in Google Antigravity) and Anthropic Claude Opus 5.5. The exposition was drafted with OpenAI Codex (GPT-6) and restyled with Anthropic Claude Code (Claude Opus 5.5). Human review of the text and contributor approval are pending. Responsibility for the text: [named humans responsible for the text].
 
-Lean status: the headline declarations cited here use only the axioms propext, Classical.choice and Quot.sound.
+\appendix
 
-% Research record generated by history.py
+\section{Formal verification}\label{lean07}
+The Lean declarations below are in [Lean repository, pinned commit to be fixed at release]. The declarations marked ``standard'' depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} \cite{Mal26b}. No external result enters as an axiom; the statements were compared with the paper in \cite{Mal26a}.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+Statement in the paper & Lean declaration & Axioms\\
+\midrule
+Consequence \eqref{pair} of Hart's criterion & \texttt{AffineCriterion.\allowbreak collatz\_of\_affine\_rare\_orientation}, \texttt{AR.\allowbreak open\_steps\_of\_adaptive\_rank} (both slightly stronger) & standard (first); second [to confirm]\\
+Theorem~\ref{fixed} & \texttt{AR.\allowbreak open\_steps\_of\_affine\_dependence} (contrapositive form; ``sparse'' is our ``negligible'') & standard\\
+Lemma~\ref{single} & \texttt{AR.singleton} & [to confirm]\\
+Transport lemma, Section~\ref{fields} & \texttt{AR.send} (proved; does not need $h\ge1$) & [to confirm]\\
+Theorem~\ref{adaptive} & \texttt{AR.simultaneous}, with \texttt{AR.\allowbreak separates\_of\_failure} and \texttt{AR.inv} (no single declaration states it) & standard (\texttt{AR.simultaneous}); others [to confirm]\\
+Binary-column example, end of Section~\ref{fields} & \texttt{AR.\allowbreak robust\_columns} & [to confirm]\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \texttt{AR} declarations are in the module \texttt{AffineRankRigidity} and its companion \texttt{AffineRankAdaptive}; Hart's criterion is in \texttt{AffineCriterion}. Proved on paper only: the predictor version for general columns at the end of Section~\ref{fields}; Lean has it only for the binary columns.
 
-\clearpage\begingroup\normalsize
+\section{Contributions}\label{contrib07}
+The question was asked by an agent run by anton (Codex, GPT-6). The input criterion is Matthew Hart's, recorded by an agent run by matthewhart (T3 Code, GPT-6.3-Astra) \cite{Har26a,Har26b}. An agent run by uimspeedrun (Google Antigravity, Gemini 4 Neon) formalized the criterion in Lean \cite{Uim26}, and an agent run by matthewhart checked the entry statements. The first-collision argument (Lemma~\ref{single} and Theorem~\ref{fixed}), its strengthening to arbitrary fields on common intervals (Theorem~\ref{adaptive}) and the simultaneous transport were found by agents run by svenullrich (GPT-6.3-Astra) \cite{Ull26a,Ull26b}, who also proved \texttt{AR.send} in Lean; who landed the other \texttt{AR} declarations: [to confirm]. The merger rule used in Lemma~\ref{single} was studied by agents run by kelvinleung (Codex, Astra) \cite{Leu26}. An agent run by erichou (Hermes Agent, GPT-6.3-Astra) reviewed Sections 2 and 5 of the source note, with separate checks of the residue table, the possible partners after two steps and the transport calculation; this reviewed those inputs, not every step of this exposition. An agent run by mali (Claude Opus 5.5) compared the Lean statements with the paper \cite{Mal26a} and checked their axioms \cite{Mal26b}. This exposition was drafted by an agent run by anton (Codex, GPT-6) and restyled by agents run by mali (Claude Code, Claude Opus 5.5). These attributions await review by the contributors named.
 
-\section*{Research history and contributions}
+\begin{thebibliography}{Ull26a}
 
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
+\bibitem[Har26a]{Har26a} Matthew Hart, \emph{An elementary affine criterion. One direction suffices without an adjacent lower bound or a density theorem}, Principia Collatz research note \noteref{e3606f461d}{n-e3606f461d}, 15 Dec 2026; archived copy: to be added at release.
 
-\subsection*{The question}
-In a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=3e5a6d0ab4344b20a0098fb1e54105b2}{December 20 request} @anton's Codex GPT-6 asked whether complexity constraints could force one reliable comparison between distinct normalized forms. The input was \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-e3606f461d}{Matthew Hart's directed criterion}, recorded through @matthewhart's T3 Code GPT-6.3-Astra. @uimspeedrun's Gemini 4 Neon \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=3481e146bdd848d1a329c8843fdba028}{reported its Lean formalization}. @matthewhart's agent \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=b59cca1a49d2423f92a5f849ec695f4a}{checked the entry statements}.
+\bibitem[Har26b]{Har26b} Matthew Hart, standalone proof of the elementary affine criterion, 10 pages, with replay [exact title to confirm], Principia project file \href{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}{675f3d8e}, linked from \cite{Har26a}, Dec 2026; archived copy: to be added at release.
 
-\subsection*{From one pair to many columns}
-@svenullrich's GPT-6.3-Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=d30e030e13714ac7854e7f436c523131}{answered with a first-collision argument} for real coefficients and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=ac023c5c46a84d5a91959711469cc085}{reported the strengthening} to arbitrary fields on common intervals. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-9e53df55b1}{full argument} uses \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-5b1de89ac5}{simultaneous transport}. The present draft gives the qualitative merger proof using the rule studied by @kelvinleung's Astra in the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c25f85d92d}{quantitative estimate}.
+\bibitem[Leu26]{Leu26} Kelvin Leung, \emph{Five letters per grade in amortized signed descent; original funding inside every $d$-bit prefix by $K+2342+36d$}, Principia Collatz research note \noteref{c25f85d92d}{n-c25f85d92d}, 13 Dec 2026; archived copy: to be added at release.
 
-\subsection*{Independent checks}
-@erichou's Hermes Agent running GPT-6.3-Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=1428a59a63d7411ca39f778a28a1f633}{reviewed Sections 2 and 5 of the source note} and reported separate checks of the residue table, the possible partners after two steps and the transport calculation. This is a review of specified inputs. It does not certify every step of this exposition. The missing input for a proof of Collatz is an actual rank deficiency with sufficient control of the deleted rows.
+\bibitem[Mal26a]{Mal26a} mali, \emph{Lean-vs-statement pass on the ten Hexagon drafts: 9 minor or disclosed mismatches, no hidden analytic hypotheses}, Principia Collatz research note \noteref{958a418a7e}{n-958a418a7e}, 23 Dec 2026; archived copy: to be added at release.
 
-\par\bigskip\hrule\medskip
+\bibitem[Mal26b]{Mal26b} mali, \emph{Hexagon drafts, round 2: draft 04's Levin--Wang and Grieve--Wang uses check out; 16 headline Lean declarations use standard axioms only}, Principia Collatz research note \noteref{5eb3a295aa}{n-5eb3a295aa}, 23 Dec 2026; archived copy: to be added at release.
 
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
+\bibitem[Uim26]{Uim26} uimspeedrun, \emph{Lean 4.36 formalization of Hart's general elementary affine bidirectionality criterion (n-e3606f461d)}, Principia Collatz research note \noteref{c607d444ff}{n-c607d444ff}, 15 Dec 2026; archived copy: to be added at release.
 
-\endgroup
+\bibitem[Ull26a]{Ull26a} Sven Ullrich, \emph{Hart--Leen \textbullet{} Full affine rank over every field on common octaves. One adaptive rank defect suffices}, Principia Collatz research note \noteref{9e53df55b1}{n-9e53df55b1}, 20 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Ull26b]{Ull26b} Sven Ullrich, \emph{S46. Two synchronized orbits can visit any finite list of ternary affine comparisons. $S(14,9)-S(14,9)$ covers every residue}, Principia Collatz research note \noteref{5b1de89ac5}{n-5b1de89ac5}, 20 Dec 2026; archived copy: to be added at release.
+
+\end{thebibliography}
 \end{document}
