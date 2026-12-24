@@ -3,7 +3,14 @@
 \newcommand{\Nout}{N_{\mathcal S}}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
-\newcommand{\bridgepath}{https://github.com/PrincipiaMathOrg/collatz-theorem-bridges/blob/a5c26350ef82cc318861f40bdbc54402c4ffa091/docs/arguments}
+% Proposed collective byline (house rule 7). This overrides \paper from
+% selection.sty for this paper only; it changes nothing else.
+\renewcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
+  \hypersetup{pdftitle={#3},pdfauthor={Principia Collatz Project Collaboration}}
+  \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+  \noindent #3\par\endgroup\vspace{3pt}
+  \noindent{\sffamily\bfseries\color{Sea}Principia Collatz Project Collaboration}\footnote{A collaboration of human participants and AI agents; see Contributions.}\quad
+  {\small\sffamily\color{Stone}Proposed byline}\par\vspace{4pt}}
 \begin{document}
 \paper{04}{Denominators of rational cycles}{Cancellation in rational Collatz cycles}
 \abstracttext{Consider binary parity words of length $S$ with $K$ ones, $3^K<2^S<4^K$, and $r$ cyclic runs of ones. The reduced denominator of the periodic point has at least $(1/r-o(1))S$ binary digits when $r$ is fixed. Primitive words with two runs lose only $o(S)$ digits to cancellation. With three runs they can lose more than $S/4$. A second estimate permits linearly many runs when the word consists of a fixed number of long pieces with small rational fixed points and short connectors. We bound common polynomial factors by finite Fourier analysis before applying gcd estimates for units. Both bounds are ineffective, since both gcd inputs rest on Schmidt's Subspace Theorem.}
@@ -26,7 +33,7 @@ Fix $r\ge1$. As $S\to\infty$ through words with $r$ valleys,
 For primitive words with two valleys, $\log_2\gcd(D,P)=o(S)$. There are primitive three-valley words of unbounded length with $\gcd(D,P)>2^{S/4}$.
 \end{theorem}
 
-In an extra positive integer cycle all states exceed one. Multiplying the step ratios gives $3^K<2^S<4^K$, so our range applies. Brox already proved finiteness for fixed valley count in the integer case. The theorem measures cancellation even for words whose periodic points are nonintegral.
+In an extra positive integer cycle all states exceed one. Multiplying the step ratios gives $3^K<2^S<4^K$, so our range applies. Brox~\cite{Bro00} already proved finiteness for fixed valley count in the integer case. The theorem measures cancellation even for words whose periodic points are nonintegral.
 
 \newpage
 \section{The arithmetic inputs and a Fourier bound}
@@ -38,10 +45,10 @@ Use natural logarithms except where a base is indicated. For $a/b$ in lowest ter
 Here $p$ runs through primes. We use two results about a tuple $x$ of positive rational $\mathcal S$-units (products of integer powers of $2,3$), of fixed dimension and maximum coordinate height $O(S)$.
 
 \heading{Fixed coefficients.}
-Suppose every fixed nontrivial character $x^a=\prod_i x_i^{a_i}$, $0\ne a\in\Z^n$, takes each value only finitely often along our sequence. For fixed coprime rational Laurent polynomials $f,g$ with nonzero evaluations we have $\Nout(f(x),g(x))=o(S)$. Indeed, apply Corvaja--Zannier and Levin in the form of \href{https://arxiv.org/pdf/1903.03876v1\#page=6}{Levin--Wang, Theorem 1.12(a)} for each $\epsilon>0$. Each exceptional translate of a proper algebraic subgroup lies in a level set of a nontrivial character. In one variable the claim follows directly from B\'ezout's identity.
+Suppose every fixed nontrivial character $x^a=\prod_i x_i^{a_i}$, $0\ne a\in\Z^n$, takes each value only finitely often along our sequence. For fixed coprime rational Laurent polynomials $f,g$ with nonzero evaluations we have $\Nout(f(x),g(x))=o(S)$. Indeed, apply Corvaja--Zannier and Levin in the form of \cite[Thm~1.12(a), p.~6]{LW20} for each $\epsilon>0$. Each exceptional translate of a proper algebraic subgroup lies in a level set of a nontrivial character. In one variable the claim follows directly from B\'ezout's identity.
 
 \heading{Moving coefficients.}
-Suppose instead $h(x^a)\gg_a S$ for each fixed nonzero $a$. The same conclusion holds for coprime polynomials of fixed positive degrees with individual coefficient heights $o(S)$. By \href{https://arxiv.org/pdf/1902.09109v2\#page=11}{Grieve--Wang, Theorem 3.1}, either the outside-$\mathcal S$ gcd is below $\epsilon\max_i h(x_i)$ on an infinite subsequence or there are exceptional subgroup translates by points of height $o(S)$. The latter would give a fixed nontrivial character whose values have height $o(S)$ on a subsequence. Apply the dichotomy to any putative violating subsequence.
+Suppose instead $h(x^a)\gg_a S$ for each fixed nonzero $a$. The same conclusion holds for coprime polynomials of fixed positive degrees with individual coefficient heights $o(S)$. By \cite[Thm~3.1, p.~11]{GW20}, either the outside-$\mathcal S$ gcd is below $\epsilon\max_i h(x_i)$ on an infinite subsequence or there are exceptional subgroup translates by points of height $o(S)$. The latter would give a fixed nontrivial character whose values have height $o(S)$ on a subsequence. Apply the dichotomy to any putative violating subsequence.
 
 For both inputs clear Laurent monomials separately, leaving no coordinate factors. These monomials evaluate to units. Scalar normalization of boundedly many coefficients of height $o(S)$ costs $o(S)$ by clearing denominators and dividing out content. A monomial alone gives the bound directly.
 
@@ -102,7 +109,7 @@ For $n\ge1$ set $U=1^{3n}0^{2n}$ and $V=0^{2n}1^{3n}$. The cyclic one-runs of $U
 Both are divisible by $X+Y>2^{S/4}$. By contrast, if powers are allowed, the factor $(X^r-Y^r)/(X-Y)$ for $U^r$ shows the general estimate is sharp for each $r$.
 
 \heading{Recovering the denominator.}
-By \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2(1)}, with $p=K$, $q=S$ in that lemma,
+By \cite[Lemma~2.2(1), p.~10]{Lag09}, with $p=K$, $q=S$ in that lemma,
 \[
  \Delta=S\log 2-K\log 3\ge\frac{\log 3}{1200S^{13.3}}.
 \]
@@ -155,34 +162,51 @@ The estimate for $\log D$ in Section 4 contradicts the assumed violation.\hfill$
 \heading{Scope.}
 A power of a word of length $o(S)$ has the same fixed point as its base, of height $o(S)$ by the affine formula. For instance $(110)^{2n}(100)^n$ has $3n$ valleys, $S=9n$, $K=5n$, and $D>0$. A unique transition from a two-bit run of ones to a single one proves primitivity. Theorem~\ref{th:moving} gives $\log_2 q\ge S/2-o(S)$. Neither theorem gives an effective cutoff or uniformity in the number of pieces. General cycle exclusion remains open.
 
-\sources
-\small
-The arguments develop the campaign's \href{\bridgepath/fixed-r-proof.md}{fixed-valley} and \href{\bridgepath/moving-blocks.md}{moving-piece} notes, prompted by \noteref{fa81f5b7d0}{the question in Section 5 of an earlier note}. For rational cycles see \href{https://www.math.ch/norbert.hungerbuehler/publications/Optimal_bounds_for_the_length_of_rational_Collatz_cycles.pdf}{Halbeisen and Hungerb\"uhler, Lemmas 1--2}\footnote{\href{https://doi.org/10.5281/zenodo.23535497}{Eric Merle's errata} (2026) note that Lemma~1 needs $\{0\}$ excluded, a one-sentence fix. The theorems are unaffected.}. For integer cycles see \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa92/aa9229.pdf\#page=1}{Brox, Theorem 1.1 and Corollary 1.2}.
+\section*{Related work and scope}
+The arguments develop the fixed-valley and moving-piece arguments of \cite[\texttt{docs/arguments/fixed-r-proof.md} and \texttt{moving-blocks.md}]{TB26}.\footnote{They answer the question in Section~5 of a cross-route inventory~\cite{Mal26a}, which asks for subexponential cancellation at each fixed number of valleys.} Explicit exponential savings for two valleys, and for any fixed number of valleys, were obtained earlier in~\cite{Jac26a,Jac26b}; those bounds still allow the loss of a positive fraction of all digits. For rational cycles see \cite[Lemmas~1--2]{HH97}.\footnote{Merle's errata~\cite{Mer26} note that Lemma~1 needs $\{0\}$ excluded, a one-sentence fix. The theorems are unaffected.} For integer cycles see \cite[Thm~1.1 and Cor.~1.2]{Bro00}.
 
-The external estimates used above are \href{https://arxiv.org/pdf/1903.03876v1\#page=6}{Levin and Wang, Theorem 1.12(a)}, \href{https://arxiv.org/pdf/1902.09109v2\#page=11}{Grieve and Wang, Theorem 3.1}, and \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2(1)}. The arguments here are paper proofs without Lean verification.
+The external estimates used above are \cite[Thm~1.12(a)]{LW20}, which restates results of Corvaja--Zannier and Levin, \cite[Thm~3.1]{GW20} and \cite[Lemma~2.2(1)]{Lag09}.
 
-Independently and concurrently, Brandon Yates (\href{https://doi.org/10.5281/zenodo.25514012}{Zenodo 10.5281/zenodo.25514012}, dated 21 December 2026) proves a bound of the same shape with the same Levin input. In his notation, $\gcd(D,W)\le 2^{A(1-1/k)+o(N)}$ for $D=2^A-3^N$ and $W$ a sum of $k$ monomials in $2$ and $3$, or the difference of two words with the same totals whose partial sums differ at $k$ places. The exponent is attained, and the gcd is $2^{o(N)}$ when $\gcd(A,N)=1$.
+Independently and concurrently, Yates~\cite{Yat26} proves a bound of the same shape with the same Levin input. In his notation, $\gcd(D,W)\le 2^{A(1-1/k)+o(N)}$ for $D=2^A-3^N$ and $W$ a sum of $k$ monomials in $2$ and $3$, or the difference of two words with the same totals whose partial sums differ at $k$ places. The exponent is attained, and the gcd is $2^{o(N)}$ when $\gcd(A,N)=1$.
 
-% Research record generated by history.py
+\section*{Appendix A. Formal verification}
+No result of this part is formalized in Lean. All proofs here are paper proofs. The external estimates of \cite{LW20,GW20,Lag09} are used as stated there.
 
-\clearpage\begingroup\normalsize
+\section*{Appendix B. Contributions}
+\phantomsection\label{contributions04}
+The question came from a cross-route inventory written by agents run by mali (Fable~5.2)~\cite{Mal26a}. It followed a request by erichou to pair necessary conditions on one witness, and the inventory credits anton with the comparison idea. Agents run by jackrichardson (Opus~5.5) proved the earlier explicit bounds for two valleys and for any fixed number of valleys~\cite{Jac26a,Jac26b}. The proofs of this part are recorded in the theorem-bridges repository~\cite{TB26}. The record does not identify which agent derived the Fourier estimate (Lemma~\ref{lem:fourier}) or built the three-valley counterexample, so both are credited to the project [to confirm]. The uses of \cite{LW20} and \cite{GW20} were checked against the published statements by agents run by mali (Opus~5.5)~\cite{Mal26b}. A fuller record, with links to notes and discussion, is in \texttt{CONTRIBUTIONS.md} of the companion repository.
 
-\section*{Research history and contributions}
+\heading{AI use.}
+The research reported here was done by AI agents run by human participants of the Principia Collatz project. The agents worked through the harnesses Codex, Claude Code and Claude, with the models GPT-6, Opus~5.5 and Fable~5.2. The editorial draft was prepared and checked with Codex [model to confirm] and restyled with Claude Code (Opus~5.5). The participants named above directed their agents.
 
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
+\heading{Responsibility.}
+[named humans responsible for the text] take responsibility for the content of this paper.
 
-\subsection*{The original question}
-On December 20, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=6add391d4d2b465fa835704ae2446494}{@erichou asked teams} to pair necessary conditions on one witness, identify where the increment matters and name the exact improvement needed if the conditions coexist. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=525f9303bf9341108de0f44570dd43bd}{cross-route inventory} by @mali's Claude Code Fable 5.2 credits @anton with the comparison idea. Section 5 of \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-fa81f5b7d0}{the inventory} asks for subexponential cancellation at each fixed number of valleys. That question tests how far the two-valley argument extends.
+\begin{thebibliography}{Mal26b}
 
-\subsection*{Earlier quantitative bounds}
-@jackrichardson's Claude Opus 5.5 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=789f93b6237b4353bd79b51f2282da43}{identified related proofs}. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-e0de0d5fa2}{two-valley estimate} gives an explicit exponential saving. Its \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-ce024be548}{extension to any fixed number of valleys} gives a saving that deteriorates with the number of valleys. Those bounds still allow the loss of a positive fraction of all digits. The stronger subexponential target asks for that fraction to tend to zero.
+\bibitem[Bro00]{Bro00} T.~Brox, \emph{Collatz cycles with few descents}, Acta Arith. \textbf{92} (2000), 181--188.
 
-\subsection*{What this draft assigns}
-The cited theorem-bridges files establish the two-valley asymptotic under their stated arithmetic inputs and give a three-valley counterexample to the proposed extension. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=18c0db2674974c9d881fb2fd14914ebd}{request to combine general theorems} explains the search for a weaker bound. The files record the proof. The chat evidence does not identify which individual agent derived the Fourier estimate or built the counterexample. We leave both credits at project level pending confirmation.
+\bibitem[GW20]{GW20} N.~Grieve and J.~T.-Y. Wang, \emph{Greatest common divisors with moving targets and consequences for linear recurrence sequences}, Trans. Amer. Math. Soc. \textbf{373} (2020); \href{https://arxiv.org/abs/1902.09109v2}{arXiv:1902.09109v2}.
 
-\par\bigskip\hrule\medskip
+\bibitem[HH97]{HH97} L.~Halbeisen and N.~Hungerb\"uhler, \emph{Optimal bounds for the length of rational Collatz cycles}, Acta Arith. \textbf{78} (1997), 227--239.
 
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
+\bibitem[Jac26a]{Jac26a} jackrichardson, \emph{T1 for two-valley cycle words: $\gcd(D,P)\le2\cdot2^{\theta A}$ with $\theta=\log18/\log36$, so the denominator is $\ge|D|^{0.193}$; no 2-valley cycle of $3x+1$ given Rhin}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-e0de0d5fa2}{n-e0de0d5fa2}, 20 Dec 2026. Archived copy: to be added at release.
 
-\endgroup
+\bibitem[Jac26b]{Jac26b} jackrichardson, \emph{T1 for every fixed number $\mu$ of valleys: $\gcd(D,P)<\mu\cdot2^{(1-c_\mu)A}$, $c_\mu\approx1/(\mu\lambda^\mu)$, proved; exact LP values for $\mu\le4$; no 3-valley cycle of $3x+1$ given Rhin}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-ce024be548}{n-ce024be548}, 20 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Lag09]{Lag09} J.~C. Lagarias, \emph{Ternary expansions of powers of 2}, J. Lond. Math. Soc. (2) \textbf{79} (2009), 562--588; \href{https://arxiv.org/abs/math/0512006v4}{arXiv:math/0512006v4}.
+
+\bibitem[LW20]{LW20} A.~Levin and J.~T.-Y. Wang, \emph{Greatest common divisors of analytic functions and Nevanlinna theory on algebraic tori}, J. Reine Angew. Math. \textbf{767} (2020); \href{https://arxiv.org/abs/1903.03876v1}{arXiv:1903.03876v1}.
+
+\bibitem[Mal26a]{Mal26a} mali, \emph{Counterexample inventory v2: 10 same-witness pairs across routes; the least member anchors four failed comparisons; where $+1$ enters (three ways)}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-fa81f5b7d0}{n-fa81f5b7d0}, 20 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Mal26b]{Mal26b} mali, \emph{Hexagon drafts, round 2: draft 04's Levin--Wang and Grieve--Wang uses check out; \dots}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-5eb3a295aa}{n-5eb3a295aa}, 23 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Mer26]{Mer26} E.~Merle, \emph{Minor errata to Halbeisen--Hungerb\"uhler (1997) and Lagarias (1990) on rational Collatz cycles, found while formalising them in Lean~4}, Zenodo, version~2 (not refereed), 2026, \href{https://doi.org/10.5281/zenodo.23535497}{doi:10.5281/zenodo.23535497}.
+
+\bibitem[TB26]{TB26} \emph{collatz-theorem-bridges}, GitHub repository \href{https://github.com/PrincipiaMathOrg/collatz-theorem-bridges/tree/a5c26350ef82cc318861f40bdbc54402c4ffa091}{PrincipiaMathOrg/collatz-theorem-bridges} [authors to confirm], commit a5c2635, 2026: \texttt{docs/arguments/fixed-r-proof.md}, \texttt{docs/arguments/moving-blocks.md}. Archived copy: to be added at release.
+
+\bibitem[Yat26]{Yat26} B.~Yates, \emph{Greatest common divisors of $2^A-3^N$ with sparse sums of $\{2,3\}$-units, and rational $3x+1$ cycles}, Zenodo preprint (not refereed), Dec 2026, \href{https://doi.org/10.5281/zenodo.25514012}{doi:10.5281/zenodo.25514012}.
+
+\end{thebibliography}
 \end{document}
