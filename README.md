@@ -43,6 +43,20 @@ These are editorial drafts prepared with AI assistance. The source notes and Lea
 
 ## Rebuild and check
 
+### Lean proofs
+
+The [Lean guide](lean/README.md) maps 45 checked declarations to Papers 01, 04, 06, 07, 08, 09 and 10. It distinguishes the proofs from their assumptions. Paper 04 includes an unconditional three-valley construction. Its asymptotic results still depend on unproved reductions. Papers 04, 07 and 08 use explicit estimates from the literature.
+
+With [elan](https://github.com/leanprover/elan) and Python 3.10 or later, run the Lean checks separately from the repository root.
+
+```sh
+python3 lean/verify.py
+```
+
+To check selected papers, append their numbers, for example `python3 lean/verify.py 04 09`. The first run downloads the pinned Lean toolchain and Mathlib dependencies.
+
+### Manuscripts
+
 With Python 3.10 or later and pdfLaTeX including the packages in [selection.sty](papers/selection.sty), run the following from the repository root.
 
 ```sh
