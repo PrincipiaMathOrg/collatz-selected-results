@@ -368,9 +368,11 @@ theorem automatic (h : Slope u v) (n : u≠[])
   have k := Nat.le_mul_of_pos_left (X i) (rate_pos h)
   omega
 
-/-- The sharp positive entrance test for arbitrary U and V. -/
-theorem descent (n : u≠[]) (p : Path u v m) (a : RunsWord (u++v) m t)
-    (k : m < t) (c : A u*t < (B u+A u)*m) : Descent m := by
+/-- B z + A t = (B+A)m is z = m - (A/B)(t-m), cleared of denominators. -/
+theorem explicit_motif {u v : List ℕ} {m t : ℕ} (n : u ≠ []) (p : Path u v m)
+    (a : RunsWord (u++v) m t) (k : m < t) (c : A u*t < (B u+A u)*m) :
+    ∃ z, B u*z + A u*t = (B u+A u)*m ∧ z%2 = 1 ∧
+      0 < z ∧ z < m ∧ ¬ Reaches z 1 ∧ (HasBound m ↔ HasBound z) := by
   obtain ⟨X,rfl,g⟩ := p
   choose I J Z l using fun i => legs (g i) (g (i+1))
   have eq := unico a (l 0).1
@@ -378,7 +380,20 @@ theorem descent (n : u≠[]) (p : Path u v m) (a : RunsWord (u++v) m t)
   have h := (l 0).slope c
   have q := price (l 0) c
   have b := cheaper (l 0) k
-  exact ⟨_,Nat.sub_pos_of_lt q,by omega,shadow h n g l k q⟩
+  refine ⟨X 0+I 0-Z 0, ?_, ?_, Nat.sub_pos_of_lt q, by omega, shadow h n g l k q⟩
+  · have diff := (l 0).difference
+    have pos := Nat.mul_le_mul_left (B u) q.le
+    rw [Nat.mul_add] at pos
+    rw [Nat.mul_sub_left_distrib, Nat.mul_add, Nat.add_mul]
+    omega
+  · obtain ⟨_,_,_⟩ := (l 0).parity
+    omega
+
+/-- The sharp positive entrance test for arbitrary U and V. -/
+theorem descent (n : u≠[]) (p : Path u v m) (a : RunsWord (u++v) m t)
+    (k : m < t) (c : A u*t < (B u+A u)*m) : Descent m := by
+  obtain ⟨z,_,_,result⟩ := explicit_motif n p a k c
+  exact ⟨z,result⟩
 
 /-- At an unbounded input only the linear slope and a first upward move are needed. -/
 theorem smaller_unbounded (h : Slope u v) (n : u≠[]) (p : Path u v m)

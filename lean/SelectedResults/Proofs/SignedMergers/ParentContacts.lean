@@ -202,17 +202,17 @@ theorem even_clock (e : ℕ) (he : 64≤e) (even : e%2=0) :
         change (match e%6 with
           | 0 => 8192 | 1 => 786432 | 2 => 196608
           | 3 => 786432 | 4 => 196608 | _ => 1024)=8192
-        rw [ph] <;> decide
+        rw [ph]; decide
       have dEq : D e=325 := by
         change (match e%6 with
           | 0 => 325 | 1 => 2741 | 2 => 1541
           | 3 => 2741 | 4 => 1541 | _ => 142)=325
-        rw [ph] <;> decide
+        rw [ph]; decide
       rw [kEq,dEq,hA,hw]
       omega
     obtain ⟨_,_,_,lo,_⟩ := atom0 v
     dsimp only
-    simp only [ph,if_true]
+    simp only [ph,ite_true]
     rw [eq]
     change shortcutStep^[21] (C0 v)=shortcutStep^[8] (2^e-1)
     rw [hA,hw]
@@ -229,17 +229,17 @@ theorem even_clock (e : ℕ) (he : 64≤e) (even : e%2=0) :
         change (match e%6 with
           | 0 => 8192 | 1 => 786432 | 2 => 196608
           | 3 => 786432 | 4 => 196608 | _ => 1024)=196608
-        rw [ph] <;> decide
+        rw [ph]; decide
       have dEq : D e=1541 := by
         change (match e%6 with
           | 0 => 325 | 1 => 2741 | 2 => 1541
           | 3 => 2741 | 4 => 1541 | _ => 142)=1541
-        rw [ph] <;> decide
+        rw [ph]; decide
       rw [kEq,dEq,hA,hw]
       omega
     obtain ⟨_,_,_,lo,_⟩ := atom2 v
     dsimp only
-    simp only [ph,show (2:ℕ)≠0 by decide,if_false]
+    simp only [ph,show (2:ℕ)≠0 by decide,ite_false]
     rw [eq]
     change shortcutStep^[28] (C2 v)=shortcutStep^[12] (2^e-1)
     rw [hA,hw]
@@ -256,17 +256,17 @@ theorem even_clock (e : ℕ) (he : 64≤e) (even : e%2=0) :
         change (match e%6 with
           | 0 => 8192 | 1 => 786432 | 2 => 196608
           | 3 => 786432 | 4 => 196608 | _ => 1024)=196608
-        rw [ph] <;> decide
+        rw [ph]; decide
       have dEq : D e=1541 := by
         change (match e%6 with
           | 0 => 325 | 1 => 2741 | 2 => 1541
           | 3 => 2741 | 4 => 1541 | _ => 142)=1541
-        rw [ph] <;> decide
+        rw [ph]; decide
       rw [kEq,dEq,hA,hw]
       omega
     obtain ⟨_,_,_,lo,_⟩ := atom4 v
     dsimp only
-    simp only [ph,show (4:ℕ)≠0 by decide,if_false]
+    simp only [ph,show (4:ℕ)≠0 by decide,ite_false]
     rw [eq]
     change shortcutStep^[28] (C4 v)=shortcutStep^[12] (2^e-1)
     rw [hA,hw]
@@ -539,11 +539,58 @@ def ClockReady (d M t : ℕ) : Prop :=
     ∀ P : ℕ → Prop, (∀ x, P x ↔ P (shortcutStep x)) →
         TriplingAgreementBelowWith W P (B t) → (P (B t) ↔ P (9*B t-1))
 
-theorem buy (d n t M HL HU : ℕ) (hd : 2≤d) (hn : n%2=0) (hn' : d+18≤n)
+open UniversalIntegerRelay (M donor cheaper)
+open PureIntegerRelayTail (sameLabel)
+
+/-- Exactly the comparisons at h, h-7, h-14, ... while the exponent is ≥ 64. -/
+def Listed (P : ℕ → Prop) (h : ℕ) : Prop :=
+  ∀ j : ℕ, 64 + 7*j ≤ h → (P (C (h-7*j)) ↔ P (9*C (h-7*j)-1))
+
+def ListedReady (n d M t : ℕ) : Prop :=
+  ∃ l u : ℕ, 0 < u ∧ u < l ∧ l % 9 = 1 ∧ u % 9 = 1 ∧ 2^d*l < B t ∧
+    l = C (a t - n) ∧ u = C (b t + 1) ∧ W u < W l ∧ W l < W (B t) ∧
+    (∃ I : ℕ, I ≤ a t + M - 1 ∧
+      shortcutStep^[I] l = shortcutStep^[a t+M+3] (B t)) ∧
+    (∃ I : ℕ, I ≤ a t + M - 1 ∧
+      shortcutStep^[I] u = shortcutStep^[a t+M+3] (9*B t-1)) ∧
+    ∀ P : ℕ → Prop, (∀ x, P x ↔ P (shortcutStep x)) →
+      Listed P (a t - n) → Listed P (b t+1) → (P (B t) ↔ P (9*B t-1))
+
+/-- Every member of a list has rank at most the initial rank. -/
+theorem list_ranks (h j : ℕ) (hj : 64+7*j ≤ h) : W (C (h-7*j)) ≤ W (C h) := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [show h-7*(j+1) = h-7*j-7 by omega]
+    exact (cheaper (h-7*j) (by omega)).le.trans (ih (by omega))
+
+theorem from_list {P : ℕ → Prop} (inv : ∀ x, P x ↔ P (shortcutStep x))
+    (h : ℕ) (hh : 57 ≤ h) (qs : Listed P h) : P (M h) ↔ P 1 := by
+  induction h using Nat.strong_induction_on with
+  | ind h ih =>
+    by_cases stop : h < 64
+    · have z : shortcutStep^[h+490] (M h) = 1 := by
+        interval_cases h <;> decide +kernel
+      exact sameLabel inv (j:=0) (b:=1) z
+    · obtain ⟨_,_,_,cl,pl,cu,pu,lo,hi⟩ := donor h (by omega)
+      have first : P (C h) ↔ P (9*C h-1) := by simpa using qs 0 (by omega)
+      have edge := (sameLabel inv lo).symm.trans (first.trans (sameLabel inv hi))
+      apply edge.trans
+      apply ih (h-7) (by omega) (by omega)
+      intro j hj
+      rw [show h-7-7*j = h-7*(j+1) by omega]
+      exact qs (j+1) (by omega)
+
+private theorem to_one {P : ℕ → Prop} (inv : ∀ x, P x ↔ P (shortcutStep x))
+    (e : ℕ) (he : 64 ≤ e) (qs : Listed P e) : P (C e) ↔ P 1 := by
+  obtain ⟨_,_,_,cl,pl,cu,pu,lo,_⟩ := donor e he
+  exact (sameLabel inv lo).trans (from_list inv e (by omega) qs)
+
+theorem buy_both (d n t M HL HU : ℕ) (hd : 2≤d) (hn : n%2=0) (hn' : d+18≤n)
     (ht : n+d+64≤t) (hHL : HL≤M+3) (hHU : HU=M+3)
     (lo : shortcutStep^[HL] (3^(a t-4)-1)=shortcutStep^[HL] (3^(a t-n)-1))
     (hi : shortcutStep^[HU] (3^(b t)-17)=shortcutStep^[HU] (3^(b t)-1)) :
-    ClockReady d M t := by
+    ClockReady d M t ∧ ListedReady n d M t := by
   let hL := a t-n
   let hU := b t
   let eL := hL+hL%2
@@ -585,10 +632,34 @@ theorem buy (d n t M HL HU : ℕ) (hd : 2≤d) (hn : n%2=0) (hn' : d+18≤n)
   have uexact : shortcutStep^[IU] (C eU)=shortcutStep^[a t+M+3] (9*B t-1) := by
     rw [show a t+M+3=a t+HU+δU by omega]
     exact uc'
-  exact ⟨C eL,C eU,lp,up,lu,uu,lf,uf,ls,us,wUL,wLB,
-    ⟨extra+IL,by dsimp [extra];omega,lpad⟩,
-    ⟨IU,by omega,uexact⟩,
-    fun P inv below => (hj P inv below).2.2⟩
+  constructor
+  · exact ⟨C eL,C eU,lp,up,lu,uu,lf,uf,ls,us,wUL,wLB,
+      ⟨extra+IL,by dsimp [extra];omega,lpad⟩,
+      ⟨IU,by omega,uexact⟩,
+      fun P inv below => (hj P inv below).2.2⟩
+  have smaller : C eU < C eL := by
+    have uf' : W (C eU) = 81000*C eU := uf
+    have lf' : W (C eL) = 81000*C eL := lf
+    rw [uf',lf'] at wUL
+    omega
+  have el : eL = a t - n := eL'
+  have eu : eU = b t + 1 := eU'
+  refine ⟨C eL,C eU,up,smaller,lu,uu,ls,congrArg C el,congrArg C eu,wUL,wLB,
+    ⟨extra+IL,by dsimp [extra];omega,lpad⟩,⟨IU,by omega,uexact⟩,?_⟩
+  intro P inv ql qu
+  rw [← el] at ql
+  rw [← eu] at qu
+  have left := (sameLabel inv lpad).symm.trans (to_one inv eL lowFloor ql)
+  have right := (sameLabel inv uexact).symm.trans (to_one inv eU upFloor qu)
+  exact left.trans right.symm
+
+
+theorem buy (d n t M HL HU : ℕ) (hd : 2≤d) (hn : n%2=0) (hn' : d+18≤n)
+    (ht : n+d+64≤t) (hHL : HL≤M+3) (hHU : HU=M+3)
+    (lo : shortcutStep^[HL] (3^(a t-4)-1)=shortcutStep^[HL] (3^(a t-n)-1))
+    (hi : shortcutStep^[HU] (3^(b t)-17)=shortcutStep^[HU] (3^(b t)-1)) :
+    ClockReady d M t :=
+  (buy_both d n t M HL HU hd hn hn' ht hHL hHU lo hi).1
 
 end CollatzConjecture.PurePreparedAllDepthLinear
 end

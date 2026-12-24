@@ -305,7 +305,7 @@ theorem oddStep_Q {k : ℕ} {c : ℤ} (hc : Even c) :
   have htri : |3 * c + 1 - 3 ^ k| ≤ 3 * |c| + 3 ^ k := by
     calc |3 * c + 1 - 3 ^ k| ≤ |3 * c| + |1 - (3 : ℤ) ^ k| := by
           have := abs_add_le (3 * c) (1 - (3 : ℤ) ^ k)
-          convert this using 2 <;> ring
+          convert this using 2; ring
       _ ≤ 3 * |c| + 3 ^ k := by
           have h1 : |1 - (3 : ℤ) ^ k| ≤ 3 ^ k := by
             rw [abs_le]
@@ -323,12 +323,17 @@ theorem halve_iter_Q {k v : ℕ} {u : ℤ} : Q k u ≤ Q k (2 ^ v * u) := by
     rw [abs_mul, abs_pow]; norm_num
   nlinarith [abs_nonneg u, h1, h2]
 
+/-- Numerator of the truncated potential U from Paper 06, Section 4. -/
+def weight (k : ℕ) (c : ℤ) := max (3*3^k) (Q k c)
+
 /-- One grade reduction: at most `1 + L` steps, `Q` multiplied by
 at most `3/4`, where `L = v₂(3^k - 1)`. -/
-theorem grade_step {k : ℕ} (hk : 1 ≤ k) (c : ℤ) :
+theorem grade_step_refined {k : ℕ} (hk : 1 ≤ k) (c : ℤ) :
     ∃ s : ℕ, ∃ c' : ℤ, Steps s (k, c) (k - 1, c') ∧
       (s : ℤ) ≤ (if Odd k then 2 else 3 + multiplicity 2 k) ∧
-      4 * Q (k - 1) c' ≤ 3 * Q k c := by
+      4 * Q (k - 1) c' ≤ 3 * Q k c ∧
+      (Even k → (s = 1 ∧ 2 * Q (k - 1) c' ≤ Q k c) ∨
+        3 * Q (k - 1) c' ≤ weight k c) := by
   obtain ⟨L, u0, hu0, hfact, hL1, hLodd, hLeven⟩ := exists_L hk
   have hsbound : ∀ s : ℕ, s ≤ L + 1 →
       (s : ℤ) ≤ (if Odd k then 2 else 3 + multiplicity 2 k) := by
@@ -393,7 +398,31 @@ theorem grade_step {k : ℕ} (hk : 1 ≤ k) (c : ℤ) :
         rw [hc1]
         exact halve_iter_Q
       have h3 := oddStep_Q (k := k) hceven
-      linarith
+      refine ⟨by linarith, fun he => Or.inr ?_⟩
+      have hL : 3 ≤ L := by
+        obtain ⟨q,hq⟩ := three_pow_even_mod_eight he
+        obtain ⟨w,hw⟩ := hu0
+        by_contra! bad
+        interval_cases L <;> norm_num at hfact <;> omega
+      have h8 : 8*|u1| ≤ 3*|c|+(3:ℤ)^k := by
+        have h : (2:ℤ)^L * u1 = 3*c+1-3^k := by
+          have hx : (3:ℤ)^k - 1 = 2^L * u0 := by
+            have hg : 1 ≤ 3^k := Nat.one_le_pow _ 3 (by decide)
+            have hh : (3:ℤ)^k = 2^L * u0 + 1 := by
+              exact_mod_cast (show (3:ℕ)^k = 2^L*u0 + 1 by omega)
+            omega
+          rw [hu1,ht,pow_succ]
+          linarith
+        have ge : (8:ℤ) ≤ 2^L := pow_le_pow_right₀ (by norm_num : (1:ℤ)≤2) hL
+        have one : (1:ℤ) ≤ 3^k := one_le_pow₀ (by norm_num)
+        calc
+          _ ≤ 2^L * |u1| := mul_le_mul_of_nonneg_right ge (abs_nonneg _)
+          _ = |3*c+1-3^k| := by rw [← h,abs_mul,abs_pow];norm_num
+          _ ≤ _ := by simp only [abs_eq_max_neg];omega
+      unfold weight
+      unfold Q at h1 ⊢
+      have pow_nonneg : (0:ℤ) ≤ 3^k := by positivity
+      omega
   · -- factor route: halve to odd, then lower
     have hc0 : c ≠ 0 := by
       rintro rfl
@@ -420,7 +449,26 @@ theorem grade_step {k : ℕ} (hk : 1 ≤ k) (c : ℤ) :
         rw [hceq]
         exact halve_iter_Q
       have h3 := Q_nonneg k c
-      linarith
+      refine ⟨by linarith, fun _ => ?_⟩
+      by_cases hv : v = 0
+      · subst v
+        left
+        exact ⟨rfl,by simpa [hceq] using h1⟩
+      right
+      have hu : 2*|u| ≤ |c| := by
+        rw [hceq,abs_mul,abs_pow,abs_of_pos (by decide : (0:ℤ)<2)]
+        exact mul_le_mul_of_nonneg_right
+          (show (2:ℤ) ≤ 2^v from le_self_pow₀ (by decide) hv) (abs_nonneg _)
+      unfold weight
+      unfold Q at h1 ⊢
+      omega
+
+theorem grade_step {k : ℕ} (hk : 1 ≤ k) (c : ℤ) :
+    ∃ s : ℕ, ∃ c' : ℤ, Steps s (k, c) (k - 1, c') ∧
+      (s : ℤ) ≤ (if Odd k then 2 else 3 + multiplicity 2 k) ∧
+      4 * Q (k - 1) c' ≤ 3 * Q k c := by
+  obtain ⟨s,d,st,hs,hq,_⟩ := grade_step_refined hk c
+  exact ⟨s,d,st,hs,hq⟩
 
 /-- Reduce all grades: word length at most `3k + k/2 - pc k`, and
 `4^k (1 + |c_final|) ≤ 3^k Q k c`. -/
@@ -428,7 +476,7 @@ theorem reduce_iter : ∀ (k : ℕ) (c : ℤ),
     ∃ s : ℕ, ∃ cf : ℤ, Steps s (k, c) (0, cf) ∧
       (s : ℤ) ≤ 3 * k + ((k / 2 : ℕ) : ℤ) - pc k ∧
       (4 : ℤ) ^ k * (1 + |cf|) ≤ 3 ^ k * Q k c
-  | 0, c => ⟨0, c, Steps.refl _, by simp [pc_zero, Q], by simp [Q]⟩
+  | 0, c => ⟨0, c, Steps.refl _, by simp [pc_zero], by simp [Q]⟩
   | k + 1, c => by
       obtain ⟨s1, c', hsteps1, hs1, hQ1⟩ := grade_step (by omega : 1 ≤ k + 1) c
       obtain ⟨s2, cf, hsteps2, hs2, hQ2⟩ := reduce_iter k c'
@@ -547,7 +595,7 @@ theorem batch0 {c : ℤ} (hc : c ≠ 0) :
           have htri2 : |u - 1| ≤ |u| + 1 := by
             calc |u - 1| ≤ |u| + |(-1 : ℤ)| := by
                   have := abs_add_le u (-1)
-                  convert this using 2 <;> ring
+                  convert this using 2; ring
               _ = |u| + 1 := by norm_num
           rw [hB, hc']
           linarith
@@ -676,7 +724,7 @@ theorem grade0_iter (c : ℤ) :
         simpa using hcharge
       · have hlt : c'.natAbs < c.natAbs := by
           by_contra hge
-          push_neg at hge
+          push Not at hge
           have h1 : (1 + |c|) ^ 4 ≤ (1 + |c'|) ^ 4 := by
             apply pow_le_pow_left₀ (by linarith [abs_nonneg c])
             have : |c| ≤ |c'| := by

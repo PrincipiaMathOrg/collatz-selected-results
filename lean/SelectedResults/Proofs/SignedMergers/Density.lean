@@ -9,9 +9,9 @@ namespace CollatzConjecture.PurePreparedDensityFiniteNow
 open Function Classical
 open PureIntegerRelayTail (a B)
 open PureUpperMersenneEntry (b)
-open PurePreparedAllDepthLinear (ClockReady)
+open PurePreparedAllDepthLinear (ClockReady ListedReady)
 open PreparedActualTailNow
-open CollatzConjecture.PurePreparedAllDepthLinear (buy)
+open CollatzConjecture.PurePreparedAllDepthLinear (buy_both)
 noncomputable section
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8000
@@ -21,8 +21,11 @@ def cutoff (d : ℕ) : ℕ := nDepth d+d+64
 def jointBudget (m d : ℕ) : ℝ := 19*(d:ℝ)+2*budget m 0+285
 def grade (m r N i : ℕ) : ℕ := r+2^m*N*i
 
+/-- Simultaneous success for the ledger and the two lists from the paper. -/
+def bothReady (d M t : ℕ) := ClockReady d M t ∧ ListedReady (nDepth d) d M t
+
 def missing (d m H r N X : ℕ) : Finset ℕ :=
-  (Finset.range X).filter (fun i => ¬ ClockReady d (m+H) (grade m r N i))
+  (Finset.range X).filter (fun i => ¬ bothReady d (m+H) (grade m r N i))
 
 private theorem lower_count (m H r N X n : ℕ) (hn : 4 ≤ n)
     (hr : n ≤ a r) (hN : N%2=1) (hH : 0 < H) (hX : 0 < X) :
@@ -122,7 +125,7 @@ theorem ready_on_tail (d m H r N X : ℕ) (hd : 2 ≤ d) (hr : cutoff d ≤ r)
         by_contra hne
         exact hU (Finset.mem_filter.mpr ⟨hir,hne⟩)
     have ht : n+d+64≤grade m r N i := by unfold grade;omega
-    exact hbad (buy d n (grade m r N i) (m+H) (m+3+H) (m+3+H)
+    exact hbad (buy_both d n (grade m r N i) (m+H) (m+3+H) (m+3+H)
       hd hn hn' ht (by omega) (by omega) lo up)
   have hcard : (missing d m H r N X).card ≤ L.card+U.card :=
     (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
@@ -181,7 +184,6 @@ theorem finite_density_bound (d m H r N X : ℕ) (hd : 2 ≤ d) (hN : N%2=1)
       apply Finset.mem_image.mpr
       refine ⟨i-C,?_,by omega⟩
       exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hiy,by
-        change ¬ ClockReady d (m+H) (grade m r' N (i-C))
         rw [he]
         exact hbad⟩
   have hc : bad.card ≤ C+late.card := by

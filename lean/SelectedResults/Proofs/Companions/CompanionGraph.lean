@@ -590,11 +590,13 @@ theorem lab_cases (X : ℕ → ℕ) (i : ℕ) :
       exact ⟨by simp only [lab, c, ↓reduceIte], by simp only [twin, c, ↓reduceIte]⟩
 
 /-- The companion `m - 2` tracks every walk. -/
-theorem descent (g : Walk m) : Descent m := by
+theorem explicit_block (g : Walk m) :
+    0 < m-2 ∧ m-2 < m ∧ ¬ OddBlockDescent.Reaches (m-2) 1 ∧
+    (OddBlockDescent.HasBound m ↔ OddBlockDescent.HasBound (m-2)) := by
   obtain ⟨X, rfl, h⟩ := g
   have big : ∀ i, 7 ≤ X i := fun i => hop_seven (h i)
   have odd : ∀ i, X i % 2 = 1 := fun i => hop_odd (h i)
-  refine ⟨X 0 - 2, by have := big 0; omega, by have := big 0; omega, ?_⟩
+  refine ⟨by have := big 0; omega, by have := big 0; omega, ?_⟩
   refine propagate (X := X) (Y := twin X) (s := lab X) (K := 3) ⟨0, rfl⟩ ⟨0, rfl⟩
     ?_ ?_ ?_ ?_ ?_
   · intro i
@@ -627,6 +629,8 @@ theorem descent (g : Walk m) : Descent m := by
       · rcases lab_cases X i with ⟨e', -⟩ | ⟨e', -⟩ <;> rw [e']
         · exact pairH hk r
         · exact pairA hk r
+
+theorem descent (g : Walk m) : Descent m := ⟨m-2, explicit_block g⟩
 
 theorem must_exit_divergent (below : ∀ z, 0 < z → z < m → OddBlockDescent.HasBound z)
     (bad : ¬ OddBlockDescent.HasBound m) : ¬ Walk m := by

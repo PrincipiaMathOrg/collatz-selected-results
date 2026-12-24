@@ -6,8 +6,8 @@ import SelectedResults.Proofs.Companions.CompanionGraph
 
 `Path u v m` says that the odd exponent word of `m` is an infinite concatenation
 of `uv` and `uvu`. Here `A u = 3^|u|` and `B u = 2^(sum u)`. `Walk m` is the
-block family of the second theorem. Lean asserts that a companion exists. The
-values `m - a(t-m)` and `m - 2` in the paper occur in its proof, not its statement.
+block family of the second theorem. The explicit versions give
+the values `m - a(t-m)` and `m - 2` from the two theorems.
 -/
 
 namespace SelectedResults.Companions
@@ -36,5 +36,17 @@ theorem block_not_least_cycle {m : ℕ}
     (below : ∀ z, 0 < z → z < m → HasBound z → Reaches z 1) (bounded : HasBound m) :
     ¬ OddCompanionGraph.Walk m :=
   OddCompanionGraph.must_exit_cycle below bounded
+
+/-- B z + A t = (B+A)m is z = m - (A/B)(t-m), cleared of denominators. -/
+theorem explicit_motif {u v : List ℕ} {m t : ℕ} (n : u ≠ []) (p : Path u v m)
+    (a : RunsWord (u++v) m t) (k : m < t) (c : A u*t < (B u+A u)*m) :
+    ∃ z, B u*z + A u*t = (B u+A u)*m ∧ z%2 = 1 ∧
+      0 < z ∧ z < m ∧ ¬ Reaches z 1 ∧ (HasBound m ↔ HasBound z) :=
+  Motif.explicit_motif n p a k c
+
+/-- The second companion is exactly m − 2. -/
+theorem explicit_block {m : ℕ} (g : OddCompanionGraph.Walk m) :
+    0 < m-2 ∧ m-2 < m ∧ ¬ Reaches (m-2) 1 ∧ (HasBound m ↔ HasBound (m-2)) :=
+  OddCompanionGraph.explicit_block g
 
 end SelectedResults.Companions

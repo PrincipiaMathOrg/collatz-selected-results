@@ -45,7 +45,7 @@ These are editorial drafts prepared with AI assistance. The source notes and Lea
 
 ### Lean proofs
 
-The [Lean guide](lean/README.md) maps 16 formal statements to Papers 01, 04, 06, 07, 08, 09 and 10. It lists the hypotheses and identifies which arguments remain on paper. In particular, Paper 04 has a finite denominator check, and the main formal results for Papers 07 and 08 use explicit hypotheses.
+The [Lean guide](lean/README.md) maps 45 checked declarations to Papers 01, 04, 06, 07, 08, 09 and 10. It distinguishes the proofs from their assumptions. Paper 04 includes an unconditional three-valley construction. Its asymptotic results still depend on unproved reductions. Papers 04, 07 and 08 use explicit estimates from the literature.
 
 With [elan](https://github.com/leanprover/elan) and Python 3.10 or later, run the Lean checks separately from the repository root.
 
