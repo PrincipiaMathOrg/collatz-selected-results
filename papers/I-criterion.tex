@@ -5,7 +5,7 @@
 \abstracttext{We examine how two changes to the Collatz map affect the hypotheses of Hart's affine criterion for the pair $n,n+5$. Redirecting the transition at $20$ creates an additional cycle, yet the indicator of reaching $1$ for the modified map still satisfies Hart's hypotheses for the original map. Replacing $3n+1$ by $3n+5$ instead gives a nonconstant invariant label that agrees at $n$ and $n+5$ for every $n$.}
 
 \section{Hart's affine criterion}
-Let $T(n)$ be $n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. We use the following special case of \href{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}{Matthew Hart's affine criterion}. Suppose a binary label $g$ on positive integers satisfies $g(Tn)=g(n)$ with finitely many exceptions. Suppose each value occurs at an integer coprime to three above all the exceptions. For distinct integral affine forms $P,Q$ of positive odd slope, the pair $(g(P(n)),g(Q(n)))$ takes the value $(1,0)$ more than $X/(\log X)^B$ times on infinitely many dyadic intervals $[X,2X)$, for some finite $B$. The same holds for $(0,1)$, possibly on different intervals.
+Let $T(n)$ be $n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. We use the following special case of Hart's affine criterion~\cite{hart}. Suppose a binary label $g$ on positive integers satisfies $g(Tn)=g(n)$ with finitely many exceptions. Suppose each value occurs at an integer coprime to three above all the exceptions. For distinct integral affine forms $P,Q$ of positive odd slope, the pair $(g(P(n)),g(Q(n)))$ takes the value $(1,0)$ more than $X/(\log X)^B$ times on infinitely many dyadic intervals $[X,2X)$, for some finite $B$. The same holds for $(0,1)$, possibly on different intervals.
 
 Let $g$ indicate whether the orbit under $T$ reaches $1$. Then $g(1)=1$. If the conjecture fails, halve a counterexample until it is odd and then apply the odd branch. The resulting integer is coprime to three and has label zero. Hence the implication
 \[
@@ -22,7 +22,7 @@ Let $g$ now indicate whether the modified orbit reaches $1$. We have $g(Tn)=g(n)
 
 \newpage
 \section{Changing the increment}
-Let $T_5$ replace the odd step by $(3n+5)/2$ and keep halving even inputs. Set $h(n)=1$ exactly when $5$ divides $n$. Then
+Belaga and Mignotte~\cite{belaga1998} study the family of $3n+d$ maps for odd $d$ coprime to three. We use $d=5$ to test the role of the increment in Hart's criterion. Let $T_5$ replace the odd step by $(3n+5)/2$ and keep halving even inputs. Set $h(n)=1$ exactly when $5$ divides $n$. Then
 \[
  h(T_5n)=h(n), \qquad h(n+5)=h(n)
 \]
@@ -46,6 +46,15 @@ These are formal compositions on different admissible residues. Their offsets di
 
 \sources
 The affine criterion and the observation about exchanging valuations are due to
-\noteref{e3606f461d}{Matthew Hart}. The modified cycle through $20$ appears in the
+Matthew Hart~\cite{hart}. The modified cycle through $20$ appears in the
 \noteref{3d14772311}{Principia Math Project note on changing one transition}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{belaga1998}
+E. G. Belaga and M. Mignotte, \href{https://doi.org/10.1080/10586458.1998.10504364}{Embedding the $3x+1$ conjecture in a $3x+d$ context}, \emph{Experiment. Math.} \textbf{7} (1998), 145--152.
+
+\bibitem{hart}
+M. Hart, \noteref{e3606f461d}{An elementary affine criterion. One direction suffices without an adjacent lower bound or a density theorem}, Principia Math Project, research note n-e3606f461d. \href{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}{Standalone proof}.
+\end{thebibliography}
 \end{document}

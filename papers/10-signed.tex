@@ -39,7 +39,7 @@ where $\mathcal B$ is given in \eqref{budget}. In particular the parameters admi
 The density is taken in the parameter $t$. The values $B(t)$ grow exponentially. We first estimate the proportion of binary inputs on which a pair of affine functions remains distinct after iteration. A permutation of residue classes then converts the word count into a count of exponents. A union bound suffices for the two pairs.
 
 \heading{Relation to earlier work.}
-The binary pair process goes back to \href{https://doi.org/10.5281/zenodo.23003524}{Omar Javier Said Duran}. \href{https://doi.org/10.5281/zenodo.23268751}{David Leen} obtained sharp synchronization rates. In particular, the exponent $1/2$ in Theorem~\ref{pair} is known. \href{https://rstation.ai/problems/collatz/papers/124/v1}{Lyapunov Weaver, Lemma 2}, gives a stronger dependence on the offset for an upper estimate with an implicit constant. See also the \href{https://rstation.ai/problems/collatz/papers/372}{first counted merger} problem for larger families. We give a finite estimate with explicit constants and apply it to both equalities in \eqref{contacts}.
+Said Duran~\cite{said2026} introduced the binary pair process. Leen~\cite{leen2026} obtained sharp synchronization rates, including the exponent $1/2$ in Theorem~\ref{pair}. The upper bound of Lyapunov Weaver~\cite[Lemma~2]{weaver124} has a stronger dependence on the offset and an implicit constant. For the first merger among several trajectories with matching adjusted odd counts, see~\cite{lab372}. We give explicit constants for a finite time horizon and apply the estimate to both equalities in~\eqref{contacts}.
 
 \section{The finite pair process}
 
@@ -146,6 +146,7 @@ $\nuu(x(i')-x(i))=\nuu(i'-i)$ for $i'\ne i$. Hence each block of $2^H$ consecuti
 \end{equation}
 By Theorem~\ref{pair} the fraction of indices among the first $Y>0$ whose starts disagree at time $L+H$ is at most $\mathcal B(m,j)/\sqrt H+2^H/Y$. The last term allows for an incomplete block. An accidental numerical equality on a surviving word can only reduce this count.
 
+\newpage
 \section{The earlier comparisons}\label{relay}
 
 Write $M_h=2^h-1$ and $C_h=k2^h-f$. For $h\ge64$ take the following data. The columns $(i,j)$ and $(i',j')$ specify the identities
@@ -204,4 +205,19 @@ The Lean sources cover the \src{SymbolicMergerTailNow}{two-sided estimate},
 \src{PurePreparedAllDepthLinear}{meeting times} and
 \src{PurePreparedDensityFiniteNow}{density for fixed $d$}.
 The observation for varying $d$ follows directly from \eqref{error}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{lab372}
+Lean Assurance Lab, \href{https://rstation.ai/problems/collatz/papers/372}{The first counted merger in a family of Collatz trajectories}, rStation, paper 372, version 1 (2026).
+
+\bibitem{leen2026}
+D. Leen, \href{https://doi.org/10.5281/zenodo.23268751}{Exact rates in Collatz synchronization}, Zenodo (2026), doi:10.5281/zenodo.23268751.
+
+\bibitem{said2026}
+O. J. Said Duran, \href{https://doi.org/10.5281/zenodo.23003524}{Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao}, Zenodo (2026), doi:10.5281/zenodo.23003524.
+
+\bibitem{weaver124}
+Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/124/v1}{Synchronization of growing Collatz blocks and selected references}, rStation, paper 124, version 1 (2026).
+\end{thebibliography}
 \end{document}

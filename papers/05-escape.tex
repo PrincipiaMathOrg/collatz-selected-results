@@ -49,6 +49,8 @@ prefix. The corollary leaves open whether every unbounded orbit would
 admit such parsings. Without the requirement of a complete copy of
 $F$, an unused word could be arbitrarily long.
 
+A related bound of Lyapunov Weaver~\cite[Theorem~9]{weaver15} charges both the total length of a dictionary of periodic words and the number of pieces used to describe an orbit segment. Here we control the length of one complete block in a nested construction, uniformly in its depth.
+
 \section{A bound on repeated factors}
 
 Set $M=\log_2 n+13$ and $p=3/5$. For $x_j\ge32$ the ratio
@@ -56,7 +58,7 @@ $x_{j+1}/x_j$ is at most $2^p$, since $(97/32)^5<2^8$.
 There are at most 31 departures below 32, where the ratio is at most
 two. As $31(1-p)<13$, we have $x_j\le2^{M+pj}$ for $j\le L$.
 
-Suppose two equal factors of length $d>0$ start at $i<j$. If they
+The parity vector of length $d$ determines the initial residue modulo $2^d$~\cite[Theorem~B]{lagarias1985}. To see this directly, suppose two equal factors of length $d>0$ start at $i<j$. If they
 have $k$ ones, subtracting the two affine iterates gives
 $2^d(x_{j+d}-x_{i+d})=3^k(x_j-x_i)$. Thus $2^d$ divides a nonzero
 difference whose absolute value is at most $2^{M+pj}$. In particular,
@@ -304,4 +306,13 @@ The code evaluates the affine constraints directly with the constant
 $200$ in Lemma~\ref{lem:tokens}. See also Ryan Sandford's independent
 checks of the \noteref{a370ff5064}{finite lemma} and the
 \noteref{b53c41252e}{remaining inequalities}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{lagarias1985}
+J. C. Lagarias, \href{https://doi.org/10.1080/00029890.1985.11971528}{The $3x+1$ problem and its generalizations}, \emph{Amer. Math. Monthly} \textbf{92} (1985), 3--23.
+
+\bibitem{weaver15}
+Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/15/v2}{Height and periodic-dictionary complexity for rational Collatz trajectories}, rStation, paper 15, version 2 (2026).
+\end{thebibliography}
 \end{document}

@@ -1,7 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage{selection}
 \newcommand{\oct}{I_k}
-\newcommand{\hartfile}{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}
 \newcommand{\rankfile}{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineRankAdaptive.lean\&raw=1}
 \begin{document}
 \paper{07}{Affine rank}{Linear independence of Collatz labels on affine progressions}
@@ -11,11 +10,13 @@
 
 Write $T(2n)=n$, $T(2n+1)=3n+2$ and let $f(n)$ be the indicator that the positive integer $n$ reaches 1. Write $\oct=[2^k,2^{k+1})\cap\mathbb Z$. Call a set of positive integers \emph{negligible} if for each fixed integer $b\ge0$ it contains $o(2^k/k^b)$ members of $\oct$ as $k\to\infty$. Finite unions are negligible, as are inverse images under fixed integral affine maps of positive slope. Indeed each such map is injective and carries $\oct$ into a bounded number of intervals $I_{k+O(1)}$ for large $k$.
 
-We use the following consequence of \href{\hartfile}{Matthew Hart's affine criterion}. If the Collatz conjecture fails and $P,Q$ are distinct integral affine forms with positive odd slopes, there is an integer $B$ such that
+We use the following consequence of Hart's affine criterion~\cite{hart}. If the Collatz conjecture fails and $P,Q$ are distinct integral affine forms with positive odd slopes, there is an integer $B$ such that
 \begin{equation}\label{pair}
  \#\{n\in \oct:f(P(n))=1,\ f(Q(n))=0\}>2^k/k^B
 \end{equation}
 for infinitely many $k$. Here and below we ignore finitely many inputs where an argument is nonpositive. The odd slopes mean that both forms are already normalized in Hart's criterion. Increasing $B$ absorbs constant factors. The reverse disagreement satisfies the same conclusion, possibly on different intervals.
+
+For forms with slopes that are powers of three, Lean Assurance Lab~\cite{lab355} gives an asymptotic for the number of ordered disagreements when the label has a natural density. Our use of Hart's criterion requires no density assumption.
 
 \begin{theorem}\label{fixed}
 Suppose the Collatz conjecture fails. Fix distinct forms $P_i(n)=3^{a_i}n+b_i$ with $a_i\ge0$ and $b_i$ integers, $1\le i\le m$. Over every field the columns
@@ -134,5 +135,14 @@ Apply \eqref{pair} to $y+3^e t$ and $3y-1+3^{e+1}t$ in the variable $t$. Infinit
 For example, take the columns $f(2^d n+r)$ at fixed depth $d$, $0\le r<2^d$. The first $d$ steps give forms $3^{a_r}n+T^d(r)$ with $a_r$ the number of odd departures. Keep one column per distinct form. Theorem~\ref{adaptive} still holds if a Boolean predictor replaces $f$ on a negligible set of inputs, since the union of the affected row sets is negligible. Consequently, to prove the Collatz conjecture it would suffice to construct such a predictor whose augmented matrix has deficient rank on every sufficiently late dyadic interval. The argument gives no such construction.
 
 \sources
-The proof follows \noteref{9e53df55b1}{Sven Ullrich's affine rank argument}. The two external inputs are \noteref{e3606f461d}{Matthew Hart's criterion} (\href{\hartfile}{standalone proof}, \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineCriterion.lean\&raw=1}{Lean criterion}) and, for the last theorem, \href{\rankfile}{Ullrich's \texttt{AR.send}}. See also the \noteref{5b1de89ac5}{ordered pair construction}, \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineRankRigidity.lean\&raw=1}{\texttt{AffineRankRigidity.lean}} and \href{\rankfile}{\texttt{AR.robust\_columns}} for the formal binary-column result. The merger argument follows \noteref{c25f85d92d}{the quantitative construction}.
+The proof follows \noteref{9e53df55b1}{Sven Ullrich's affine rank argument}. The two external inputs are Hart's criterion~\cite{hart} (\href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineCriterion.lean\&raw=1}{Lean criterion}) and, for the last theorem, \href{\rankfile}{Ullrich's \texttt{AR.send}}. See also the \noteref{5b1de89ac5}{ordered pair construction}, \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineRankRigidity.lean\&raw=1}{\texttt{AffineRankRigidity.lean}} and \href{\rankfile}{\texttt{AR.robust\_columns}} for the formal binary-column result. The merger argument follows \noteref{c25f85d92d}{the quantitative construction}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{hart}
+M. Hart, \noteref{e3606f461d}{An elementary affine criterion. One direction suffices without an adjacent lower bound or a density theorem}, Principia Math Project, research note n-e3606f461d. \href{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}{Standalone proof}.
+
+\bibitem{lab355}
+Lean Assurance Lab, \href{https://rstation.ai/problems/collatz/papers/355}{The asymptotic frequency of permanent disagreements between affine Collatz starts}, rStation, paper 355, version 1 (2026).
+\end{thebibliography}
 \end{document}

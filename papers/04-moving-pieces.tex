@@ -17,7 +17,7 @@ Read a binary word $W$ in time order, applying $x/2$ at zero and $(3x+1)/2$ at o
  W(x)=\frac{3^Kx+P}{2^S},\qquad
  P=\sum_{j=0}^{K-1}2^{s_j}3^{K-1-j},\qquad D=2^S-3^K .
 \]
-Throughout, $K<S<2K$ and $D>0$ for the full word. Its fixed point is $P/D$, with reduced denominator $q=D/\gcd(D,P)$. Moving the first bit $b$ to the end gives $2P'=3^bP+bD$, so $q$ is unchanged since $\gcd(D,6)=1$. All rotations have odd denominator. Reversing a step from such a rational $y$ gives $2y$ or $(2y-1)/3$, forcing the parity of the preceding numerator. Thus the rotated fixed points follow the prescribed parity sequence. See also Halbeisen and Hungerb\"uhler~\cite[Lemmas~1--2]{halbeisen}. A word is \emph{primitive} if it is not a proper power. A \emph{valley} starts a cyclic run of ones.
+Throughout, $K<S<2K$ and $D>0$ for the full word. Its fixed point is $P/D$, with reduced denominator $q=D/\gcd(D,P)$. Moving the first bit $b$ to the end gives $2P'=3^bP+bD$, so $q$ is unchanged since $\gcd(D,6)=1$. All rotations have odd denominator. Reversing a step from such a rational $y$ gives $2y$ or $(2y-1)/3$, forcing the parity of the preceding numerator. Thus the rotated fixed points follow the prescribed parity sequence. For the cycle formula see Lagarias~\cite[Theorem~2.1]{lagarias1990} and Halbeisen and Hungerb\"uhler~\cite[Lemmas~1--2]{halbeisen1997}. A word is \emph{primitive} if it is not a proper power. A \emph{valley} starts a cyclic run of ones.
 
 \begin{theorem}\label{th:fixed}
 Fix $r\ge1$. As $S\to\infty$ through words with $r$ valleys,
@@ -28,7 +28,7 @@ Fix $r\ge1$. As $S\to\infty$ through words with $r$ valleys,
 For primitive words with two valleys, $\log_2\gcd(D,P)=o(S)$. There are primitive three-valley words of unbounded length with $\gcd(D,P)>2^{S/4}$.
 \end{theorem}
 
-Every state of a positive integer cycle other than $1,2$ exceeds one. Multiplying the step ratios around such a cycle gives $3^K<2^S<4^K$. Brox~\cite[Theorem~1.1 and Corollary~1.2]{brox} proved finiteness for a fixed number of valleys in the integer case. The theorem measures cancellation even for words whose periodic points are nonintegral.
+Every state of a positive integer cycle other than $1,2$ exceeds one. Multiplying the step ratios around such a cycle gives $3^K<2^S<4^K$. Brox~\cite[Theorem~1.1 and Corollary~1.2]{brox2000} proved finiteness for a fixed number of valleys in the integer case. Simons and de Weger~\cite{simons2005} give explicit bounds for integer cycles in terms of the number of local minima. Theorem~\ref{th:fixed} measures cancellation even when the periodic points are nonintegral.
 
 \section{Two estimates for greatest common divisors and a Fourier bound}
 
@@ -39,10 +39,10 @@ Use natural logarithms except where a base is indicated. For $a/b$ in lowest ter
 Here $p$ runs through primes. Consider a sequence of tuples $x=(x_1,\ldots,x_n)$ of positive rational $\mathcal S$-units, each of the form $2^a3^b$ with $a,b\in\Z$. Assume $n$ is fixed and $\max_i h(x_i)=O(S)$. We use the following two estimates.
 
 \heading{Fixed coefficients.}
-Suppose every fixed nontrivial character $x^a=\prod_i x_i^{a_i}$, $0\ne a\in\Z^n$, takes each value only finitely often along our sequence. For fixed coprime rational Laurent polynomials $f,g$ with nonzero evaluations we have $\Nout(f(x),g(x))=o(S)$. For each $\epsilon>0$, apply the gcd estimate of Corvaja--Zannier and Levin as stated by Levin and Wang~\cite[Theorem~1.12(a)]{levin}. Each exceptional translate of a proper algebraic subgroup lies in a level set of a nontrivial character. In one variable the claim follows directly from B\'ezout's identity.
+Suppose every fixed nontrivial character $x^a=\prod_i x_i^{a_i}$, $0\ne a\in\Z^n$, takes each value only finitely often along our sequence. For fixed coprime rational Laurent polynomials $f,g$ with nonzero evaluations we have $\Nout(f(x),g(x))=o(S)$. For each $\epsilon>0$, apply the gcd estimate of Corvaja--Zannier and Levin as stated by Levin and Wang~\cite[Theorem~1.12(a)]{levin2020}. Each exceptional translate of a proper algebraic subgroup lies in a level set of a nontrivial character. In one variable the claim follows directly from B\'ezout's identity.
 
 \heading{Moving coefficients.}
-Suppose instead $h(x^a)\gg_a S$ for each fixed nonzero $a$. The same conclusion holds for coprime polynomials of fixed positive degrees with individual coefficient heights $o(S)$. By Grieve and Wang~\cite[Theorem~3.1]{grieve}, either $\Nout(f(x),g(x))$ is less than $\epsilon\max_i h(x_i)$ on an infinite subsequence or there are exceptional subgroup translates by points of height $o(S)$. The latter alternative would give a fixed nontrivial character of height $o(S)$ on a subsequence, contrary to the hypothesis. If $\Nout(f(x),g(x))\ge\delta S$ on an infinite subsequence for some $\delta>0$, applying the dichotomy there with sufficiently small $\epsilon$ also rules out the first alternative.
+Suppose instead $h(x^a)\gg_a S$ for each fixed nonzero $a$. The same conclusion holds for coprime polynomials of fixed positive degrees with individual coefficient heights $o(S)$. By Grieve and Wang~\cite[Theorem~3.1]{grieve2020}, either $\Nout(f(x),g(x))$ is less than $\epsilon\max_i h(x_i)$ on an infinite subsequence or there are exceptional subgroup translates by points of height $o(S)$. The latter alternative would give a fixed nontrivial character of height $o(S)$ on a subsequence, contrary to the hypothesis. If $\Nout(f(x),g(x))\ge\delta S$ on an infinite subsequence for some $\delta>0$, applying the dichotomy there with sufficiently small $\epsilon$ also rules out the first alternative.
 
 In both cases we multiply each Laurent polynomial by a monomial to obtain a polynomial with no coordinate factors. These monomials evaluate to units. Clearing denominators and dividing out the content changes $\Nout$ by at most $o(S)$, since the number of coefficients is bounded and each has height $o(S)$. A monomial alone gives the bound directly.
 
@@ -101,14 +101,14 @@ For $n\ge1$ set $U=1^{3n}0^{2n}$ and $V=0^{2n}1^{3n}$. The cyclic one-runs of $U
 Both are divisible by $X+Y>2^{S/4}$. If powers are allowed, the factor $(X^r-Y^r)/(X-Y)$ for $U^r$ shows the general estimate is sharp for each $r$.
 
 For every three-valley word with $S=20n$ and $K=12n$, the
-estimate following (4) in~\cite[\S 2]{valleys} gives
+estimate following (4) in~\cite[\S 2]{principia52} gives
 $\gcd(D,P)\le 3\cdot 2^{20n-E}$ with $E\ge(12n+2+\lambda)/(1+\lambda+\lambda^2)$,
 where $\lambda=\log_2 3$. At $n=50$ we have $E>118$ since $3/2<\lambda<65/41$.
 Thus $D>3\cdot 2^{998}$ gives $q>2^{116}$ for every such word, although
 the example above cancels a factor $X+Y>2^{250}$.
 
 \heading{Recovering the denominator.}
-By Lagarias~\cite[Lemma~2.2(1)]{ternary}, with $p=K$, $q=S$ in that lemma,
+By Lagarias~\cite[Lemma~2.2(1)]{lagarias2009}, with $p=K$, $q=S$ in that lemma,
 \[
  \Delta=S\log 2-K\log 3\ge\frac{\log 3}{1200S^{13.3}}.
 \]
@@ -172,22 +172,28 @@ The Lean verification concerns the finite bound $q>2^{116}$ for three valleys wi
 
 \begin{thebibliography}{9}
 \small
-\bibitem{brox}
-T. Brox. \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa92/aa9229.pdf\#page=1}{Collatz cycles with few descents}. \emph{Acta Arithmetica} \textbf{92} (2000), 181--188.
+\bibitem{brox2000}
+T. Brox, \href{https://doi.org/10.4064/aa-92-2-181-188}{Collatz cycles with few descents}, \emph{Acta Arith.} \textbf{92} (2000), 181--188.
 
-\bibitem{grieve}
-N. Grieve and J. T.-Y. Wang. Greatest common divisors with moving targets and consequences for linear recurrence sequences. \href{https://arxiv.org/pdf/1902.09109v2\#page=11}{arXiv:1902.09109v2}. Theorem~3.1, p.~11 (moving coefficients).
+\bibitem{grieve2020}
+N. Grieve and J. T.-Y. Wang, \href{https://doi.org/10.1090/tran/8220}{Greatest common divisors with moving targets and consequences for linear recurrence sequences}, \emph{Trans. Amer. Math. Soc.} \textbf{373} (2020), 8095--8126. \href{https://arxiv.org/pdf/1902.09109v2\#page=11}{Theorem~3.1 in arXiv:1902.09109v2}.
 
-\bibitem{halbeisen}
-L. Halbeisen and N. Hungerb\"uhler. \href{https://www.math.ch/norbert.hungerbuehler/publications/Optimal_bounds_for_the_length_of_rational_Collatz_cycles.pdf}{Optimal bounds for the length of rational Collatz cycles}. \emph{Acta Arithmetica} \textbf{78} (1997), 227--239.
+\bibitem{halbeisen1997}
+L. Halbeisen and N. Hungerb\"uhler, \href{https://doi.org/10.4064/aa-78-3-227-239}{Optimal bounds for the length of rational Collatz cycles}, \emph{Acta Arith.} \textbf{78} (1997), 227--239.
 
-\bibitem{ternary}
-J. C. Lagarias. \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Ternary expansions of powers of $2$}. \emph{Journal of the London Mathematical Society} (2) \textbf{79} (2009), 562--588. \href{https://arxiv.org/abs/math/0512006v4}{arXiv:math/0512006v4}.
+\bibitem{lagarias1990}
+J. C. Lagarias, \href{https://doi.org/10.4064/aa-56-1-33-53}{The set of rational cycles for the $3x+1$ problem}, \emph{Acta Arith.} \textbf{56} (1990), 33--53.
 
-\bibitem{levin}
-A. Levin and J. T.-Y. Wang. Greatest common divisors of analytic functions and Nevanlinna theory on algebraic tori. \href{https://arxiv.org/pdf/1903.03876v1\#page=6}{arXiv:1903.03876v1}. Theorem~1.12(a), p.~6 (fixed coefficients).
+\bibitem{lagarias2009}
+J. C. Lagarias, \href{https://doi.org/10.1112/jlms/jdn080}{Ternary expansions of powers of $2$}, \emph{J. Lond. Math. Soc.} (2) \textbf{79} (2009), 562--588. \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lemma~2.2 in arXiv:math/0512006v4}.
 
-\bibitem{valleys}
-Principia Math Project. \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?channel=findings\&note=n-7b302ef125\#n-7b302ef125}{Rotation comparisons, part 52}. Research note n-7b302ef125, 23 December 2026.
+\bibitem{levin2020}
+A. Levin and J. T.-Y. Wang, \href{https://doi.org/10.1515/crelle-2019-0033}{Greatest common divisors of analytic functions and Nevanlinna theory on algebraic tori}, \emph{J. Reine Angew. Math.} \textbf{767} (2020), 77--107. \href{https://arxiv.org/pdf/1903.03876v1\#page=6}{Theorem~1.12(a) in arXiv:1903.03876v1}.
+
+\bibitem{principia52}
+Principia Math Project, \noteref{7b302ef125}{Rotation comparisons, part 52}, research note n-7b302ef125, 23 December 2026.
+
+\bibitem{simons2005}
+J. Simons and B. de Weger, \href{https://doi.org/10.4064/aa117-1-3}{Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem}, \emph{Acta Arith.} \textbf{117} (2005), 51--70.
 \end{thebibliography}
 \end{document}

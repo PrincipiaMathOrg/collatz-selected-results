@@ -58,8 +58,8 @@ def combine(k, ids):
         body.append(text.strip())
     body.extend([r'\sources', '\n\n'.join(notes)])
     if references:
-        body.append(r'\begin{thebibliography}{9}')
-        body.extend(r'\bibitem' + item + '\n' for item in references.values())
+        body.extend([r'\begin{thebibliography}{' + str(len(references)) + '}', r'\small'])
+        body.extend(r'\bibitem' + references[key] + '\n' for key in sorted(references))
         body.append(r'\end{thebibliography}')
     return '\n'.join(pre + body + [r'\end{document}', ''])
 

@@ -22,6 +22,8 @@ On a nontrivial cycle no sequence of successful choices reaches a singleton. Eve
 
 A nontrivial cycle has both parities since the odd branch strictly increases and the even branch strictly decreases. Each successful step shortens the list and retains both symbol types. If all counts were equal before reaching a singleton, the original word would be a proper power. The affine map of the shorter word is strictly increasing, so every periodic point of that map is fixed. This would contradict minimality of the period. Thus it suffices to exclude the singleton outcome.
 
+The number of local minima of a cycle equals the number of cyclic runs of ones. Simons and de Weger~\cite{simons2005} study cycles with a prescribed number of minima. Hercher~\cite[Theorem~23]{hercher2023} excludes nontrivial cycles with at most $91$ minima. Theorem~\ref{th:main} instead tests the arrangement of the runs, with no upper bound on their number.
+
 \heading{Example.}
 Let $0\le a<b$ and $h\ge1$. Any cyclic arrangement of $h$ copies of $10^a$ and one copy of $10^b$ is excluded as a nontrivial cycle. The same holds after arbitrarily many substitutions sending the two symbols to $AB^u$ and $AB^v$ in either order, $0\le u<v$, where $A,B$ are distinct bits. Return coding reverses the substitutions one by one until a singleton appears. Neither the block lengths nor the number of substitutions need be bounded in advance.
 
@@ -117,7 +119,7 @@ Therefore $\lgx m\le\lgx S-\lgx\delta$. Also $m\ge7$, since the odd starts $1,3,
 A singleton on a nontrivial cycle would require $S<4096$.
 \end{lemma}
 \begin{proof}
-By \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2(1), equation (2.4)}, for all integers $p$ and $q\ge1$ we have
+By Lagarias~\cite[Lemma~2.2(1), (2.4)]{lagarias2009}, for all integers $p$ and $q\ge1$ we have
 \[
  \left|\log_3 2-\frac pq\right|\ge\frac1{1200q^{14.3}}.
 \]
@@ -172,9 +174,9 @@ Write $\mathcal R$ for the primitive circular words reaching a singleton. Let
 $\mathcal T$ consist of rotations of $u^a v^b$ with $a,b\ge1$, where $(u,v)$
 starts at either $(0,1)$ or $(1,0)$ and is changed any number of times to
 $(u,uv)$ or $(uv,v)$. This includes the tree in
-\href{https://github.com/samarthpusalkar/collatz-effort/blob/d133e424541cc6614c76ef3702eb00ee094b610b/docs/18-stern-brocot-renormalization.md}{Pusalkar, Theorem 18.1},
+Pusalkar~\cite[Theorem~18.1]{pusalkar},
 and the path used in
-\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L190-L204}{Vaidman, Theorem 4.2}.
+Vaidman~\cite[Theorem~4.2]{vaidman}.
 
 For a word $U$, write its affine map as
 $(3^{k_U}x+c_U)/2^{s_U}$ and set $M_U=2^{s_U}-3^{k_U}$. Let $\mathcal U$ consist of rotations of $X^aY^b$ for arbitrary nonempty $X,Y$ with $a,b\ge1$ and
@@ -182,9 +184,9 @@ $(3^{k_U}x+c_U)/2^{s_U}$ and set $M_U=2^{s_U}-3^{k_U}$. Let $\mathcal U$ consist
    |\Delta(X,Y)|=|c_XM_Y-c_YM_X|=2^i3^j,\qquad i,j\ge0.
 \]
 This is the unimodularity condition of
-\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L144-L152}{Vaidman, Theorem 3.1}
+Vaidman~\cite[Theorem~3.1]{vaidman}
 for opposite signs and
-\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/Integrality.lean\#L159-L169}{Proposition 5.2}
+\cite[Proposition~5.2]{vaidman}
 for equal signs. We compare the word classes independently of the analytic hypotheses in those theorems.
 
 \begin{proposition}
@@ -211,7 +213,7 @@ To place all these examples in range, apply the substitution $f:(0,1)\mapsto(01,
 We obtain $S=12n+2$, $K=7n+1$ for $f(w_n)$. Indeed $0$ maps to two letters with one odd departure and $011$ to twelve letters with seven. The inequalities follow from $3^7<2^{12}$ and $2K>S$. These are examples of words, without any assertion of realizability by integer cycles.
 
 The examples separating $\mathcal R$ and $\mathcal U$ concern membership in these classes. Other exclusion criteria may still apply. For instance,
-\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L317-L325}{Vaidman's Corollary 3.2}
+Vaidman's Corollary~3.2 in~\cite{vaidman}
 also treats $\Delta\ne0$ when $S>6.54(s_X+s_Y)+4.13$, under its stated hypotheses. In the return argument, \eqref{eq:cost} controls the combined contribution of the differences $b-a$ over all levels.
 
 The first coding step may already fail for both letters. For example, $11101100$ gives counts $\{0,1,2\}$ at one and $\{0,2,3\}$ at zero. Its periodic point is $251/13$. The theorem leaves open whether such terminal patterns can occur on a nontrivial integer cycle.
@@ -225,5 +227,23 @@ The determinant argument and finite test follow the Principia Math Project's
 See also the \href{\tensorsource/notes/return-incidence.md}{return-incidence note},
 the \href{\tensorsource/checks/atgd_return_incidence.py}{integer calculation}
 and the \noteref{c9c7aca152}{independent check of the odd starts}.
-The cutoff in Section~4 uses \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{J.\ C.\ Lagarias, \emph{Ternary expansions of powers of 2}, Lemma 2.2}. The \noteref{da910441b8}{Lean formalization} of the \noteref{2c042a003c}{earlier argument} assumes a bound of Matveev. Sections~6 and~7 build on the project's \noteref{8bdc1cd30e}{comparison with two-block exclusions}.
+The \noteref{da910441b8}{Lean formalization} of the \noteref{2c042a003c}{earlier argument} assumes a bound of Matveev. Sections~6 and~7 build on the project's \noteref{8bdc1cd30e}{comparison with two-block exclusions}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{hercher2023}
+C. Hercher, \href{https://arxiv.org/abs/2201.00406v3}{There are no Collatz $m$-cycles with $m\le91$}, \emph{J. Integer Seq.} \textbf{26} (2023), Article 23.3.5.
+
+\bibitem{lagarias2009}
+J. C. Lagarias, \href{https://doi.org/10.1112/jlms/jdn080}{Ternary expansions of powers of $2$}, \emph{J. Lond. Math. Soc.} (2) \textbf{79} (2009), 562--588. \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lemma~2.2 in arXiv:math/0512006v4}.
+
+\bibitem{pusalkar}
+S. Pusalkar, \href{https://github.com/samarthpusalkar/collatz-effort/blob/d133e424541cc6614c76ef3702eb00ee094b610b/docs/18-stern-brocot-renormalization.md}{Stern--Brocot renormalization}, \emph{collatz-effort}, revision \texttt{d133e424541c}, Theorem~18.1.
+
+\bibitem{simons2005}
+J. Simons and B. de Weger, \href{https://doi.org/10.4064/aa117-1-3}{Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem}, \emph{Acta Arith.} \textbf{117} (2005), 51--70.
+
+\bibitem{vaidman}
+Vaidman, \emph{Two-block-collatz-lean}, revision \texttt{f1a75622b1dc}. \href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L144-L152}{Theorem~3.1}, \href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L317-L325}{Corollary~3.2}, \href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L190-L204}{Theorem~4.2} and \href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/Integrality.lean\#L159-L169}{Proposition~5.2}.
+\end{thebibliography}
 \end{document}

@@ -34,7 +34,9 @@ $\liminf_{n\to\infty} X_n/|\B_n|=0$. When the assertion holds the ratio tends to
 \end{array}
 \]
 \end{theorem}
-To detect failure of any assertion in the table, it suffices to count bridges that place a single fixed $y$. We first estimate how long a typical bridge stays near height zero.
+Krasikov and Lagarias~\cite{krasikov2003} count positive integer predecessors of a fixed target up to a given size. Here the starting values are rational, the denominator before reduction is $3^n$, and the count is restricted by the multiplier of every prefix.
+
+To detect failure of any assertion in the table, it suffices to count bridges that place a single fixed $y$. We first estimate how long a typical bridge stays near height zero. For a general ballot estimate for centered walks, see Addario-Berry and Reed~\cite[Theorem~1]{addario2008}. We give the estimate for our two increments together with the exponential moment needed below.
 \section{An exponential moment for boundary visits}
 Let $a=1/\gamma$ and $\theta=-a\lgx a-(1-a)\lgx(1-a)$. Constants in $\ll$ and $\asymp$ are absolute.
 
@@ -125,4 +127,13 @@ If an assertion fails, an odd point on an escaping orbit or the minimum of an ad
 
 \sources
 The proof builds on the \href{https://github.com/PrincipiaMathOrg/collatz-tensors/blob/fe835d0a0d8822e7fd70ec74d913f4715c90dd3d/papers/09-inverse-histories.pdf\#page=41}{positive bridges argument in \emph{Inverse histories}, pp.\ 41--45}, with a short proof of reciprocal summability. See \noteref{75b829abce}{Anton Shakov's note} for the rank interpretation. The argument leaves open whether any of the three normalized counts tends to zero.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{addario2008}
+L. Addario-Berry and B. A. Reed, \href{https://arxiv.org/abs/0802.2491v2}{Ballot theorems for random walks with finite variance}, arXiv:0802.2491v2 (2008).
+
+\bibitem{krasikov2003}
+I. Krasikov and J. C. Lagarias, \href{https://doi.org/10.4064/aa109-3-4}{Bounds for the $3x+1$ problem using difference inequalities}, \emph{Acta Arith.} \textbf{109} (2003), 237--258.
+\end{thebibliography}
 \end{document}

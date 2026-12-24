@@ -19,6 +19,8 @@ For an internal label the following are equivalent.
 \item $C_0=C_1$.
 \end{enumerate}
 \end{theorem}
+Monks~\cite[Theorem~1.1]{monks2006} showed that every positive orbit meets the orbit of some member of any prescribed infinite arithmetic progression. Thus a globally invariant label is determined by its restriction to one progression. Here invariance is required only on a finite interval, and the hypothesis is a relation among consecutive shifts.
+
 Only $(1)\Rightarrow(2)$ requires proof. The difficulty is that a linear relation among the columns may involve neither $C_0$ nor $C_1$.
 
 \heading{A reversible recurrence.}
@@ -86,5 +88,17 @@ For $L=3X$, set $f(n)=1$ if the orbit of $n$ leaves $[1,L]$ or reaches $1$, and 
 For $L\ge3X$, let $f(n)$ instead indicate that the orbit stays in $[1,L]$ forever. Now the columns are dependent exactly when every start in $[1,2X]$ stays in $[1,L]$. The existence of such an $L$ for arbitrarily large $X$ is equivalent to boundedness of every positive orbit. Even a finite excursion may require a large $L$. For $X=2^k$, the start $2X-1$ reaches $3^{k+1}-1$ in $k+1$ odd shortcut steps. The theorem gives no general upper bound on $L$.
 
 \sources
-The local argument follows Anton Shakov's \href{https://github.com/antoshashakov/collatz-atg/blob/70692d15b19480cdc57046449151742f099dd73a/rigidity/hankel-windows.md}{Hankel windows} and the accompanying \href{https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/lean/LEDGER.md}{Lean record}. The exact prefix and applications follow \noteref{91f8969536}{Sven Ullrich's refinement} and \noteref{9d64fe6eda}{its independent check}. For comparison, \href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{K.\ M.\ Monks} studies when convergence on an arithmetic progression implies convergence for all positive integers.
+The local argument follows Shakov~\cite{shakov}. Ullrich~\cite{ullrich} identified the exact interval of constancy and the two finite tests. See also the \href{https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/lean/LEDGER.md}{Lean record} and the \noteref{9d64fe6eda}{independent check of the prefix argument}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{monks2006}
+K. M. Monks, \href{https://doi.org/10.1090/S0002-9939-06-08567-4}{The sufficiency of arithmetic progressions for the $3x+1$ conjecture}, \emph{Proc. Amer. Math. Soc.} \textbf{134} (2006), 2861--2872.
+
+\bibitem{shakov}
+A. Shakov, \href{https://github.com/antoshashakov/collatz-atg/blob/70692d15b19480cdc57046449151742f099dd73a/rigidity/hankel-windows.md}{Hankel windows}, \emph{collatz-atg}, revision \texttt{70692d15b194}.
+
+\bibitem{ullrich}
+S. Ullrich, \noteref{91f8969536}{Hankel defect iff constancy through $2X$ iff column 0 = column 1. Field-independent rank and sharp finite interpretation}, Principia Math Project, research note n-91f8969536.
+\end{thebibliography}
 \end{document}

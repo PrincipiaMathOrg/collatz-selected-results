@@ -2,7 +2,7 @@
 
 **Collatz research drafts, 23 December 2026** | [Project portfolio](output/pdf/project-portfolio.pdf) | [Who did what](CONTRIBUTIONS.md) | [Source packages](candidates)
 
-The proposed byline is **Principia Math Project**, except in Papers 02 and 04 and their combined version B, which use **Principia Collatz Project Collaboration**. Each manuscript includes a disclosure of AI involvement and cites its mathematical sources. The [contribution record](CONTRIBUTIONS.md) gives the research histories, including links to project notes and discussions. Authorship and submission consent remain under review.
+The proposed byline is **Principia Math Project**, except in Papers 02 and 04 and their combined version B, which use **Principia Collatz Project Collaboration**. Each manuscript discloses AI involvement on the first page. Authorship and submission consent remain under review.
 
 The [submission plan](PORTFOLIO.md) groups ten original sections into eight research drafts, followed by a companion to Matthew Hart's paper and a methods draft based on Mali's controls. Each of A through J has a PDF and a self-contained source ZIP. The [numbered edition](output/pdf/selected-collatz-results.pdf) preserves the earlier numbering. See the [evidence audit](AUDIT.md) and [comparison with Mali's shortlist](reviews/mali-dec23.md) before circulation. These are working drafts. No Hexagon submission has been made.
 
@@ -35,11 +35,15 @@ Numbers identify papers, independently of the [review scores](RANKINGS.md). Each
 | 09 | [Smaller companions for Collatz orbits](output/pdf/09-companions.pdf) | Two substitutions exclude exponent patterns at the smallest start of an unbounded orbit. | [TeX](papers/09-companions.tex) |
 | 10 | [Collatz orbit comparisons for almost all exponents in a progression](output/pdf/10-signed.pdf) | A density-one comparison with smaller starts on each fixed progression of exponents. | [TeX](papers/10-signed.tex) |
 
+## References and contributions
+
+Each paper cites prior results where they enter the argument. The numbered references link to articles, preprints and project notes. Source notes identify the proofs, calculations and formalizations behind the text. The [contribution record](CONTRIBUTIONS.md) gives the research history and links to discussions. Some project sources require access.
+
+The bibliography is part of each TeX file. Combined papers B and F each have one list of references shared by both parts. The [evidence audit](AUDIT.md) records the limits of the source checks.
+
 ## Editorial review
 
 Three Astra reviewers examined the campaign from the perspectives of [full Collatz](reviews/whole.md), [cycles](reviews/cycles.md) and [divergence](reviews/escape.md). The [combined ranking](RANKINGS.md) gives separate 1–10 scores for originality, surprise and usefulness toward each goal. It distinguishes 13 main entries from three analytic candidates needing further review. [Evidence and attribution](EVIDENCE.md) explains the source record, external theorems, exact checks and limits of this assessment.
-
-These are editorial drafts prepared with AI assistance. The source notes and Lean files identify the mathematical contributors. Publication bylines and priority claims are reserved for review with those contributors. No submission to Hexagon is implied.
 
 ## Rebuild and check
 
@@ -54,4 +58,4 @@ python volume.py
 python verify.py
 ```
 
-The history script regenerates only [the contribution record](CONTRIBUTIONS.md). For one numbered manuscript use `python build.py 5`. Each build takes two passes. The verifier checks the PDFs, local links and scores, and executes the small exact calculations printed in Papers 05 and 08. It also checks the two new control examples, the project bylines, AI disclosures, source packages, and links in the contribution record. It does not run Lean. Independent Lean sources are linked in the [evidence record](EVIDENCE.md).
+The history script regenerates only [the contribution record](CONTRIBUTIONS.md). For one numbered manuscript use `python build.py 5`. Each build takes two passes. The verifier checks the PDFs, local links, scores, bylines, AI disclosures, source packages and contribution links. It checks that citations resolve to bibliography entries in each PDF and that shared entries agree across manuscripts. It also runs the finite calculations in Papers 05 and 08 and checks the control examples. It does not run Lean. Independent Lean sources are linked in the [evidence record](EVIDENCE.md).

@@ -16,7 +16,7 @@ A word acts in reading order, so $F_{UV}=F_V\circ F_U$. Write $A$ for the length
  F_W(x)=\frac{3^k x+P}{2^A},\qquad
  P=\sum_{j=0}^{k-1}2^{s_j}3^{k-1-j}.
 \]
-Assume $k>0$ and $\Gamma=3^k/2^A<1$. The unique fixed point is $P/D>0$ for $D=2^A-3^k$. Each rotation has a fixed point with odd denominator dividing $D$. If $W=bV$ and $F_W(x)=x$, then $F_{Vb}$ fixes $F_b(x)$. The inverse branches $2y$ and $(2y-1)/3$ enforce exactly the prescribed parities when $y$ has odd denominator. Thus the fixed points form an orbit with the prescribed parity sequence. See Lagarias~\cite[Theorem~2.1]{rational} for this correspondence.
+Assume $k>0$ and $\Gamma=3^k/2^A<1$. The unique fixed point is $P/D>0$ for $D=2^A-3^k$. Each rotation has a fixed point with odd denominator dividing $D$. If $W=bV$ and $F_W(x)=x$, then $F_{Vb}$ fixes $F_b(x)$. The inverse branches $2y$ and $(2y-1)/3$ enforce exactly the prescribed parities when $y$ has odd denominator. Thus the fixed points form an orbit with the prescribed parity sequence. This is the rational cycle correspondence of Lagarias~\cite[Theorem~2.1]{lagarias1990}. Halbeisen and Hungerb\"uhler~\cite{halbeisen1997} bound the length of a rational cycle in terms of its minimum. Our estimate uses the fixed points of consecutive pieces of the word.
 
 The denominator cannot grow at a step, since the factor two cancels by parity. Hence all cuts have the same reduced denominator
 \[
@@ -86,7 +86,7 @@ Put $h=\log(8/3)/\log(9/8)$ and $J=\lfloor n^2h\rfloor$. Comparing $(9/8)^8$ and
 \]
 Add $(-3,3)$ to the first pair of exponents. On each subsequent disjoint pair independently add $(1,-1)$ or $(-1,1)$. Leave an unpaired last entry unchanged. The original entries differ by at most one, so $a_1$ is now the unique smallest and exceeds $n$. Runs of two ones and runs of a single one distinguish the two types of piece. Their transitions locate all boundaries. The unique shortest piece of the first type fixes the cyclic origin, proving primitivity and distinguishing all choices.
 
-The sum of the $a_i$ remains $J$, so $A=3(J+n^2)<30n^2$ and $\Gamma=(9/8)^J(3/8)^{n^2}\in(8/9,1)$. By Lagarias~\cite[Lemma~2.2(1)]{ternary}, $|\log_3 2-k/A|\ge1/(1200A^{14.3})$. Thus $-\log\Gamma\ge(\log3)/(1200 A^{13.3})$ and $1-\Gamma\ge1/(1+1200A^{14})$, using $e^t\ge1+t$. Now \eqref{family} gives
+The sum of the $a_i$ remains $J$, so $A=3(J+n^2)<30n^2$ and $\Gamma=(9/8)^J(3/8)^{n^2}\in(8/9,1)$. By Lagarias~\cite[Lemma~2.2(1)]{lagarias2009}, $|\log_3 2-k/A|\ge1/(1200A^{14.3})$. Thus $-\log\Gamma\ge(\log3)/(1200 A^{13.3})$ and $1-\Gamma\ge1/(1+1200A^{14})$, using $e^t\ge1+t$. Now \eqref{family} gives
 \[
  q\ge\frac{2^{3n}}{52n(1+1200(30n^2)^{14})}>n.
 \]
@@ -103,10 +103,13 @@ in the Principia Math Project's \emph{Collatz theorem bridges}, revision \texttt
 
 \begin{thebibliography}{9}
 \small
-\bibitem{rational}
-J. C. Lagarias. \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf\#page=3}{The set of rational cycles for the $3x+1$ problem}. \emph{Acta Arithmetica} \textbf{56} (1990), 33--53.
+\bibitem{halbeisen1997}
+L. Halbeisen and N. Hungerb\"uhler, \href{https://doi.org/10.4064/aa-78-3-227-239}{Optimal bounds for the length of rational Collatz cycles}, \emph{Acta Arith.} \textbf{78} (1997), 227--239.
 
-\bibitem{ternary}
-J. C. Lagarias. \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Ternary expansions of powers of $2$}. \emph{Journal of the London Mathematical Society} (2) \textbf{79} (2009), 562--588. \href{https://arxiv.org/abs/math/0512006v4}{arXiv:math/0512006v4}.
+\bibitem{lagarias1990}
+J. C. Lagarias, \href{https://doi.org/10.4064/aa-56-1-33-53}{The set of rational cycles for the $3x+1$ problem}, \emph{Acta Arith.} \textbf{56} (1990), 33--53.
+
+\bibitem{lagarias2009}
+J. C. Lagarias, \href{https://doi.org/10.1112/jlms/jdn080}{Ternary expansions of powers of $2$}, \emph{J. Lond. Math. Soc.} (2) \textbf{79} (2009), 562--588. \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lemma~2.2 in arXiv:math/0512006v4}.
 \end{thebibliography}
 \end{document}

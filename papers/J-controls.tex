@@ -11,6 +11,8 @@ Write $T_d(x)=x/2$ for even integers and $T_d(x)=(3x+d)/2$ for odd integers, wit
 \]
 Following the specified branches formally gives $(3^K x+dN(w))/2^S$ by induction on the letters.
 
+The cycle formula goes back to B\"ohm and Sontacchi~\cite{bohm1978} for integer cycles. Lagarias~\cite[Theorem~2.1]{lagarias1990} gives the rational correspondence. For the loop condition in the $3x+d$ family see Belaga and Mignotte~\cite[Proposition~3.6]{belaga1998}. Clearing the reduced denominator gives the following form of the criterion.
+
 \begin{proposition}
 The least positive odd increment realizing $w$ on a positive integer cycle is
 \[
@@ -50,6 +52,7 @@ Dividing every state by five gives the rational cycle for $T_1$ with the same pa
 
 More generally, rescaling changes inequalities on the minimum and may invalidate congruences on the states. The increment $d_*$ also depends on $w$. To realize all the words with a prescribed increment $d$, one must check $d_*\mid d$ for each word.
 
+\newpage
 \section{A single exceptional transition}
 Let $T=T_1$. Choose $u>2$ whose ordinary orbit reaches one and put
 \[
@@ -70,5 +73,17 @@ Let $g(n)$ indicate that the ordinary orbit avoids $u$, including time zero. For
 Redirecting $20$ to $9$ closes the path $9,14,7,11,17,26,13,20$. Its minimum is $7$. Here the chosen predecessor $9$ exceeds the minimum, which explains the use of the least predecessor in the proposition.
 
 \sources
-For the cycle formula see \href{https://websites.umich.edu/~lagarias/doc/3x\%2B1bib.pdf\#page=10}{C.\ B\"ohm and G.\ Sontacchi, \emph{Atti Accad.\ Naz.\ Lincei} \textbf{64} (1978), 260--264}, as summarized by Lagarias, and \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf\#page=3}{J.\ C.\ Lagarias, \emph{The set of rational cycles for the $3x+1$ problem}, Theorem~2.1}. The project sources are the \noteref{96a32bac93}{floor and transfer test}, \noteref{178f647b57}{one-transition construction} and \href{https://github.com/makmanalp/principia-coordinator/blob/main/docs/CONTROLS.md}{control catalogue}.
+The project sources are the \noteref{96a32bac93}{floor and transfer test}, \noteref{178f647b57}{one-transition construction} and \href{https://github.com/makmanalp/principia-coordinator/blob/main/docs/CONTROLS.md}{control catalogue}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{belaga1998}
+E. G. Belaga and M. Mignotte, \href{https://doi.org/10.1080/10586458.1998.10504364}{Embedding the $3x+1$ conjecture in a $3x+d$ context}, \emph{Experiment. Math.} \textbf{7} (1998), 145--152.
+
+\bibitem{bohm1978}
+C. B\"ohm and G. Sontacchi, \href{https://www.bdim.eu/item?fmt=pdf\&id=RLINA_1978_8_64_3_260_0}{On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise}, \emph{Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur.} (8) \textbf{64} (1978), 260--264.
+
+\bibitem{lagarias1990}
+J. C. Lagarias, \href{https://doi.org/10.4064/aa-56-1-33-53}{The set of rational cycles for the $3x+1$ problem}, \emph{Acta Arith.} \textbf{56} (1990), 33--53.
+\end{thebibliography}
 \end{document}

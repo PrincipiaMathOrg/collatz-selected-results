@@ -21,6 +21,8 @@ For instance, $23$ and $69$ first meet at time five under simultaneous iteration
 \]
 The two trajectories take different branches along the way. The first has three odd steps and the second has two. This difference compensates for the factor of three in their starting values.
 
+In the terminology of Monks~\cite{monks2006}, two orbits merge if they intersect, possibly at different times. We require equality at the same time for an entire residue class. For consecutive starts, Elia and Tucker~\cite{elia2015} study equality of the times to reach $1$ under the map with separate odd and halving steps.
+
 \begin{theorem}\label{thm:main}
 Let $g\ge 0$ be an integer and $c\in\mathbb Z$. Put
 \[
@@ -37,7 +39,7 @@ The construction below satisfies both bounds
 \end{align}
 \end{theorem}
 
-The first estimate is convenient when the initial difference is small and $g=0$. The second improves the coefficient of $g$ for large $g$ while retaining logarithmic dependence on the scaled offset. Conversely, equality on an entire residue class requires $s\ge g$. Indeed, the first $s$ parities on each trajectory are fixed there. If the two odd counts are $a,b$, equality of the slopes in the free parameter gives $3^a=3^{b+g}$.
+The first estimate is convenient when the initial difference is small and $g=0$. The second improves the coefficient of $g$ for large $g$ while retaining logarithmic dependence on the scaled offset. Conversely, equality on an entire residue class requires $s\ge g$. Indeed, the first $s$ parities on each trajectory are fixed there by the parity vector correspondence~\cite[Theorem~B]{lagarias1985}. If the two odd counts are $a,b$, equality of the slopes in the free parameter gives $3^a=3^{b+g}$.
 
 \section{How to choose the bits}
 
@@ -165,7 +167,20 @@ See the \noteref{d29690bc81}{original length bound} and the
 \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/AffineMergerLength.lean\&raw=1}{\texttt{AffineMergerLength.lean}}. The theorem \texttt{bounded\_merger} in
 \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/DeterministicAffineMerger.lean\&raw=1}{\texttt{DeterministicAffineMerger.lean}}
 realizes the integer form of \eqref{eq:old} on an entire residue class.
-Estimate \eqref{eq:new} and the simultaneous corollary follow from the arguments above. Related work on
-\href{https://rstation.ai/problems/collatz/papers/372}{first counted mergers}
-estimates the waiting time for a random binary input.
+Estimate \eqref{eq:new} and the simultaneous corollary follow from the arguments above. For a random binary input, Lean Assurance Lab~\cite{lab372} estimates the time until two members of a family first agree in both value and adjusted odd count.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{elia2015}
+M. Elia and A. Tucker, \href{https://www.sas.rochester.edu/mth/people/faculty/tucker-amanda/assets/pdf/elia_tucker.pdf}{Consecutive integers and the Collatz conjecture}, \emph{Integers} \textbf{15} (2015), Paper A54.
+
+\bibitem{lab372}
+Lean Assurance Lab, \href{https://rstation.ai/problems/collatz/papers/372}{The first counted merger in a family of Collatz trajectories}, rStation, paper 372, version 1 (2026).
+
+\bibitem{lagarias1985}
+J. C. Lagarias, \href{https://doi.org/10.1080/00029890.1985.11971528}{The $3x+1$ problem and its generalizations}, \emph{Amer. Math. Monthly} \textbf{92} (1985), 3--23.
+
+\bibitem{monks2006}
+K. M. Monks, \href{https://doi.org/10.1090/S0002-9939-06-08567-4}{The sufficiency of arithmetic progressions for the $3x+1$ conjecture}, \emph{Proc. Amer. Math. Soc.} \textbf{134} (2006), 2861--2872.
+\end{thebibliography}
 \end{document}

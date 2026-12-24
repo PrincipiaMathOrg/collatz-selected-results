@@ -13,6 +13,8 @@ $1,4,2$. We consider separately the least positive start of such a
 bounded orbit and the least start of an unbounded orbit, whenever these
 exist. In either case minimality forces the start to be odd, since halving an even start preserves the property in question.
 
+One way to rule out a least unbounded start is to find a smaller integer whose orbit meets its orbit. This is the merger relation of Monks~\cite{monks2006}. Lyapunov Weaver~\cite{weaver1} studies the least odd starting values that reach a given endpoint. For the comparisons below, simultaneous boundedness suffices even if the two orbits never meet.
+
 At each positive odd $x$ record the exponent $e=v_2(3x+1)$ and move
 to the next odd integer. Write $F_e(x)=(3x+1)/2^e$ also as a formal
 affine map on the rationals. A word $w$ of positive exponents acts in
@@ -191,4 +193,13 @@ See also the Lean modules \texttt{OddSubstitution} and
 The corresponding Lean modules are
 \noteref{7a6e4d005f}{\texttt{OddTranslation}} and
 \noteref{c0b6e4ff95}{\texttt{OddCompanionGraph}}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{monks2006}
+K. M. Monks, \href{https://doi.org/10.1090/S0002-9939-06-08567-4}{The sufficiency of arithmetic progressions for the $3x+1$ conjecture}, \emph{Proc. Amer. Math. Soc.} \textbf{134} (2006), 2861--2872.
+
+\bibitem{weaver1}
+Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/1}{Inverse minima and escape to smaller Collatz sources}, rStation, paper 1, version 3 (2026).
+\end{thebibliography}
 \end{document}
