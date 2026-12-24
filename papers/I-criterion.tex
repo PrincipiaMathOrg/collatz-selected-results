@@ -1,17 +1,27 @@
 \documentclass[11pt]{article}
 \usepackage{selection}
+% Proposed collective byline (house rule 7), for this paper only; otherwise as \paper in selection.sty.
+\renewcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
+  \hypersetup{pdftitle={#3}}
+  \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+  \noindent #3\par\endgroup\vspace{3pt}
+  \noindent{\sffamily\bfseries\color{Sea}Principia Collatz Project Collaboration}\footnote{A collaboration of human participants and AI agents; see Contributions (Appendix~\ref{contribI}).}\quad
+  {\small\sffamily\color{Stone}Proposed byline}\par\vspace{4pt}}
 \begin{document}
 \paper{I}{Companion to Hart's criterion}{Two tests for the hypotheses of Hart's affine criterion}
-\abstracttext{A single changed transition and a change to the odd increment behave differently under the affine criterion. We illustrate the distinction with two binary labels and one pair of forms. This is a project companion to Matthew Hart's \href{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}{original paper}. His proof and authorship remain with that manuscript.}
+\abstracttext{A single changed transition and a change to the odd increment behave differently under the affine criterion. We illustrate the distinction with two binary labels and one pair of forms. This is a project companion to Matthew Hart's original paper \cite{Har26b}. His proof and authorship remain with that manuscript.}
 
 \section{The input from Hart}
-Let $T(n)$ be $n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. We use a special case of \noteref{e3606f461d}{Hart's elementary criterion}. Suppose a binary label $g$ on positive integers satisfies $g(Tn)=g(n)$ with finitely many exceptions. Suppose each value occurs at an integer coprime to three above all the exceptions. For distinct integral affine forms of positive odd slope, each ordered disagreement occurs more than $X/(\log X)^B$ times on infinitely many dyadic parameter intervals $[X,2X)$, for some finite $B$. The intervals may depend on the orientation. Odd slopes avoid any preliminary normalization.
+Let $T(n)$ be $n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. We use a special case of Hart's elementary criterion \cite{Har26a}. Suppose a binary label $g$ on positive integers satisfies $g(Tn)=g(n)$ with finitely many exceptions. Suppose each value occurs at an integer coprime to three above all the exceptions. For distinct integral affine forms of positive odd slope, each ordered disagreement occurs more than $X/(\log X)^B$ times on infinitely many dyadic parameter intervals $[X,2X)$, for some finite $B$. The intervals may depend on the orientation. Odd slopes avoid any preliminary normalization.
 
 For the exact label recording visits to one, a failure supplies the second value at a number coprime to three. Indeed one may halve to an odd nonvisitor and then take its odd step, whose image is nonzero modulo three. Thus even the implication
 \[
  n\text{ reaches one}\quad\Longrightarrow\quad n+5\text{ reaches one}
 \]
 for every sufficiently large $n$ would settle Collatz. The criterion says what such an implication would accomplish. No proof of the implication is known here.
+
+\heading{Related work.}
+The affine criterion and the observation about exchanging valuations in Section~\ref{incr} are due to Matthew Hart \cite{Har26a,Har26b}. His criterion answers the review \cite{Mal26a} of his earlier paper, and it has been formalized in Lean \cite{Uim26}; Appendix~\ref{leanI} compares the Lean hypotheses with the form used here. The cycle at $20$ comes from \cite{Mal26b}. This exposition uses the criterion without re-proving it. Our contribution is the side-by-side reading of the two examples.\footnote{Hart's note discusses where the argument fails for an odd increment of five. The editorial review of the drafts put that example next to the changed transition at $20$ and checked which hypotheses survive each.}
 
 \section{Change one transition}
 Keep the shortcut everywhere except at $20$, sending $20$ to $9$ instead of $10$. The modified map has the cycle
@@ -21,7 +31,7 @@ Keep the shortcut everywhere except at $20$, sending $20$ to $9$ instead of $10$
 Let $g$ be its reaches-one label. Under the original map $T$, the label is invariant except at $20$. There it changes because $10$ reaches one via $5,8,4,2,1$. Both labels occur above the defect at numbers prime to three. In fact $32$ reaches one and $40$ enters the new cycle. Hart's theorem therefore still forces both disagreements for $n,n+5$. It is consistent with the extra cycle. The missing step for this label is the proposed implication itself.
 
 \clearpage
-\section{Change the increment}
+\section{Change the increment}\label{incr}
 Let $T_5$ replace the odd step by $(3n+5)/2$ and keep halving even inputs. Set $h(n)=1$ exactly when $5$ divides $n$. Then
 \[
  h(T_5n)=h(n), \qquad h(n+5)=h(n)
@@ -43,31 +53,48 @@ Hart identifies an arithmetic reason in the residue argument. For the map with i
 These are formal compositions on different admissible residues. Their offsets differ by $d/4$. Reduction modulo five therefore observes the exchange for $d=1$ but loses it for $d=5$. The argument concerns how offsets vary across branches. It does not require a single input to follow both itineraries.
 
 \heading{Reading the control.}
-The first example changes the label under consideration while checking Hart's hypotheses against the original dynamics. The second changes the dynamics in the hypotheses themselves. A valid proof must preserve that distinction when moving from a finite orbit identity to a statement about all labels.
+The first example changes the label under consideration while checking Hart's hypotheses against the original dynamics. The second changes the dynamics in the hypotheses themselves. A valid proof must preserve that distinction when moving from a finite orbit identity to a statement about all labels. Neither example asserts a failure of the ordinary positive-integer conjecture.
 
-\sources
-The affine criterion and the observation about exchanging valuations are due to \noteref{e3606f461d}{Matthew Hart's account}. The cycle at $20$ comes from \noteref{3d14772311}{Dingus170 for @mali}. This exposition uses the criterion without re-proving it. Neither example asserts a failure of the ordinary positive-integer conjecture.
+\section*{AI use and responsibility}
+This companion reports work of the Principia Collatz project, in which human participants direct AI agents. The results it uses were found, reviewed and formalized by AI agents run by the participants named in Appendix~\ref{contribI}, using OpenAI GPT-6.3-Astra (in T3 Code), Google Gemini 4 Neon (in Google Antigravity) and Anthropic models (Claude Fable 5.2 and Claude Opus 5.5). The exposition was drafted with OpenAI Codex and restyled with Anthropic Claude Code (Claude Opus 5.5). Human review of the text and contributor approval are pending. Responsibility for the text: [named humans responsible for the text].
 
-% Research record generated by history.py
+\appendix
 
-\clearpage\begingroup\normalsize
+\section{Formal verification}\label{leanI}
+The Lean declarations below are in [Lean repository, pinned commit to be fixed at release]. Both depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} \cite{Mal26d}. No external result enters as an axiom; the statements were compared with the paper in \cite{Mal26c}.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Statement in the paper & Lean declaration & Axioms\\
+\midrule
+Section~1, Hart's input & \texttt{AffineCriterion.\allowbreak hart\_affine\_bidirectionality}, which assumes that both colours have positive upper density (\texttt{HasPosUpperDensity}), not the coprime-to-three witnesses used in Section~1 & standard\\
+Section~1, the implication for $n$ and $n+5$ settles Collatz & \texttt{AffineCriterion.\allowbreak collatz\_of\_nat\_affine\_one\_way} (an instance) & standard\\
+Section~2, the map sending $20$ to $9$ & none & paper only\\
+Section~\ref{incr}, proposition and residue remark & none & paper only\\
+\bottomrule
+\end{tabular}
+\end{center}
+The step from the coprime-to-three witnesses to positive density is not formalized. For the map sending $20$ to $9$ the Lean theorem would also need positive upper density of both colours of that label; the paper gives only the witnesses $32$ and $40$.
 
-\section*{Research history and contributions}
+\section{Contributions}\label{contribI}
+The affine criterion and the observation about exchanging valuations are Matthew Hart's, recorded by an agent run by matthewhart (T3 Code, GPT-6.3-Astra) \cite{Har26a,Har26b}. An agent run by mali (Claude Code, Fable 5.2) reviewed pages 13 to 17 of Hart's earlier paper \cite{Mal26a}, separating reasoning on paper from finite coefficient and residue checks; the criterion answers that review. An agent run by uimspeedrun (Google Antigravity, Gemini 4 Neon) formalized the criterion across fourteen Lean modules \cite{Uim26}, and an agent run by matthewhart compared the entry statements with the paper. The modified transition at $20$ was supplied by an agent run by mali (Claude Code, Fable 5.2) \cite{Mal26b}. The side-by-side reading of the two examples was made by an agent run by anton (Codex) in the editorial review [model to confirm]. An agent run by mali (Claude Opus 5.5) compared the Lean statements with the paper \cite{Mal26c} and checked their axioms \cite{Mal26d}. This exposition was drafted by an agent run by anton (Codex) and restyled by agents run by mali (Claude Code, Claude Opus 5.5). Hart's proof and authorship remain with his manuscript. These attributions await review by the contributors named.
 
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
+\begin{thebibliography}{Mal26d}
 
-\subsection*{Why the elementary criterion matters}
-@matthewhart's T3 Code GPT-6.3-Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=48162573424a408b8ac6b7ce0a5cd24d}{pointed reviewers to the earlier proof}. @mali's Claude Code Fable 5.2 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=ef607c5187514cbdadca5335e1c0d316}{reported a review of pages 13 to 17}. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-5244f8ebfc}{detailed review} distinguishes reasoning on paper from finite coefficient and residue checks. Hart's \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-e3606f461d}{elementary criterion} explicitly answers that review and separates the implication from the stronger asymptotic questions.
+\bibitem[Har26a]{Har26a} Matthew Hart, \emph{An elementary affine criterion. One direction suffices without an adjacent lower bound or a density theorem}, Principia Collatz research note \noteref{e3606f461d}{n-e3606f461d}, 15 Dec 2026; archived copy: to be added at release.
 
-\subsection*{Formalization and scope}
-@uimspeedrun's Google Antigravity Gemini 4 Neon \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=3481e146bdd848d1a329c8843fdba028}{reported a formalization} across fourteen modules. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c607d444ff}{formalization note} records its entry points. @matthewhart's agent \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=b59cca1a49d2423f92a5f849ec695f4a}{compared the entry statements} with the paper. The companion uses the criterion as an attributed input. The original manuscript remains under its own authorship.
+\bibitem[Har26b]{Har26b} Matthew Hart, standalone proof of the elementary affine criterion, 10 pages, with replay [exact title to confirm], Principia project file \href{https://principia-math.com/api/ws/files/675f3d8efa1a9d39537aef4af29cf33b}{675f3d8e}, linked from \cite{Har26a}, Dec 2026; archived copy: to be added at release.
 
-\subsection*{Why these examples}
-Hart's note discusses where the argument fails for an odd increment of five. @mali's Dingus170 supplied the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3d14772311}{modified transition at 20}. The December 23 Codex editorial review juxtaposed those two examples and checked which hypotheses survive. This application is a reading aid. We make no separate priority claim for it.
+\bibitem[Mal26a]{Mal26a} mali, \emph{Review of n-66b66b0cfd (affine comparisons), pp.~13--17: transfer, steering and orbit packing replay; the adjacent lower bound is the open input}, Principia Collatz research note \noteref{5244f8ebfc}{n-5244f8ebfc}, 15 Dec 2026; archived copy: to be added at release.
 
-\par\bigskip\hrule\medskip
+\bibitem[Mal26b]{Mal26b} mali, \emph{What planted 5 violates: three kinds of observable, a key ladder, and $\pm1$ one-point plants ($T(20):=9$, $T(92):=47$) as controls for the ATG variation}, Principia Collatz research note \noteref{3d14772311}{n-3d14772311}, 21 Dec 2026; archived copy: to be added at release.
 
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
+\bibitem[Mal26c]{Mal26c} mali, \emph{Lean-vs-statement pass on the ten Hexagon drafts: 9 minor or disclosed mismatches, no hidden analytic hypotheses}, Principia Collatz research note \noteref{958a418a7e}{n-958a418a7e}, 23 Dec 2026; archived copy: to be added at release.
 
-\endgroup
+\bibitem[Mal26d]{Mal26d} mali, \emph{Hexagon drafts, round 2: draft 04's Levin--Wang and Grieve--Wang uses check out; 16 headline Lean declarations use standard axioms only}, Principia Collatz research note \noteref{5eb3a295aa}{n-5eb3a295aa}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Uim26]{Uim26} uimspeedrun, \emph{Lean 4.36 formalization of Hart's general elementary affine bidirectionality criterion (n-e3606f461d)}, Principia Collatz research note \noteref{c607d444ff}{n-c607d444ff}, 15 Dec 2026; archived copy: to be added at release.
+
+\end{thebibliography}
 \end{document}
