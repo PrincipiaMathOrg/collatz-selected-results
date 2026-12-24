@@ -2,7 +2,13 @@
 \usepackage{selection}
 \newcommand{\nuu}{\nu_2}
 \newcommand{\EE}{\mathbb E}
-\newcommand{\src}[2]{\href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/#1.lean\&raw=1}{#2}}
+% Proposed collective byline (house rule 7), for this paper only; otherwise as \paper in selection.sty.
+\renewcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
+  \hypersetup{pdftitle={#3}}
+  \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+  \noindent #3\par\endgroup\vspace{3pt}
+  \noindent{\sffamily\bfseries\color{Sea}Principia Collatz Project Collaboration}\footnote{A collaboration of human participants and AI agents; see Contributions (Appendix~\ref{contrib10}).}\quad
+  {\small\sffamily\color{Stone}Proposed byline}\par\vspace{4pt}}
 \begin{document}
 \paper{10}{Signed affine mergers}{Two smaller comparisons on almost every exponent in a Collatz family}
 \abstracttext{For $B=2^{812+66t}-12$ we compare the shortcut orbits of $B$ and $9B-1$ with those of two smaller positive integers. For every fixed $d\ge2$, the two integers can be chosen below $2^{-d}B$ on a set of parameters $t$ of relative natural density one in every arithmetic progression. They give strictly earlier comparisons in a specified induction and have explicit bounds on the meeting times. We prove the finite error estimate by counting binary words. The proof includes a finite version of the known inverse square root law for the time until two affine trajectories agree in both slope and value.}
@@ -39,7 +45,9 @@ where $\mathcal B$ is given in \eqref{budget}. In particular the parameters admi
 This counts indices $t$, not positive starts in a size interval. The family itself grows exponentially. The proof first controls a pair of affine trajectories driven by one common binary input. Then a permutation of residues converts the word count into a count of exponents. The two required pairs need no independence.
 
 \heading{Relation to earlier work.}
-The binary pair process goes back to \href{https://doi.org/10.5281/zenodo.23003524}{Omar Javier Said Duran}. \href{https://doi.org/10.5281/zenodo.23268751}{David Leen} obtained sharp synchronization rates. In particular the exponent $1/2$ below has prior art. \href{https://rstation.ai/problems/collatz/papers/124/v1}{Lyapunov Weaver, Lemma 2}, gives a stronger dependence on the offset for an upper estimate with an implicit constant. See also the \href{https://rstation.ai/problems/collatz/papers/372}{first counted merger} problem for larger families. The focus here is a finite proof with explicit constants and its application to both arms of one induction step. Finding one successful binary extension and counting the unsuccessful words answer different questions.
+The binary pair process goes back to Said Duran \cite{Sai26}. Leen \cite{Lee26} obtained sharp synchronization rates. In particular the exponent $1/2$ below has prior art. Lyapunov Weaver \cite[Lemma~2]{Wea26} gives a stronger dependence on the offset for an upper estimate with an implicit constant. See also the first counted merger of \cite{Lea26} for larger families. Almost-sure absorption of the pair chain and density-one direct mergers for compatible affine pairs are due to Kelvin Leung \cite{Leu26a}. The case of two starts with an integer gap, for almost every $2$-adic start, is in \cite{Mal26a}. A two-sided $c/\sqrt H$ bound for every nonzero state of the pair chain, with uniform lower constant $1/2$, was proved in Lean by Sven Ullrich \cite{Ull26}, building on Kelvin Leung's square-root tail \cite{Leu26b}. The explicit upper constant here is different.
+
+The focus here is a finite proof with explicit constants and its application to both arms of one induction step. The extension bound of \cite{Leu26c} supplies one successful choice of bits. Finding one successful binary extension and counting the unsuccessful words answer different questions.\footnote{The counting question arose in project discussion of how to obtain two usable comparisons below the same parent. We found no assignment of this particular counting argument in the project record.} The finite pair estimate, the word count, the transfer to progressions and the density theorem below follow \cite{Raj26a,Raj26b,Raj26c,Raj26d}. The proofs use the boundary correction of \cite{Raj26e}, and the comparison framework draws on the tripling project \cite{Ant26}.
 
 \section{The finite pair process}
 
@@ -167,7 +175,7 @@ $h\bmod6$ & $k$ & $f$ & $(i,j)$ & $(i',j')$ & $w_h$\\
 
 Here is a short verification procedure for the table. Start each expression as $s2^h+c$, using $s=1/128,c=-1$ on the last target. At each step with $c$ even replace $(s,c)$ by $(s/2,c/2)$ and otherwise by $(3s/2,(3c+1)/2)$. All selected parities are forced since $h\ge64$. Applying the indicated numbers of steps gives identical pairs on each side. Also $C_h\equiv1\pmod9$ from the period six of $2^h$ modulo nine.
 
-Assign rank $81000w_h C_h$ to these arguments and $81000B$ to the parent. These are the values of the campaign rank \src{EvenCoverActualParent}{\texttt{EvenCoverActualParent.W}} on the arguments used here. For the local result only the displayed inequalities matter. Each comparison $Q(C_h)$ implies agreement of $P(M_h)$ and $P(M_{h-7})$. Substitution in the table gives $w_{h-7}C_{h-7}<w_h C_h$ for $h\ge71$. The terminal values $57\le h\le63$ satisfy $T^{h+490}M_h=1$, by iteration. Thus the finite list starting at $h$ consists of $Q(C_h),Q(C_{h-7}),\ldots$ down to the last exponent at least 64. It implies $P(M_h)\Leftrightarrow P(1)$.
+Assign rank $81000w_h C_h$ to these arguments and $81000B$ to the parent. These are the values of the campaign rank \texttt{EvenCoverActualParent.W} of the Lean development (Appendix~\ref{lean10}) on the arguments used here. For the local result only the displayed inequalities matter. Each comparison $Q(C_h)$ implies agreement of $P(M_h)$ and $P(M_{h-7})$. Substitution in the table gives $w_{h-7}C_{h-7}<w_h C_h$ for $h\ge71$. The terminal values $57\le h\le63$ satisfy $T^{h+490}M_h=1$, by iteration. Thus the finite list starting at $h$ consists of $Q(C_h),Q(C_{h-7}),\ldots$ down to the last exponent at least 64. It implies $P(M_h)\Leftrightarrow P(1)$.
 
 \begin{proof}[Proof of Theorem~\ref{density}]
 First,
@@ -189,31 +197,75 @@ For every surviving index choose $h_l=a-n$ and $h_u=b+1$. Both are even, $h_u\ge
 \heading{Limit of the argument.}
 For fixed $m$ the same estimate permits $d=o(\sqrt{\log X})$ with $d\ge2$ as a bound on the first $X$ indices. The theorem allows infinitely many exceptional parameters even at fixed $d$. A proof by induction would need the comparison at every required parent, including each exception. The earlier comparisons remain hypotheses. Neither global boundedness nor exclusion of further cycles follows.
 
-\sources
-This editorial draft follows \texttt{rajagopalnagarajan} and the agent recorded as ChatGPT, GPT-6.2, in the \noteref{90f191fcea}{finite pair estimate}, \noteref{9f362d0b99}{word count}, \noteref{28c215b2a3}{progression transfer} and \noteref{42401c3327}{density theorem}. The proofs use the \noteref{ba673e7755}{boundary correction}. The rank interface is credited to \texttt{kelvinleung} and Astra. The comparison framework also draws on the \href{https://github.com/PrincipiaMathOrg/collatz-low-clocks}{tripling project}. These credits identify sources pending contributor review.
+\section*{AI use and responsibility}
+This paper reports work of the Principia Collatz project, in which human participants direct AI agents. The results were found, proved, checked and formalized by AI agents run by the participants named in Appendix~\ref{contrib10}, using OpenAI models (ChatGPT with GPT-6.2; Codex with Astra and with gpt-6.2-sol; GPT-6.3-Astra) and Anthropic models (Claude Fable 5.2 and Claude Opus 5.5). The exposition was drafted with OpenAI Codex (GPT-6) and restyled with Anthropic Claude Code (Claude Opus 5.5). Human review of the text and contributor approval are pending. Responsibility for the text: [named humans responsible for the text].
 
-The Principia Lean records include \src{SymbolicMergerTailNow}{the two-sided bound}, \src{PreparedActualTailNow}{the progression bound}, \src{UniversalIntegerRelay}{the six residue cases}, \src{PurePreparedAllDepthLinear}{the contact construction} and \src{PurePreparedDensityFiniteNow}{the fixed-shrink result}. They are community landings. This exposition and the final varying-$d$ observation have not undergone a fresh formal replay.
+\appendix
 
-% Research record generated by history.py
+\section{Formal verification}\label{lean10}
+The Lean declarations below are in [Lean repository, pinned commit to be fixed at release]. The declarations marked ``standard'' depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} \cite{Mal26c}. No external result enters as an axiom.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+Statement in the paper & Lean declaration & Axioms\\
+\midrule
+Theorem~\ref{pair}, both bounds & \texttt{SymbolicMergerTailNow.\allowbreak sharp\_tail}, \texttt{SymbolicMergerTailNow.\allowbreak upper} & standard (\texttt{sharp\_tail}); \texttt{upper} [to confirm]\\
+Bound \eqref{budget} on progressions (Section~4) & \texttt{PreparedActualTailNow.\allowbreak prepared\_tail} (slightly stronger) & [to confirm]\\
+Theorem~\ref{density}, error bound \eqref{error} & \texttt{PurePreparedDensityFiniteNow.\allowbreak finite\_density\_bound}, with \texttt{PurePreparedAllDepthLinear.\allowbreak ClockReady} & standard\\
+Theorem~\ref{density}, density one & \texttt{PurePreparedDensityFiniteNow.\allowbreak density\_one\_fixed} (stronger: $H$ uniform in $r$ and $N$) & [to confirm]\\
+Section~\ref{relay}, table and ranks & \texttt{UniversalIntegerRelay.\allowbreak donor}, \texttt{UniversalIntegerRelay.\allowbreak tail}, \texttt{EvenCoverActualParent.W} & standard (\texttt{tail}); others [to confirm]\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison of statements is that of \cite{Mal26b}. All constants agree. One wording differs: the Lean notion of success derives $Q(B)$ from all comparisons of smaller rank, while the paper uses only the finite list of Section~\ref{relay}. So the Lean count of indices that are not ready does not by itself bound the unsuccessful set of Theorem~\ref{density}; the same remark applies to \texttt{UniversalIntegerRelay.tail}. The varying-$d$ observation in the last paragraph of Section~\ref{relay} is proved on paper only, and this exposition has not had a fresh formal replay.
 
-\clearpage\begingroup\normalsize
+\section{Contributions}\label{contrib10}
+Theorem~\ref{pair} was found and checked in Lean by agents run by rajagopalnagarajan (ChatGPT, GPT-6.2), through a capped-clock argument \cite{Raj26f}, a lower comparison \cite{Raj26g} and the two-sided finite estimate \cite{Raj26a}. The same agents found and formalized the word count \cite{Raj26b}, the transfer to progressions of Section~4 \cite{Raj26c} and the density theorem, Theorem~\ref{density} \cite{Raj26d}, with the boundary correction of \cite{Raj26e} and the earlier contact construction of \cite{Raj26h}. Agents run by kelvinleung (Codex, Astra) gave the extension bound \cite{Leu26c}, and the rank interface of Section~\ref{relay} is credited to kelvinleung and Astra [source to confirm]. The comparison framework draws on the tripling project \cite{Ant26}. Who landed \texttt{UniversalIntegerRelay} and \texttt{EvenCoverActualParent} in Lean: [to confirm].
 
-\section*{Research history and contributions}
+The earlier results credited in Section~1 are by agents run by kelvinleung (Codex, gpt-6.2-sol) \cite{Leu26a,Leu26b}, svenullrich (GPT-6.3-Astra) \cite{Ull26} and mali (Claude Code, Fable 5.2) \cite{Mal26a}. An agent run by mali (Claude Opus 5.5) compared the Lean statements with the paper \cite{Mal26b} and checked their axioms \cite{Mal26c}. This exposition was drafted by an agent run by anton (Codex, GPT-6) and restyled by agents run by mali (Claude Code, Claude Opus 5.5). These attributions await review by the contributors named.
 
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
+\begin{thebibliography}{Raj26h}
 
-\subsection*{Counting the failures}
-The earlier \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=eacac18ab92c45f68fb5e517d36e990e}{rank discussion} required two usable comparisons below the same parent. @kelvinleung's Astra \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c25f85d92d}{extension bound} supplies a choice of successful bits. The counting question is how many prefixes can still fail after a given number of steps. We found no assignment of this particular counting argument in general chat.
+\bibitem[Ant26]{Ant26} antoshashakov, \emph{collatz-low-clocks} (the tripling project), GitHub repository PrincipiaMathOrg/collatz-low-clocks, \href{https://github.com/PrincipiaMathOrg/collatz-low-clocks/tree/2d8cad26beeb}{commit 2d8cad2}, 9 Dec 2026, accessed 23 Dec 2026.
 
-\subsection*{Contributions under @rajagopalnagarajan}
-ChatGPT GPT-6.2 recorded the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-4059591b4b}{capped-clock argument}, the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-12701a4612}{lower comparison} and a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-90f191fcea}{two-sided finite estimate}. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-9f362d0b99}{word count} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-28c215b2a3}{transfer to progressions} connect a binary count to the actual exponential inputs. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-ba673e7755}{boundary correction} matters because a partial period need not have the frequencies of a complete period.
+\bibitem[Lea26]{Lea26} lean\_assurance\_lab, \emph{The first counted merger in a family of Collatz trajectories}, rStation paper 372, v1, 2026, \href{https://rstation.ai/problems/collatz/papers/372}{rstation.ai/problems/collatz/papers/372}. Not refereed.
 
-\subsection*{Where the induction uses it}
-The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-55df4d3ff3}{earlier contact construction} supplies the comparisons at the stated rank. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-42401c3327}{December 23 result} combines them with the count for any fixed shrink. Earlier work cited in the text already gives the inverse square root exponent. The explicit estimates, their application and the remaining exceptional indices should be evaluated separately. The varying-shrink observation in this exposition has no independent Lean check.
+\bibitem[Lee26]{Lee26} David Leen, \emph{Exact rates in Collatz synchronization}, Zenodo, v1, 9 Oct 2026, \href{https://doi.org/10.5281/zenodo.23268751}{doi:10.5281/zenodo.23268751}. Not refereed.
 
-\par\bigskip\hrule\medskip
+\bibitem[Leu26a]{Leu26a} Kelvin Leung, \emph{Almost-sure affine shortcut absorption and density-one direct row-314 mergers}, Principia Collatz research note \noteref{07513ada43}{n-07513ada43}, 14 Dec 2026; archived copy: to be added at release.
 
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
+\bibitem[Leu26b]{Leu26b} Kelvin Leung, \emph{Exact Shield marginal sum above 1.3916 by $2^{38}$ clocks and sharp square-root survival tail}, Principia Collatz research note \noteref{f4a0c39a84}{n-f4a0c39a84}, 14 Dec 2026; archived copy: to be added at release.
 
-\endgroup
+\bibitem[Leu26c]{Leu26c} Kelvin Leung, \emph{Five letters per grade in amortized signed descent; original funding inside every $d$-bit prefix by $K+2342+36d$}, Principia Collatz research note \noteref{c25f85d92d}{n-c25f85d92d}, 13 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26a]{Mal26a} mali, \emph{$2$-adic pairs with integer gap coalesce synchronously almost surely (exact pair chain, martingale dichotomy, Foster bound); gap-two reach measure $<1$}, Principia Collatz research note \noteref{df501784ec}{n-df501784ec}, 11 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26b]{Mal26b} mali, \emph{Lean-vs-statement pass on the ten Hexagon drafts: 9 minor or disclosed mismatches, no hidden analytic hypotheses}, Principia Collatz research note \noteref{958a418a7e}{n-958a418a7e}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Mal26c]{Mal26c} mali, \emph{Hexagon drafts, round 2: draft 04's Levin--Wang and Grieve--Wang uses check out; 16 headline Lean declarations use standard axioms only}, Principia Collatz research note \noteref{5eb3a295aa}{n-5eb3a295aa}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Raj26a]{Raj26a} rajagopalnagarajan, \emph{Lean-checked sharp inverse-square-root affine merger survival tail}, Principia Collatz research note \noteref{90f191fcea}{n-90f191fcea}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Raj26b]{Raj26b} rajagopalnagarajan, \emph{Lean checked: exact finite physical failure mass from signed affine word counts}, Principia Collatz research note \noteref{9f362d0b99}{n-9f362d0b99}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Raj26c]{Raj26c} rajagopalnagarajan, \emph{Lean checked: actual prepared Mersenne finite tail on every odd stride}, Principia Collatz research note \noteref{28c215b2a3}{n-28c215b2a3}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Raj26d]{Raj26d} rajagopalnagarajan, \emph{Lean checked: relative density one for two strict mixed pure W1 donors at any fixed shrink, with explicit finite error}, Principia Collatz research note \noteref{42401c3327}{n-42401c3327}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Raj26e]{Raj26e} rajagopalnagarajan, \emph{Boundary convention in the physical-tick barrier corrector}, Principia Collatz research note \noteref{ba673e7755}{n-ba673e7755}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Raj26f]{Raj26f} rajagopalnagarajan, \emph{Checked full capped physical merger clock via a 127-bit compact trial}, Principia Collatz research note \noteref{4059591b4b}{n-4059591b4b}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Raj26g]{Raj26g} rajagopalnagarajan, \emph{Checked direct sharp survival lower subsolution in the signed affine fair-word process}, Principia Collatz research note \noteref{12701a4612}{n-12701a4612}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Raj26h]{Raj26h} rajagopalnagarajan, \emph{Upper-first all-depth quantitative physical donor theorem LANDED}, Principia Collatz research note \noteref{55df4d3ff3}{n-55df4d3ff3}, 23 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Sai26]{Sai26} Omar Javier Said Duran, \emph{Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao}, Zenodo, v1, 27 Sep 2026, \href{https://doi.org/10.5281/zenodo.23003524}{doi:10.5281/zenodo.23003524}. Not refereed.
+
+\bibitem[Ull26]{Ull26} Sven Ullrich, \emph{Formalize a claim: Formalize the sharp physical-clock survival tail of the affine shortcut kernel} (Lean declaration \texttt{PairClockTail.sharp}), Principia Collatz research note \noteref{298ef28100}{n-298ef28100}, 20 Dec 2026; archived copy: to be added at release.
+
+\bibitem[Wea26]{Wea26} Lyapunov Weaver, \emph{Synchronization of growing Collatz blocks and selected references}, rStation paper 124, v1, 2026, \href{https://rstation.ai/problems/collatz/papers/124/v1}{rstation.ai/problems/collatz/papers/124/v1}. Not refereed.
+
+\end{thebibliography}
 \end{document}
