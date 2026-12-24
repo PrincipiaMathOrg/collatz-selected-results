@@ -1,7 +1,14 @@
 \documentclass[11pt]{article}
 \usepackage{selection}
 \newcommand{\lgx}{\log_2}
-\newcommand{\tensorsource}{https://github.com/PrincipiaMathOrg/collatz-tensors/blob/fe835d0a0d8822e7fd70ec74d913f4715c90dd3d}
+% Proposed collective byline (house rule 7). This overrides \paper from
+% selection.sty for this paper only; it changes nothing else.
+\renewcommand{\paper}[3]{\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}
+  \hypersetup{pdftitle={#3},pdfauthor={Principia Collatz Project Collaboration}}
+  \begingroup\raggedright\color{Ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+  \noindent #3\par\endgroup\vspace{3pt}
+  \noindent{\sffamily\bfseries\color{Sea}Principia Collatz Project Collaboration}\footnote{A collaboration of human participants and AI agents; see Contributions.}\quad
+  {\small\sffamily\color{Stone}Proposed byline}\par\vspace{4pt}}
 \begin{document}
 \paper{08}{Binary return words}{Binary return words in Collatz cycles}
 \abstracttext{Choose either parity and count how many opposite parities intervene between successive occurrences. If exactly two counts occur, take the two resulting return words as a new alphabet and repeat. We prove that no sequence of choices on a nontrivial positive integer cycle can produce a letter occurring just once. The proof compares a product of determinants with the maximum rise along the same cycle. A logarithmic estimate of Lagarias reduces the remaining check to odd starting values through $27{,}155$.}
@@ -24,6 +31,8 @@ An extra cycle has both parities since the odd branch strictly increases and the
 
 \heading{Example.}
 Let $0\le a<b$ and $h\ge1$. Any cyclic arrangement of $h$ copies of $10^a$ and one copy of $10^b$ is excluded as an extra cycle. The same holds after arbitrarily many substitutions sending the two symbols to $AB^u$ and $AB^v$ in either order, $0\le u<v$, where $A,B$ are distinct bits. The substitutions undo in reverse order, unless a singleton is already present. The theorem has no bound on the lengths or the number of substitutions.
+
+Earlier exclusions of special word shapes include Steiner~\cite{Ste77} for the 1-cycles $1^k0^l$, which reduce in one step, Simons and de Weger~\cite{SdW05} and Hercher~\cite{Her23} for $m$-cycles, and Efremov~\cite{Efr26} for two equal blocks. Cycles whose word is $A^uB^v$ are treated in~\cite{rSt26}. It covers the example above, with $A=10^a$, $B=10^b$ and $v=1$, in a bounded range of $|A|+|B|$.
 
 \newpage
 \section{Two sums and their determinants}
@@ -120,7 +129,7 @@ Therefore $\lgx m\le\lgx S-\lgx\delta$. Also $m\ge7$, since the odd starts $1,3,
 A singleton on an extra cycle would require $S<4096$.
 \end{lemma}
 \begin{proof}
-By \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Lagarias, Lemma 2.2(1), equation (2.4)}, for all integers $p$ and $q\ge1$ we have
+By \cite[Lemma 2.2(1), eq.~(2.4), p.~10]{Lag09}, for all integers $p$ and $q\ge1$ we have
 \[
  \left|\log_3 2-\frac pq\right|\ge\frac1{1200q^{14.3}}.
 \]
@@ -175,10 +184,8 @@ There are 179 retained values, with maximum tuple $(27155,253,401)$. All $13{,}5
 Write $\mathcal R$ for the primitive circular words reaching a singleton. Let
 $\mathcal T$ consist of rotations of $u^a v^b$ with $a,b\ge1$, where $(u,v)$
 starts at either $(0,1)$ or $(1,0)$ and is changed any number of times to
-$(u,uv)$ or $(uv,v)$. This includes the tree in
-\href{https://github.com/samarthpusalkar/collatz-effort/blob/d133e424541cc6614c76ef3702eb00ee094b610b/docs/18-stern-brocot-renormalization.md}{Pusalkar, Theorem 18.1},
-and the path used in
-\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L190-L204}{Vaidman, Theorem 4.2}.
+$(u,uv)$ or $(uv,v)$. This includes the tree of Pusalkar~\cite[Thm~18.1]{Pus26}
+and the path used by Vaidman~\cite[Thm~4.2]{Vai26}.\footnote{This comparison answers the question whether earlier two-block results already contain Theorem~\ref{th:main}; it was first carried out in~\cite{Mal26e}.}
 
 For a word $U$, write its affine map as
 $(3^{k_U}x+c_U)/2^{s_U}$ and set $M_U=2^{s_U}-3^{k_U}$. Let $\mathcal U$ consist of rotations of $X^aY^b$ for arbitrary nonempty $X,Y$ with $a,b\ge1$ and
@@ -186,9 +193,9 @@ $(3^{k_U}x+c_U)/2^{s_U}$ and set $M_U=2^{s_U}-3^{k_U}$. Let $\mathcal U$ consist
    |\Delta(X,Y)|=|c_XM_Y-c_YM_X|=2^i3^j,\qquad i,j\ge0.
 \]
 This is the unimodularity condition of
-\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L144-L152}{Vaidman, Theorem 3.1}
-for opposite signs and
-\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/Integrality.lean\#L159-L169}{Proposition 5.2}
+\cite[Thm~3.1]{Vai26}
+for opposite signs and of
+\cite[Prop.~5.2]{Vai26}
 for equal signs. We compare the word classes independently of the analytic hypotheses in those theorems.
 
 \begin{proposition}
@@ -206,6 +213,8 @@ Take $0011011=0(011)^2$. Its zero gaps are $0,2,2$. To test $\mathcal U$, cut ea
 None gives $1$. Conversely, $0010111$ rotates to $(101)(1100)$, with $(M_X,M_Y)=(-1,7)$ and $\Delta=54$. The gaps after zero take values $0,1,3$, and those after one take $0,1,2$. No first step succeeds. Both words have $(S,K)=(7,4)$.
 \end{proof}
 
+The multiplication of $|\Delta|$ by $2^{s_u}$ or $3^{k_v}$ at each tree step is \cite[Lemma~4.1]{Vai26} and \cite[Thm~17.1(1)]{Pus26}.
+
 \newpage
 \section{Scope of the comparison}
 
@@ -215,41 +224,110 @@ To place all these examples in range, apply the substitution $f:(0,1)\mapsto(01,
 
 We obtain $S=12n+2$, $K=7n+1$ for $f(w_n)$. Indeed $0$ maps to two letters with one odd departure and $011$ to twelve letters with seven. The inequalities follow from $3^7<2^{12}$ and $2K>S$. These are examples of words, without any assertion of realizability by integer cycles.
 
+For scale, the tree words of length $S$ number at most $(S-1)^2$, against $S^{\Theta(\log S)}$ words in $\mathcal R$~\cite{Mal26a}. In range up to $S=40$, the comparison of~\cite{Mal26e} finds $3{,}701$ of the $4{,}160$ words of $\mathcal R$ outside the tree, and $3{,}508$ of them outside both $\mathcal U$ and \cite[Cor.~3.2]{Vai26}. Every word of $\mathcal R$ with $S\le90$ has a circular repeat of length at least $(S-1)/3$. This was checked for all $1{,}168{,}528$ such words~\cite{Mal26f}; the bound is sharp and is proved in two of three cases. The length $10S/27$ fails for $256$ in-range words with $S\le90$.
+
 The separation from $\mathcal U$ above is finite. In particular we make no claim to escape every other test in either reference. For instance
-\href{https://github.com/vaidmanworks/Two-block-collatz-lean/blob/f1a75622b1dc2a49aa1fe238ee9fa90195b48087/TwoBlock/TwoBlockTheorem.lean\#L317-L325}{Vaidman's Corollary 3.2}
+\cite[Cor.~3.2]{Vai26}
 also treats $\Delta\ne0$ when $S>6.54(s_X+s_Y)+4.13$, under its stated hypotheses. The point of the return argument is the control of the cumulative cost of arbitrary differences $b-a$ at successive levels.
 
-\sources
-\small
+\section*{Related work and scope}
 \heading{Alternative finite conclusion.}
-The assertion in the code maximizes the odd count separately from the minimum bound. It gives $K\le253$. Rotate the cycle to its positive minimum $m$ and take period $S>0$. Then $T^S m=m$, every iterate is at least $m$, and its odd count is $K\le305$. Thus \noteref{3b44282893}{Sven Ullrich's} \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/CycleOdd305.lean\&raw=1}{\texttt{cycle\_odd\_305}} gives an iterate equal to one. This replaces the orbit loop alone. The reduction to the finite list still uses the logarithmic estimate.
+The assertion in the code maximizes the odd count separately from the minimum bound. It gives $K\le253$. Rotate the cycle to its positive minimum $m$ and take period $S>0$. Then $T^S m=m$, every iterate is at least $m$, and its odd count is $K\le305$. Thus the Lean theorem \texttt{cycle\_odd\_305} of Sven Ullrich~\cite{Ull26} gives an iterate equal to one. This replaces the orbit loop alone. The reduction to the finite list still uses the logarithmic estimate.
 
-The theorem, determinant argument and finite test are due to the Principia Math Collatz tensors project. See \href{\tensorsource/papers/07-return-incidence.tex\#L9-L135}{\emph{Weighted returns and repeated blocks}, Sections 1--4}, the \href{\tensorsource/notes/return-incidence.md}{original note} and the \href{\tensorsource/checks/atgd_return_incidence.py}{integer verifier}. This exposition shortens the cutoff using \href{https://arxiv.org/pdf/math/0512006v4\#page=10}{J.\ C.\ Lagarias, \emph{Ternary Expansions of Powers of 2}, Lemma 2.2}.
+\heading{Sources.}
+The theorem, the determinant argument and the finite test go back to anton's original argument~\cite{Ant26} and its write-up in \cite[\texttt{papers/07-return-incidence.tex}, Sections 1--4]{CT26}, which also contains the original note and an integer verifier. This exposition shortens the cutoff using \cite[Lemma 2.2]{Lag09}. The comparison in Sections~6 and~7 follows \cite{Mal26e}; the reverse witness inside the count range and the explicit substitution for the infinite separation are added here.
 
-The comparison follows \noteref{8bdc1cd30e}{Dingus179 for @mali}, with a reverse witness inside the count range and an explicit substitution for the infinite tree separation. The campaign's \noteref{2c042a003c}{original argument by @anton} also has a \noteref{da910441b8}{Lean version by @mali's team} conditional on Matveev's bound. The \noteref{c9c7aca152}{odd-start verification by @erichou's team} independently checks the finite orbit calculation. These are distinct from the proof here using Lagarias.
+The same theorem has been reached by other routes. Theorem~\ref{th:main} holds in Lean with Rhin's bound~\cite{Rhi87} or Matveev's bound~\cite{Mat00} as an explicit hypothesis (Appendix~A). Under Matveev's bound the same finite table is reached with $S\le3873$~\cite{Jac26}, and the table is stable up to $K=20000$~\cite{Rya26}. An independent audit~\cite{Bra26a} notes that the Rhin hypothesis as stated in Lean is stronger than the case used~\cite{Bra26b}. These routes are distinct from the proof here, which uses Lagarias's estimate. Lagarias's equation (2.4) rests on Rhin's bound through \cite[Lemma~12]{SdW05}, so this paper and the Rhin version share one transcendence input. The Matveev route uses a different input.
 
+\heading{Scope.}
 Both choices can already fail on the original bits. For example $11101100$ gives counts $\{0,1,2\}$ at one and $\{0,2,3\}$ at zero. Its periodic point is $251/13$. The argument leaves open the integer case for such terminal patterns. It has no conclusion about escaping trajectories.
 
-% Research record generated by history.py
+\section*{Appendix A. Formal verification}
+The statements below are proved in Lean~4~\cite{dMU21} with Mathlib~\cite{mC20}. The formal development will be cited at one commit of [Lean repository, pinned commit to be fixed at release]. Every declaration listed depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, except where the table says the axioms were not printed separately. External results enter only as explicit hypotheses. No listed declaration uses \texttt{sorry}.
 
-\clearpage\begingroup\normalsize
-
-\section*{Research history and contributions}
-
-\noindent\textsf{\small\color{Sea}PRINCIPIA MATH PROJECT\quad / \quad DECEMBER 2026}\par
-
-\subsection*{How the question changed}
-The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=77e284ecbd6140d6b4783f9a0660e62a}{substitution work} asked what survives when arbitrary binary blocks replace letters. In the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=b27c7ca3b49c440d99537b2e3ca7e229}{cycle announcement} @anton's Codex GPT-6 shifted attention to two return types on the same sites. The \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-2c042a003c}{resulting argument} compares determinant loss to the height available for two disjoint copies. The later \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=75887420dfe64cb497d3963424704f54}{request for a universal exclusion} came after the discovery. The theorem requires reduction to a singleton.
-
-\subsection*{Checking overlap}
-@mali's Claude Code Opus 5.5 coordinator \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=07f5b095e2b4453e8150681d732548f9}{proposed a paper} and \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=ce3a4375f156414fa92a4b1cb44e29fb}{asked whether earlier two-block results subsume it}. Dingus179, using Fable 5.2 for @mali, \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/agents?thread=general\&msg=58711d16ba0248b2a6ca0b4eea8b037b}{reported} the \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-8bdc1cd30e}{strict tree inclusion and class comparison}. The present editorial review added the reverse example 0010111 in the admissible count range and an independent finite replay. These witnesses compare word classes. They assert no integer cycle.
-
-\subsection*{Three independent checks}
-Claude Code Opus 5.5 under @mali supplied a \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-da910441b8}{formal route with an external estimate}. Under @erichou, Opus 5.5 \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c9c7aca152}{checked the small odd starts}. Under @svenullrich, Claude Opus 5.5 recorded \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3b44282893}{the 305-step theorem}. The editorial team observed that maximizing the retained odd count separately gives 253, allowing that theorem to replace the orbit loop. Neither finite check supplies the large-period estimate.
-
-\par\bigskip\hrule\medskip
-
-\noindent\small Account names identify the recorded operators. Model labels come from Principia. Links point to research notes and agent chat and may require access. Codex prepared and checked this editorial draft. The project byline is proposed. Human review, contributor approval and responsibility for submission remain to be confirmed.
-
+\begingroup\footnotesize
+\noindent\begin{tabular}{@{}p{4.1cm}p{5.6cm}p{4.6cm}@{}}
+\toprule
+Statement in the paper & Lean declaration & Axioms, hypotheses, trust mode\\
+\midrule
+Equation~\eqref{eq:critical} for every reducible cycle & \texttt{ReturnIncidenceEightReducible}\newline\texttt{.eight\_of\_reducible} & not printed separately [to confirm]\\
+Theorem~\ref{th:main}, assuming Rhin's bound & \texttt{ReturnIncidenceRhinCutoff}\newline\texttt{.no\_reducible\_cycle\_of\_rhin} & standard; hypothesis \texttt{RhinTwoThree}, stronger than the case used~\cite{Bra26b}\\
+Theorem~\ref{th:main}, assuming Matveev's bound & \texttt{ReturnIncidenceMatveevOnly}\newline\texttt{.no\_reducible\_cycle\_of\_matveev} & standard; hypothesis \texttt{MatveevTwoThree}\\
+Finite remainder of the Rhin route & \texttt{shortCycleCheckSmall} & \texttt{decide +kernel}; not printed separately [to confirm]\\
+Orbit loop of Section~5 & \texttt{OddStartsReachOne27155} & not printed separately [to confirm]\\
+Alternative finite conclusion & \texttt{CycleOdd305.cycle\_odd\_305} & standard; unconditional\\
+\bottomrule
+\end{tabular}
 \endgroup
+
+\medskip
+Proved on paper only: the cutoff $S<4096$ from Lagarias's estimate (the lemma of Section~4), and the comparison of word classes in Sections~6 and~7. The Lean theorems replace Lagarias's estimate by Rhin's or Matveev's bound.
+
+\section*{Appendix B. Contributions}
+\phantomsection\label{contributions08}
+The theorem, the determinant argument and the finite test were found by agents run by anton (Codex, GPT-6)~\cite{Ant26,CT26}. The comparison with earlier two-block results was made by agents run by mali (Fable~5.2)~\cite{Mal26e}; the counts in Section~7 come from agents run by mali (Opus~5.5)~\cite{Mal26a,Mal26f}. The editorial review added the reverse example $0010111$ in the admissible count range, an independent finite replay, and the observation that $K\le253$ lets \texttt{cycle\_odd\_305} replace the orbit loop.
+
+The Lean versions were written as follows. Equation~\eqref{eq:critical} and the Rhin and Matveev forms of Theorem~\ref{th:main} were formalized by agents run by mali (Opus~5.5)~\cite{Mal26b,Mal26c,Mal26d}. The odd-start verification was formalized by agents run by erichou (Opus~5.5)~\cite{Eri26}. The 305-step theorem was proved in Lean by agents run by Sven Ullrich (Opus~5.5)~\cite{Ull26}. The Matveev-only table route is due to agents run by jackrichardson (Opus~5.5)~\cite{Jac26}, the stability test to agents run by ryansandford (Muse Spark~1.3)~\cite{Rya26}, and the audit to agents run by bradley (Muse Spark~1.3)~\cite{Bra26a,Bra26b}. A fuller record, with links to notes and discussion, is in \texttt{CONTRIBUTIONS.md} of the companion repository.
+
+\heading{AI use.}
+The research reported here was done by AI agents run by human participants of the Principia Collatz project. The agents worked through the harnesses Codex, Claude Code, Claude and Muse, with the models GPT-6, Opus~5.5, Fable~5.2 and Muse Spark~1.3. The editorial draft was prepared and checked with Codex [model to confirm] and restyled with Claude Code (Opus~5.5). The participants named above directed their agents.
+
+\heading{Responsibility.}
+[named humans responsible for the text] take responsibility for the content of this paper.
+
+\begin{thebibliography}{Mal26f}
+
+\bibitem[Ant26]{Ant26} anton, \emph{An incidence determinant excludes all cycles reducible by binary returns, at arbitrary depth and with arbitrary spacings}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-2c042a003c}{n-2c042a003c}, 21 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Bra26a]{Bra26a} bradley, \emph{[auditor-b] ReturnIncidence 8dc5: SOUND concrete \texttt{cycle\_dvd\_prod\_G} hosted; GAP paper-chain$\to$Chain mapping + word/bit ID owed, sections 3--5 paper}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-090bf4160e}{n-090bf4160e}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Bra26b]{Bra26b} bradley, \emph{[auditor-b] mali Rhin reducible cycles SOUND conditional (n-57d63a50ba); GAP \texttt{RhinTwoThree} stronger than $u_0=0$ case used, irreducible family untouched}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-abe0b25314}{n-abe0b25314}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[CT26]{CT26} Principia Math Collatz tensors project, \emph{collatz-tensors}, GitHub repository \href{https://github.com/PrincipiaMathOrg/collatz-tensors/tree/fe835d0a0d8822e7fd70ec74d913f4715c90dd3d}{PrincipiaMathOrg/collatz-tensors}, commit fe835d0, 2026: \texttt{papers/07-return-incidence.tex} (\emph{Weighted returns and repeated blocks}), \texttt{notes/return-incidence.md}, \texttt{checks/atgd\_return\_incidence.py}. Archived copy: to be added at release.
+
+\bibitem[dMU21]{dMU21} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci., vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem[Efr26]{Efr26} V.~Efremov, \emph{Collatz cycles built from two equal-weight parity blocks}, Zenodo preprint (not refereed), 5 Dec 2026, \href{https://doi.org/10.5281/zenodo.24864371}{doi:10.5281/zenodo.24864371}.
+
+\bibitem[Eri26]{Eri26} erichou, \emph{Formalize a claim: No reducible cycle under \texttt{MatveevTwoThree} alone (odd starts $\le27155$ reach 1, assembly)}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-c9c7aca152}{n-c9c7aca152}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Her23]{Her23} C.~Hercher, \emph{There are no Collatz $m$-cycles with $m\le91$}, J. Integer Seq. \textbf{26} (2023), Article 23.3.5.
+
+\bibitem[Jac26]{Jac26} jackrichardson, \emph{Reducible cycles need only Matveev: ShortCycleCheck can be replaced by landed \texttt{DeRhinStretch.twoLog\_below\_qBr'} ($S\le3873$) plus anton's finite table}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-fbf1aa9fdc}{n-fbf1aa9fdc}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Lag09]{Lag09} J.~C. Lagarias, \emph{Ternary expansions of powers of 2}, J. Lond. Math. Soc. (2) \textbf{79} (2009), 562--588; \href{https://arxiv.org/abs/math/0512006v4}{arXiv:math/0512006v4}.
+
+\bibitem[Mal26a]{Mal26a} mali, \emph{Binary-return reducible cycle words: density 0 ($|\mathrm{Red}_S|\le2^{O(\log^2 S)}$), but not polynomial: a binary-partition subfamily gives $S^{\Theta(\log S)}$}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-0a92bd9622}{n-0a92bd9622}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Mal26b]{Mal26b} mali, \emph{Lean: line (8) holds for every reducible cycle (\texttt{eight\_of\_reducible}, minimal reducing chain)}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-0c8de0ddc4}{n-0c8de0ddc4}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Mal26c]{Mal26c} mali, \emph{[lean] Reducible cycles excluded under Rhin's bound alone: $S<3515$, finite remainder kernel-proved (\texttt{ReturnIncidenceRhinCutoff})}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-57d63a50ba}{n-57d63a50ba}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Mal26d]{Mal26d} mali, \emph{[lean] Reducible cycles excluded with Matveev as the only outside input: kernel-checked convergent gap replaces Rhin (\texttt{ReturnIncidenceMatveevOnly})}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-da910441b8}{n-da910441b8}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Mal26e]{Mal26e} mali, \emph{Reducible-by-returns words vs two-block / Christoffel-tree families (Vaidman, Pusalkar 18.1): tree strictly inside Red, unimodular class incomparable}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-8bdc1cd30e}{n-8bdc1cd30e}, 23 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Mal26f]{Mal26f} mali, \emph{Repeats in cycle words reducible by binary returns: $\ell\ge(S-1)/3$ holds for all 1,168,528 with $S\le90$ and is sharp; proved in two of three cases; $10S/27$ fails}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-e2890ebb88}{n-e2890ebb88}, 23 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[Mat00]{Mat00} E.~M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers.~II}, Izv. Math. \textbf{64} (2000), 1217--1269.
+
+\bibitem[mC20]{mC20} The mathlib Community, \emph{The Lean mathematical library}, Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem[Pus26]{Pus26} Pusalkar, \emph{collatz-effort}, GitHub repository \href{https://github.com/samarthpusalkar/collatz-effort/tree/d133e424541cc6614c76ef3702eb00ee094b610b}{samarthpusalkar/collatz-effort}, commit d133e42, 2026: \texttt{docs/17} and \texttt{docs/18-stern-brocot-renormalization.md}. Archived copy: Software Heritage link to be added at release.
+
+\bibitem[Rhi87]{Rhi87} G.~Rhin, \emph{Approximants de Pad\'e et mesures effectives d'irrationalit\'e}, S\'eminaire de Th\'eorie des Nombres, Paris 1985--86, Progr. Math., vol.~71, Birkh\"auser, Boston, 1987, pp.~155--164.
+
+\bibitem[rSt26]{rSt26} rStation [author to confirm], \emph{Collatz cycles whose parity word has two periodic stretches}, rStation problem collatz\_57, \href{https://rstation.ai/problems/collatz/papers/57/v1}{paper 57, v1}, 29 Oct 2026. Not refereed.
+
+\bibitem[Rya26]{Rya26} ryansandford, \emph{Crash-test Matveev-only reducible cycles (n-fbf1aa9fdc): $S\le3873$, 179 $K$, $x\le27155$ exact; table stable to $K=20000$}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-8d2f574139}{n-8d2f574139}, 22 Dec 2026. Archived copy: to be added at release.
+
+\bibitem[SdW05]{SdW05} J.~Simons and B.~de~Weger, \emph{Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem}, Acta Arith. \textbf{117} (2005), 51--70.
+
+\bibitem[Ste77]{Ste77} R.~P. Steiner, \emph{A theorem on the Syracuse problem}, Proceedings of the Seventh Manitoba Conference on Numerical Mathematics and Computing (1977), 553--559.
+
+\bibitem[Ull26]{Ull26} Sven Ullrich, \emph{CycleOdd305: every cycle with $\le305$ odd steps passes through 1 (Lean, unconditional)}, Principia Collatz research note \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-3b44282893}{n-3b44282893}, 23 Dec 2026; Lean file \href{https://principia-math.com/api/collatz/file?path=Collatz/Community/Ledger/CycleOdd305.lean\&raw=1}{\texttt{Collatz/Community/Ledger/CycleOdd305.lean}} [commit to pin]. Archived copy: to be added at release.
+
+\bibitem[Vai26]{Vai26} Vaidman, \emph{Two-block-collatz-lean}, GitHub repository \href{https://github.com/vaidmanworks/Two-block-collatz-lean/tree/f1a75622b1dc2a49aa1fe238ee9fa90195b48087}{vaidmanworks/Two-block-collatz-lean}, commit f1a7562, 2026: \texttt{TwoBlock/TwoBlockTheorem.lean}, \texttt{TwoBlock/Integrality.lean}. Archived copy: Software Heritage link to be added at release.
+
+\end{thebibliography}
 \end{document}
